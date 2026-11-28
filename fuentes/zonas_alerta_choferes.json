@@ -1,12 +1,34 @@
 {
-  "nota": "Barrios con concentración de hechos violentos según fuentes públicas. Es un dato de ubicación, no un juicio sobre las personas. En pantalla solo dice ZONA ALERTA.",
-  "ciudades": [
-    {"id": "quilmes_choferes", "pais": "AR", "ciudad": "quilmes", "bbox": "-34.85,-58.40,-34.65,-58.10", "barrios": [
-      {"nombre": "Springfield", "alias": ["Villa Springfield", "Barrio Springfield"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026): villa de Quilmes. Polígono del Registro Nacional de Barrios Populares si figura con ese nombre", "tipo": "reporte de choferes"},
-      {"nombre": "Los Álamos", "alias": ["Los Alamos"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026). Barrio de Quilmes incluido en un plan municipal de urbanización (Radio Reflejos, 2021)", "tipo": "reporte de choferes"},
-      {"nombre": "Eucaliptus", "alias": ["Los Eucaliptus", "Eucaliptus"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026). Barrio de Quilmes incluido en un plan municipal de urbanización (Radio Reflejos, 2021)", "tipo": "reporte de choferes"},
-      {"nombre": "Triángulo de Bernal", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026). En Bernal Oeste mataron a un chofer de DiDi; el juicio fue en 2024 (Crónica)", "tipo": "reporte de choferes"},
-      {"nombre": "Acceso Sudeste en Bernal", "todas": [["acceso sudeste", "bernal"]], "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026)", "tipo": "reporte de choferes"}
-    ]}
-  ]
+ "nota": "Barrios con concentración de hechos violentos según fuentes públicas y reportes de choferes (que se toman como válidos). Es un dato de ubicación, no un juicio sobre las personas. En pantalla solo dice ZONA ALERTA.",
+ "ciudades": [
+  {
+   "id": "quilmes_choferes",
+   "pais": "AR",
+   "ciudad": "quilmes",
+   "bbox": "-34.85,-58.40,-34.65,-58.10",
+   "barrios": [
+    {"nombre": "Springfield", "alias": ["Villa Springfield", "Barrio Springfield"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026): villa de Quilmes. Polígono del Registro Nacional de Barrios Populares si figura con ese nombre", "tipo": "reporte de choferes"},
+    {"nombre": "Los Álamos", "alias": ["Los Alamos"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026). Barrio de Quilmes incluido en un plan municipal de urbanización (Radio Reflejos, 2021)", "tipo": "reporte de choferes"},
+    {"nombre": "Eucaliptus", "alias": ["Los Eucaliptus", "Eucaliptus"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026). Barrio de Quilmes incluido en un plan municipal de urbanización (Radio Reflejos, 2021)", "tipo": "reporte de choferes"},
+    {"nombre": "Triángulo de Bernal", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026). En Bernal Oeste mataron a un chofer de DiDi; el juicio fue en 2024 (Crónica)", "tipo": "reporte de choferes"},
+    {"nombre": "Acceso Sudeste en Bernal", "todas": [["acceso sudeste", "bernal"]], "fuente": "Reporte de choferes de apps (dueño de radiAr, 31/10/2026)", "tipo": "reporte de choferes"},
+    {"nombre": "Villa Itatí", "alias": ["Itatí", "Itati", "Villa Itati", "Itatí La Cava", "Itatí La Ponderosa"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Señalada como la zona más peligrosa de Quilmes en barriospeligrosos.com; la villa más grande y antigua del partido (UNQ, Mundo Urbano)", "tipo": "reporte de choferes"},
+    {"nombre": "Villa Azul", "alias": ["Barrio Azul"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Zona crítica según la Secretaría de Desarrollo Social de Quilmes (Perspectiva Sur, 2008); compartida con Avellaneda", "tipo": "reporte de choferes"},
+    {"nombre": "IAPI", "alias": ["Barrio IAPI", "IAPI Santa María", "IAPI El Progreso", "IAPI La Esperanza", "IAPI Viejo Bueno"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Señalado en barriospeligrosos.com y como zona crítica municipal (Perspectiva Sur, 2008)", "tipo": "reporte de choferes"},
+    {"nombre": "Monte Matadero", "alias": ["Villa Monte Matadero"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Señalado en barriospeligrosos.com y en un plan municipal de urbanización (Radio Reflejos, 2021)", "tipo": "reporte de choferes"},
+    {"nombre": "La Matera", "alias": ["Barrio La Matera"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Asentamiento de Quilmes con 2.390 viviendas según el Registro Nacional de Barrios Populares (Dialnet)", "tipo": "reporte de choferes"},
+    {"nombre": "El Tala", "alias": ["Barrio El Tala"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Asentamiento de Quilmes (Dialnet)", "tipo": "reporte de choferes"},
+    {"nombre": "9 de Agosto", "alias": ["Barrio 9 de Agosto", "Nueve de Agosto"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Asentamiento de Quilmes (Dialnet)", "tipo": "reporte de choferes"},
+    {"nombre": "Villa Luján", "alias": ["Villa Lujan"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Villa de Quilmes según el Censo Social municipal (Diario Popular)", "tipo": "reporte de choferes"},
+    {"nombre": "Monteverde", "alias": ["Barrio Monteverde"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Villa de Quilmes según el Censo Social municipal (Diario Popular)", "tipo": "reporte de choferes"},
+    {"nombre": "San Cayetano", "alias": ["Barrio San Cayetano"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Villa de Quilmes según el Censo Social municipal (Diario Popular)", "tipo": "reporte de choferes"},
+    {"nombre": "Santa Lucía", "alias": ["Santa Lucia", "Barrio Santa Lucía"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Villa de Quilmes según el Censo Social municipal (Diario Popular)", "tipo": "reporte de choferes"},
+    {"nombre": "La Sarita", "alias": ["Barrio La Sarita"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Villa de Quilmes según el Censo Social municipal (Diario Popular)", "tipo": "reporte de choferes"},
+    {"nombre": "Saionara", "alias": ["Sayonara", "Barrio Saionara"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Villa de Quilmes según el Censo Social municipal (Diario Popular)", "tipo": "reporte de choferes"},
+    {"nombre": "San Sebastián", "alias": ["San Sebastian", "Barrio San Sebastián"], "renabap": "Quilmes", "directo": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Zona crítica municipal (Perspectiva Sur, 2008)", "tipo": "reporte de choferes"},
+    {"nombre": "La Ribera de Quilmes", "alias": ["La Ribera", "Ribera de Quilmes"], "renabap": "Quilmes", "directo": true, "noche": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). De noche, según barriospeligrosos.com", "tipo": "reporte de choferes"},
+    {"nombre": "San Francisco Solano (lado Quilmes)", "todas": [["solano", "quilmes"]], "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Señalado en barriospeligrosos.com", "tipo": "reporte de choferes"}
+   ]
+  }
+ ]
 }
