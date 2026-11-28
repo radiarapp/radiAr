@@ -1,0 +1,31 @@
+name: Zonas de alerta (todas las villas)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * 1"
+permissions:
+  contents: write
+jobs:
+  zonas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar librerias
+        run: pip install shapely
+      - name: Zonas de alerta (listas de choferes y fuentes)
+        continue-on-error: true
+        run: python zonas_alerta.py
+      - name: Todas las villas y asentamientos (RENABAP)
+        run: python zonas_renabap.py
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/zonas || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Zonas de alerta"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 20; done
