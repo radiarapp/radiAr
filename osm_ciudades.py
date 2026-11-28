@@ -25,7 +25,12 @@ SERVIDORES = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 UA = "radiAr-datos/1.0 github.com/radiarapp/radiAr"
-PAUSA = 10
+PAUSA = 8
+# 28 nov: la primera corrida (27/11) se paso de las 6 horas y GitHub la corto SIN guardar nada.
+# Ahora: tope de tiempo, se saltean las ciudades ya hechas hace menos de 25 dias y corre todos los dias
+# hasta completar (cada corrida guarda lo que hizo).
+TOPE_MIN = 240
+FRESCO_DIAS = 25
 
 SUPERFICIES = ("^(unpaved|dirt|ground|earth|gravel|fine_gravel|compacted|sand|mud|grass|pebblestone|rock|"
                "grass_paver|woodchips)$")
@@ -181,11 +186,11 @@ def consulta_villas(sel, f):
 
 def pedir(q):
     datos = urllib.parse.urlencode({"data": q}).encode()
-    for intento in range(3):
+    for intento in range(2):
         for srv in SERVIDORES:
             try:
                 req = urllib.request.Request(srv, data=datos, headers={"User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=330) as r:
+                with urllib.request.urlopen(req, timeout=300) as r:
                     return json.loads(r.read().decode("utf-8")).get("elements", [])
             except Exception as e:
                 print("  falla", srv, e, flush=True)
@@ -250,12 +255,27 @@ def ciudad(nombre, pais, la, lo):
     return o, {"escuelas": escuelas}
 
 
+def fresca(pais, nombre):
+    try:
+        with open(f"datos/osm/{pais}/{slug(nombre)}.json", encoding="utf-8") as fh:
+            t = json.load(fh).get("t", 0) / 1000
+        return time.time() - t < FRESCO_DIAS * 86400
+    except Exception:
+        return False
+
+
 def main():
     solo = set(sys.argv[1:])
     hechas = {}
+    inicio = time.time()
     for nombre, pais, la, lo in CIUDADES:
         if solo and pais not in solo:
             continue
+        if fresca(pais, nombre):
+            continue
+        if time.time() - inicio > TOPE_MIN * 60:
+            print("tope de tiempo: sigue en la proxima corrida", flush=True)
+            break
         print("ciudad", pais, nombre, flush=True)
         r = ciudad(nombre, pais, la, lo)
         time.sleep(PAUSA)
@@ -283,8 +303,6 @@ def main():
                       ensure_ascii=False, separators=(",", ":"))
     total = sum(len(v) for v in hechas.values())
     print("ciudades hechas:", total, flush=True)
-    if total == 0:
-        sys.exit(1)
 
 
 if __name__ == "__main__":
