@@ -68,6 +68,12 @@
     {"titulo": "Lionel Richie, Nubank Parque, São Paulo", "fecha": "2026-12-19", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
      "claves": ["nubank parque", "allianz parque", "francisco matarazzo 1705", "palestra italia 200"], "fuente": "Rolling Stone Brasil: 19 de dezembro de 2026 (sábado)"},
     {"titulo": "Xuxa (O Último Voo da Nave), Maracanã, Rio de Janeiro", "fecha": "2026-12-20", "desde": "14:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["maracana", "eurico rabelo"], "fuente": "Billboard Brasil: domingo 20 de dezembro de 2026, abertura 16h"}
+     "claves": ["maracana", "eurico rabelo"], "fuente": "Billboard Brasil: domingo 20 de dezembro de 2026, abertura 16h"},
+    {"titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires", "fecha": "2026-12-17", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"},
+    {"titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires", "fecha": "2026-12-18", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"},
+    {"titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires", "fecha": "2026-12-19", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"}
   ]
 }
