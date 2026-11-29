@@ -31,6 +31,9 @@ jobs:
       - name: Zonas de alerta
         continue-on-error: true
         run: python zonas_alerta.py
+      - name: Todas las villas y asentamientos (RENABAP)
+        continue-on-error: true
+        run: python zonas_renabap.py
       - name: Ferias
         continue-on-error: true
         run: python ferias_osm.py
