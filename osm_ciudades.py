@@ -298,9 +298,19 @@ def main():
         if not os.path.isdir(d):
             continue
         todas = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json") and not f.startswith(("esc_", "_")))
+        # 29 nov: se conserva la "lista" con coordenadas que arma osm_pais.py (todas las ciudades de +50 mil)
+        viejo = {}
+        try:
+            with open(f"{d}/_indice.json", encoding="utf-8") as fh:
+                viejo = json.load(fh)
+        except Exception:
+            pass
+        nuevo = {"pais": pais, "ciudades": todas, "fuente": "OpenStreetMap (ODbL)"}
+        for k in ("lista", "min_habitantes"):
+            if k in viejo:
+                nuevo[k] = viejo[k]
         with open(f"{d}/_indice.json", "w", encoding="utf-8") as fh:
-            json.dump({"pais": pais, "ciudades": todas, "fuente": "OpenStreetMap (ODbL)"}, fh,
-                      ensure_ascii=False, separators=(",", ":"))
+            json.dump(nuevo, fh, ensure_ascii=False, separators=(",", ":"))
     total = sum(len(v) for v in hechas.values())
     print("ciudades hechas:", total, flush=True)
 
