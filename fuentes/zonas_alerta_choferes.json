@@ -29,6 +29,51 @@
     {"nombre": "La Ribera de Quilmes", "alias": ["La Ribera", "Ribera de Quilmes"], "renabap": "Quilmes", "directo": true, "noche": true, "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). De noche, según barriospeligrosos.com", "tipo": "reporte de choferes"},
     {"nombre": "San Francisco Solano (lado Quilmes)", "todas": [["solano", "quilmes"]], "fuente": "Reporte de choferes de apps (dueño de radiAr, 28/11/2026: tomar como válido). Señalado en barriospeligrosos.com", "tipo": "reporte de choferes"}
    ]
+  },
+  {
+   "id": "asuncion_prensa",
+   "pais": "PY",
+   "ciudad": "asuncion",
+   "bbox": "-25.40,-57.70,-25.22,-57.50",
+   "barrios": [
+    {"nombre": "Kambala", "directo": true, "fuente": "Paraguay.com: barrios con alto índice de asaltos de Asunción, según reportes policiales", "tipo": "medio"},
+    {"nombre": "Santa Ana", "fuente": "Paraguay.com: barrios con alto índice de asaltos de Asunción, según reportes policiales", "tipo": "medio"},
+    {"nombre": "Añareta'i", "alias": ["Anaretai"], "directo": true, "fuente": "Paraguay.com: barrios con alto índice de asaltos de Asunción, según reportes policiales", "tipo": "medio"},
+    {"nombre": "Pelopincho", "directo": true, "fuente": "Paraguay.com: barrios con alto índice de asaltos de Asunción, según reportes policiales", "tipo": "medio"},
+    {"nombre": "Santa Rosa", "fuente": "Paraguay.com: barrios con alto índice de asaltos de Asunción, según reportes policiales", "tipo": "medio"}
+   ]
+  },
+  {
+   "id": "luque_prensa",
+   "pais": "PY",
+   "ciudad": "luque",
+   "bbox": "-25.36,-57.58,-25.18,-57.38",
+   "barrios": [
+    {"nombre": "Tres de Mayo", "alias": ["3 de Mayo"], "fuente": "Última Hora: Policía Nacional, puntos rojos por inseguridad", "tipo": "medio"},
+    {"nombre": "Isla Bogado", "directo": true, "fuente": "Última Hora: Policía Nacional, puntos rojos por inseguridad", "tipo": "medio"},
+    {"nombre": "Laurelty", "directo": true, "fuente": "Última Hora: Policía Nacional, puntos rojos por inseguridad", "tipo": "medio"}
+   ]
+  },
+  {
+   "id": "nemby_prensa",
+   "pais": "PY",
+   "ciudad": "nemby",
+   "bbox": "-25.46,-57.62,-25.33,-57.46",
+   "barrios": [
+    {"nombre": "Pa'i Ñu", "alias": ["Pai Nu"], "directo": true, "fuente": "Última Hora: Policía Nacional, puntos rojos por inseguridad", "tipo": "medio"}
+   ]
+  },
+  {
+   "id": "cde_choferes",
+   "pais": "PY",
+   "ciudad": "ciudad del este",
+   "bbox": "-25.60,-54.72,-25.42,-54.55",
+   "barrios": [
+    {"nombre": "San Rafael", "fuente": "La Nación (Paraguay), 23/9/2022: conductores de Uber/Bolt declararon zona roja y no entran por asaltos frecuentes. Policía Nacional: zona roja (La Nación 2024, Hoy 2026)", "tipo": "medio"},
+    {"nombre": "San Agustín", "fuente": "La Nación (Paraguay), 23/9/2022: conductores de Uber/Bolt declararon zona roja y no entran por asaltos frecuentes", "tipo": "medio"},
+    {"nombre": "San Antonio", "fuente": "La Nación (Paraguay), 23/9/2022: conductores de Uber/Bolt declararon zona roja y no entran por asaltos frecuentes", "tipo": "medio"},
+    {"nombre": "Remansito", "directo": true, "fuente": "La Nación (Paraguay), 23/9/2022: conductores de Uber/Bolt declararon zona roja y no entran por asaltos frecuentes. Operativo policial en barrios de suma peligrosidad (Hoy, 10/9/2026)", "tipo": "medio"}
+   ]
   }
  ]
 }
