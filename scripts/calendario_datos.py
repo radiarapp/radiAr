@@ -152,12 +152,33 @@ def partidos():
                 hasta = ini.replace(hour=23, minute=59)
             sal.append({"titulo": f"{ev.get('strHomeTeam')} - {ev.get('strAwayTeam')} ({nombre})",
                         "fecha": ini.date().isoformat(), "desde": desde.strftime("%H:%M"),
-                        "hasta": hasta.strftime("%H:%M"), "claves": claves, "fuente": "TheSportsDB"})
+                        "hasta": hasta.strftime("%H:%M"), "claves": claves, "fuente": "TheSportsDB",
+                        "lugar": corto(ev.get("strVenue"))})
     return sal
+
+
+def corto(s):
+    """Nombre del lugar para mostrar en la app (EVENTO <LUGAR>): sin 'Estadio' delante si es largo."""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    if len(s) > 24:
+        s = re.sub(r"(?i)^(estadio|estádio|arena)\s+(de\s+|do\s+|del\s+)?", "", s)
+    return s if 3 <= len(s) <= 28 else ""
+
+
+def lugar_de(e):
+    """Si el evento no trae 'lugar', sale del titulo 'Artista, LUGAR, Ciudad'. Ferias: sin lugar."""
+    if e.get("lugar"):
+        return corto(e["lugar"])
+    partes = [p.strip() for p in str(e.get("titulo", "")).split(",")]
+    if len(partes) >= 3:
+        return corto(re.sub(r"\s*\(.*?\)", "", partes[-2]))
+    return ""
 
 
 def main():
     todos = manuales() + ferias() + partidos()
+    for e in todos:
+        e["lugar"] = lugar_de(e)
     vistos, final = set(), []
     for e in sorted(todos, key=lambda x: (x["fecha"], x["desde"])):
         k = (e["fecha"], e["desde"], tuple(e["claves"]))
