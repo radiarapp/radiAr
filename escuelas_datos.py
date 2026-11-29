@@ -116,7 +116,7 @@ def argentina():
     print("columnas:", h, flush=True)
     cols = {
         "muni": columna(h, [r"munipio nombre", r"municipio nombre", r"^municipio$", r"partido", r"distrito"]),
-        "nombre": columna(h, [r"^nombre", r"nombre escuela", r"^escuela", r"establecimiento"], r"munic|munip"),
+        "nombre": columna(h, [r"establecimiento nombre", r"^nombre", r"nombre escuela", r"^escuela", r"establecimiento"], r"munic|munip"),
         "nro": columna(h, [r"nro escuela", r"numero escuela"]),
         "dir": columna(h, [r"domicilio", r"direccion", r"^calle"]),
         "loc": columna(h, [r"localidad"]),
@@ -164,7 +164,7 @@ def nacional_ar():
         urls += re.findall(r'href="([^"]*padron[^"]*(?:xlsx|xls)[^"]*)"', html, re.I)
     except Exception as e:
         print("pagina padron no responde", str(e)[:100], flush=True)
-    urls = [u if u.startswith("http") else "https://www.argentina.gob.ar" + u for u in urls] + PADRON_RESPALDO
+    urls = PADRON_RESPALDO[:1] + [u if u.startswith("http") else "https://www.argentina.gob.ar" + u for u in urls] + PADRON_RESPALDO[1:]
     datos = None
     for u in urls:
         try:
