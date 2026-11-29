@@ -1,0 +1,46 @@
+name: Mapa de todas las ciudades (pais completo)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "29 8 15 * *"
+permissions:
+  contents: write
+concurrency:
+  group: osm-pais-${{ github.ref }}
+jobs:
+  pais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - pais: PY
+            archivo: paraguay
+          - pais: AR
+            archivo: argentina
+          - pais: BR
+            archivo: brazil
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar osmium
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q osmium-tool
+          pip install osmium
+      - name: Bajar el mapa del pais (Geofabrik)
+        run: curl -sSfL -o /tmp/pais.osm.pbf "https://download.geofabrik.de/south-america/${{ matrix.archivo }}-latest.osm.pbf"
+      - name: Armar ciudades de mas de 50 mil habitantes
+        run: python osm_pais.py ${{ matrix.pais }} /tmp/pais.osm.pbf
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/osm || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Mapa de todas las ciudades ${{ matrix.pais }}"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 30; done
