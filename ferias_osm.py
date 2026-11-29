@@ -161,9 +161,7 @@ def procesar(js):
 
 
 def manuales(pais):
-    """Ferias cargadas a mano en fuentes/ferias_semanales.json (Argentina)."""
-    if pais != "AR":
-        return []
+    """Ferias cargadas a mano en fuentes/ferias_semanales.json. Cada una dice su pais (sin pais = AR)."""
     try:
         with open("fuentes/ferias_semanales.json", encoding="utf-8") as f:
             fs = json.load(f).get("ferias", [])
@@ -171,6 +169,8 @@ def manuales(pais):
         return []
     sal = []
     for f in fs:
+        if f.get("pais", "AR") != pais:
+            continue
         sal.append({"nombre": f["nombre"], "horarios": [{"dias": f["dias"], "desde": f["desde"], "hasta": f["hasta"]}],
                     "meses": f.get("meses"), "claves": [norm(c) for c in f.get("claves", [])], "todas": f.get("todas", []),
                     "fuente": f.get("fuente", ""), "fuente_tipo": "medio", "estimado": True})
