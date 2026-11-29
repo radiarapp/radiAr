@@ -286,6 +286,15 @@ def main():
         d = f"datos/osm/{pais}"
         os.makedirs(d, exist_ok=True)
         s = slug(nombre)
+        # 29 nov: la tierra la calcula osm_pais.py con la regla nueva (mayoria de los metros); no se pisa.
+        try:
+            with open(f"{d}/{s}.json", encoding="utf-8") as fh:
+                viejo = json.load(fh)
+            if viejo.get("tierra_regla"):
+                o["tierra"] = viejo.get("tierra", [])
+                o["tierra_regla"] = viejo["tierra_regla"]
+        except Exception:
+            pass
         with open(f"{d}/{s}.json", "w", encoding="utf-8") as fh:
             json.dump(o, fh, ensure_ascii=False, separators=(",", ":"))
         with open(f"{d}/esc_{s}.json", "w", encoding="utf-8") as fh:
