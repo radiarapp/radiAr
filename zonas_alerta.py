@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 UA = {"User-Agent": "radiAr-datos/1.0 (github actions)"}
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 RENABAP_DIRECTO = "https://archivo.infraestructura.gob.ar/dataset/ssisu/20231205_info_publica.geojson"
+RENABAP_ESPEJO = "https://raw.githubusercontent.com/OpenDataCordoba/barrios/main/Barrios%20Populares%20de%20Argentina.geojson"
 CKAN_RENABAP = "https://datosabiertos.desarrollosocial.gob.ar/api/3/action/package_show?id=registro-nacional-de-barrios-populares"
 PREFIJOS_CALLE = {"av", "avenida", "calle", "pasaje", "pje", "diagonal", "diag", "bv", "bvar", "boulevard", "bulevar",
                   "rua", "alameda", "praca", "estrada", "travessa"}
@@ -109,6 +110,8 @@ def renabap():
             recs += otros
         except Exception as e:
             print("ckan renabap no responde", str(e)[:100], flush=True)
+        # si el servidor oficial da 502, se reintenta y despues se usa la copia en GitHub (mismos campos).
+        recs += [{"format": "geojson", "url": RENABAP_DIRECTO}, {"format": "geojson", "url": RENABAP_ESPEJO}]
         for r in recs:
             fmt, filas = str(r["format"]).lower(), []
             try:
