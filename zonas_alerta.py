@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 
 UA = {"User-Agent": "radiAr-datos/1.0 (github actions)"}
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+RENABAP_DIRECTO = "https://archivo.infraestructura.gob.ar/dataset/ssisu/20231205_info_publica.geojson"
 CKAN_RENABAP = "https://datosabiertos.desarrollosocial.gob.ar/api/3/action/package_show?id=registro-nacional-de-barrios-populares"
 PREFIJOS_CALLE = {"av", "avenida", "calle", "pasaje", "pje", "diagonal", "diag", "bv", "bvar", "boulevard", "bulevar",
                   "rua", "alameda", "praca", "estrada", "travessa"}
@@ -98,10 +99,16 @@ def renabap():
     from shapely.geometry import shape
     _RENABAP = []
     try:
-        meta = json.loads(http(CKAN_RENABAP, timeout=60).decode("utf-8"))
         orden = ["geojson", "json", "csv"]
-        recs = [r for r in meta["result"]["resources"] if str(r.get("format", "")).lower() in orden]
-        recs.sort(key=lambda r: orden.index(str(r["format"]).lower()))
+        # 28 nov 2026: el portal de Desarrollo Social ya no existe; el RENABAP esta en archivo.infraestructura.gob.ar.
+        recs = [{"format": "geojson", "url": RENABAP_DIRECTO}]
+        try:
+            meta = json.loads(http(CKAN_RENABAP, timeout=60).decode("utf-8"))
+            otros = [r for r in meta["result"]["resources"] if str(r.get("format", "")).lower() in orden]
+            otros.sort(key=lambda r: orden.index(str(r["format"]).lower()))
+            recs += otros
+        except Exception as e:
+            print("ckan renabap no responde", str(e)[:100], flush=True)
         for r in recs:
             fmt, filas = str(r["format"]).lower(), []
             try:
