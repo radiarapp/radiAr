@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar librerias
-        run: pip install shapely openpyxl
+        run: pip install shapely openpyxl pyshp
       - name: Calles de tierra y vias rapidas
         continue-on-error: true
         run: python osm_datos.py
@@ -34,6 +34,9 @@ jobs:
       - name: Todas las villas y asentamientos (RENABAP)
         continue-on-error: true
         run: python zonas_renabap.py
+      - name: Favelas de Brasil (IBGE)
+        continue-on-error: true
+        run: python zonas_ibge.py
       - name: Ferias
         continue-on-error: true
         run: python ferias_osm.py
