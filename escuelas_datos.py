@@ -220,6 +220,97 @@ def nacional_ar():
     return salida
 
 
+MEC_PY = ["https://datos.mec.gov.py/data/establecimientos", "http://datos.mec.gov.py/data/establecimientos"]
+INEP_BR = "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_{}.zip"
+CIUDADES_BR = ["Sao Paulo", "Rio de Janeiro", "Belo Horizonte", "Porto Alegre", "Curitiba", "Salvador", "Fortaleza",
+               "Recife", "Brasilia", "Manaus", "Belem", "Goiania", "Florianopolis", "Campinas", "Foz do Iguacu",
+               "Sao Goncalo", "Duque de Caxias", "Santo Andre", "Osasco", "Nova Iguacu", "Niteroi",
+               "Sao Bernardo do Campo", "Guarulhos"]
+
+
+def mec_py():
+    """Paraguay: Establecimientos escolares del Ministerio de Educacion y Ciencias (datos.mec.gov.py, CC BY 4.0).
+    Se busca en la pagina del dataset el CSV mas nuevo."""
+    links = []
+    for u in MEC_PY:
+        try:
+            html = http(u, timeout=90).decode("utf-8", errors="replace")
+            links = re.findall(r'href="([^"]+\.csv[^"]*)"', html, re.I)
+            if links:
+                base = u
+                break
+        except Exception as e:
+            print("mec py no responde", u, str(e)[:100], flush=True)
+    if not links:
+        raise RuntimeError("mec py sin csv")
+    links = [urllib.parse.urljoin(base, l) for l in links]
+    links.sort(key=lambda l: max([int(x) for x in re.findall(r"(20\d\d)", l)] or [0]), reverse=True)
+    print("mec py csv:", links[:3], flush=True)
+    texto = http(links[0], timeout=600).decode("utf-8-sig", errors="replace")
+    primera = texto.split("\n", 1)[0]
+    sep = ";" if primera.count(";") > primera.count(",") else ","
+    filas = list(csv.DictReader(io.StringIO(texto), delimiter=sep))
+    h = list(filas[0].keys()) if filas else []
+    print("mec py columnas:", h, flush=True)
+    c = {"muni": columna(h, [r"nombre distrito", r"distrito"], r"codigo|cod"),
+         "nombre": columna(h, [r"nombre establecimiento", r"nombre institucion", r"^nombre$"]),
+         "cod": columna(h, [r"codigo establecimiento"]),
+         "dir": columna(h, [r"direccion", r"domicilio"]),
+         "loc": columna(h, [r"nombre barrio", r"barrio", r"localidad"], r"codigo|cod"),
+         "lat": columna(h, [r"^latitud", r"^lat"]), "lon": columna(h, [r"^longitud", r"^lon"])}
+    print("mec py detectadas:", c, flush=True)
+    g = lambda f, k: (f.get(c[k]) or "").strip() if c[k] else ""
+    salida = []
+    for f in filas:
+        muni = g(f, "muni").title()
+        if not muni:
+            continue
+        nombre = g(f, "nombre") or ("Establecimiento " + g(f, "cod") if g(f, "cod") else None)
+        salida.append(escuela(nombre, g(f, "dir") or None, g(f, "loc").title() or None, muni, None,
+                              numero(g(f, "lat")) if g(f, "lat") else None,
+                              numero(g(f, "lon")) if g(f, "lon") else None))
+    print("mec py escuelas:", len(salida), flush=True)
+    return salida
+
+
+def inep_br():
+    """Brasil: Censo Escolar (INEP, microdados abertos). Escolas em funcionamento com ensino fundamental ou
+    medio, so nas cidades da app."""
+    import zipfile
+    quero = {norm(x) for x in CIUDADES_BR}
+    ano = datetime.now(timezone.utc).year
+    datos = None
+    for a in range(ano, ano - 4, -1):
+        try:
+            datos = http(INEP_BR.format(a), timeout=900)
+            if datos[:2] == b"PK":
+                print("inep:", a, len(datos), flush=True)
+                break
+            datos = None
+        except Exception as e:
+            print("inep", a, "fallo", str(e)[:100], flush=True)
+    if not datos:
+        raise RuntimeError("inep no disponible")
+    z = zipfile.ZipFile(io.BytesIO(datos))
+    nombre = next(n for n in z.namelist() if re.search(r"microdados_ed_basica_\d{4}\.csv$", n, re.I))
+    salida = []
+    with z.open(nombre) as fh:
+        for f in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter=";"):
+            muni = f.get("NO_MUNICIPIO") or ""
+            if norm(muni) not in quero or str(f.get("TP_SITUACAO_FUNCIONAMENTO", "1")) != "1":
+                continue
+            fu = f.get("IN_FUND") == "1"
+            me = f.get("IN_MED") == "1"
+            if not (fu or me):
+                continue
+            dir_ = " ".join(x for x in [(f.get("DS_ENDERECO") or "").strip(), (f.get("NU_ENDERECO") or "").strip()] if x)
+            nivel = "fundamental e medio" if (fu and me) else ("fundamental" if fu else "medio")
+            salida.append(escuela(f.get("NO_ENTIDADE"), dir_ or None, (f.get("NO_BAIRRO") or "").title() or None,
+                                  muni, nivel, None, None))
+    print("inep escuelas:", len(salida), flush=True)
+    return salida
+
+
 def overpass(zona, niveles, bbox):
     q = ('[out:json][timeout:300];\n'
          f'rel["boundary"="administrative"]["admin_level"~"^({niveles})$"]'
@@ -298,7 +389,20 @@ def main():
         guardar("AR", esc, "Provincia de Buenos Aires: Datos Abiertos PBA (CC BY 4.0). Resto del pais: Padron Oficial de "
                 "Establecimientos Educativos, Ministerio de Educacion de la Nacion", "oficial")
         ok += 1
+    oficiales = {}
+    for pais, f, fuente in (("PY", mec_py, "Ministerio de Educacion y Ciencias del Paraguay, datos.mec.gov.py (CC BY 4.0)"),
+                            ("BR", inep_br, "INEP, Censo Escolar (microdados abertos)")):
+        try:
+            esc = f()
+            if esc:
+                guardar(pais, esc, fuente, "oficial")
+                oficiales[pais] = True
+                ok += 1
+        except Exception as e:
+            print(pais, "oficial fallo:", str(e)[:200], flush=True)
     for pais, cfg in OSM.items():
+        if oficiales.get(pais):
+            continue
         esc = osm(pais, cfg)
         if esc:
             guardar(pais, esc, "OpenStreetMap contributors (ODbL)", "medio")
