@@ -1,5 +1,5 @@
 {
-  "nota": "Eventos con fuente publicada, armados el 31/10/2026. Horarios con hora_estimada=true son una estimación (ventana desde dos horas antes del comienzo hasta tres horas y media después) y se corrigen cuando se confirma la hora. Después de medianoche no se cubre. Fuentes: Wikipedia (Anexo Torneo Clausura 2026), El Economista, Infobae, Liga Profesional, argentina.travel, Songkick, Cronista, ABC Color y Prensa Mercosur, Lance, Gazeta Esportiva y Netflu.",
+  "nota": "Eventos con fuente publicada, armados el 31/10/2026. Horarios con hora_estimada=true son una estimación (ventana desde dos horas antes del comienzo hasta tres horas y media después) y se corrigen cuando se confirma la hora. Después de medianoche no se cubre. Fuentes: Wikipedia (Anexo Torneo Clausura 2026), El Economista, Infobae, Liga Profesional, argentina.travel, Songkick, Cronista, Indie Hoy, ABC Color y Prensa Mercosur, Lance, Gazeta Esportiva y Netflu.",
   "eventos": [
     {"titulo": "Marco Antonio Solís (gira Gratitud), Estadio La Nueva Olla, Asunción", "fecha": "2026-10-31", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
      "claves": ["la nueva olla", "estadio general pablo rojas", "acuna de figueroa"], "fuente": "Prensa Mercosur (ABC Color), 11/7/2026"},
@@ -32,6 +32,26 @@
     {"titulo": "Gorillaz (The Mountain Tour), Jockey Club, Asunción", "fecha": "2026-12-01", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
      "claves": ["jockey club", "hipodromo"], "fuente": "Asunción Times y Prensa Mercosur"},
     {"titulo": "Deep Purple, Movistar Arena, Buenos Aires", "fecha": "2026-12-10", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "argentina.travel (turismo oficial)"}
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "argentina.travel (turismo oficial)"},
+    {"titulo": "Omar Courtz, Movistar Arena, Buenos Aires", "fecha": "2026-12-03", "desde": "18:00", "hasta": "23:30", "hora_estimada": false,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: jueves 3 y viernes 4 de diciembre, 20 h"},
+    {"titulo": "Omar Courtz, Movistar Arena, Buenos Aires", "fecha": "2026-12-04", "desde": "18:00", "hasta": "23:30", "hora_estimada": false,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: jueves 3 y viernes 4 de diciembre, 20 h"},
+    {"titulo": "Diego Torres, Movistar Arena, Buenos Aires", "fecha": "2026-12-06", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: domingo 6 de diciembre"},
+    {"titulo": "Desakta2, Movistar Arena, Buenos Aires", "fecha": "2026-12-07", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: 7 de diciembre"},
+    {"titulo": "Angela Torres, Movistar Arena, Buenos Aires", "fecha": "2026-12-08", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Songkick: 8 y 9 de diciembre, puertas 19:00"},
+    {"titulo": "Angela Torres, Movistar Arena, Buenos Aires", "fecha": "2026-12-09", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Songkick: 8 y 9 de diciembre, puertas 19:00"},
+    {"titulo": "Deep Purple, Movistar Arena, Buenos Aires", "fecha": "2026-12-10", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "argentina.travel e Indie Hoy: jueves 10 de diciembre"},
+    {"titulo": "Maná, Estadio River Plate, Buenos Aires", "fecha": "2026-12-10", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["monumental", "estadio river", "mas monumental", "figueroa alcorta 7597"], "fuente": "Songkick: jueves 10 de diciembre, Estadio River Plate"},
+    {"titulo": "Tan Biónica, Estadio Único de La Plata", "fecha": "2026-12-12", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["estadio unico", "estadio uno", "diego armando maradona"], "fuente": "Indie Hoy: sábado 12 de diciembre, Estadio UNO de La Plata"},
+    {"titulo": "Slayer, Movistar Arena, Buenos Aires", "fecha": "2026-12-14", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: lunes 14 de diciembre"}
   ]
 }
