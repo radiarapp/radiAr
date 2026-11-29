@@ -369,6 +369,10 @@ def guardar(pais, escuelas, fuente, tipo):
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     carpeta = f"datos/escuelas/{pais}"
     os.makedirs(carpeta, exist_ok=True)
+    # se borran los archivos viejos del pais: si una zona cambio de nombre no queda una copia vieja
+    for viejo in os.listdir(carpeta):
+        if viejo.endswith(".json"):
+            os.remove(os.path.join(carpeta, viejo))
     grupos = {}
     for e in escuelas:
         grupos.setdefault(e["m"] or "sin zona", []).append(e)
