@@ -15,12 +15,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar librerias
-        run: pip install shapely
+        run: pip install shapely pyshp
       - name: Zonas de alerta (listas de choferes y fuentes)
         continue-on-error: true
         run: python zonas_alerta.py
       - name: Todas las villas y asentamientos (RENABAP)
         run: python zonas_renabap.py
+      - name: Favelas de Brasil (IBGE)
+        continue-on-error: true
+        run: python zonas_ibge.py
       - name: Guardar
         run: |
           git config user.name "radiAr-bot"
