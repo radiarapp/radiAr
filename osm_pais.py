@@ -28,6 +28,7 @@ import unicodedata
 import osmium
 
 MIN_POB = 10000  # 29 nov: el dueño pide mas ciudades (antes 50 mil)
+MIN_POB_PUEBLO = 5000  # village de OpenStreetMap: solo si tiene poblacion cargada
 SUP_SET = {"unpaved", "dirt", "ground", "earth", "gravel", "fine_gravel", "compacted", "sand", "mud", "grass",
            "pebblestone", "rock", "grass_paver", "woodchips"}
 PREF = ["avenida ", "avda ", "av ", "calle ", "pasaje ", "boulevard ", "bulevar ", "diagonal ", "camino ",
@@ -100,10 +101,12 @@ class Ciudades(osmium.SimpleHandler):
 
     def node(self, n):
         t = n.tags
-        if t.get("place") in ("city", "town") and t.get("name"):
+        if t.get("place") in ("city", "town", "village") and t.get("name"):
             p = poblacion(t.get("population"))
-            # Las "city" de OpenStreetMap entran siempre (aunque no tengan poblacion cargada); las "town" desde 10 mil.
-            if p >= MIN_POB or (t.get("place") == "city" and p == 0):
+            # 29 nov (el dueño: "en Paraguay hay muchos pueblos"): city y town entran siempre, aunque no tengan
+            # poblacion cargada (radio chico, estimado). Los village solo desde 5 mil habitantes cargados.
+            lugar = t.get("place")
+            if lugar in ("city", "town") or p >= MIN_POB or (lugar == "village" and p >= MIN_POB_PUEBLO):
                 self.c.append({"n": t.get("name"), "p": p, "la": n.location.lat, "lo": n.location.lon})
 
 
