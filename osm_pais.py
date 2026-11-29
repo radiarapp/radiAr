@@ -38,6 +38,17 @@ ABREV = [("general", "gral"), ("teniente", "tte"), ("mariscal", "mcal"), ("coron
          ("comandante", "cte"), ("almirante", "alte"), ("profesor", "prof"), ("santa", "sta"), ("doutor", "dr")]
 LUGARES = {"suburb", "quarter", "neighbourhood", "hamlet", "locality", "village"}
 MAX_POR_LISTA = 4000
+# 29 nov (el dueño: "da muchas alertas de TIERRA"): una calle es de tierra solo si la mayor parte de sus metros
+# en la ciudad es de tierra y hay al menos 150 m de tierra. Antes bastaba un tramo suelto. Las avenidas nunca.
+TIERRA_MIN_M = 150.0
+TIERRA_MIN_PCT = 0.5
+CALLES_HW = {"residential", "unclassified", "tertiary", "secondary", "primary", "living_street", "track", "road",
+             "tertiary_link", "secondary_link", "primary_link"}
+NUNCA_TIERRA_HW = {"primary", "secondary", "primary_link", "secondary_link"}
+REGLA_TIERRA = "mayoria de los metros y 150 m (29 nov)"
+# Palabras de ruta: un peaje por calle con toll=yes solo cuenta si el nombre es de autopista o ruta.
+PALABRAS_RUTA = {"autopista", "autovia", "ruta", "acceso", "camino", "rodovia", "au", "rn", "rp", "br", "sp",
+                 "ruta nacional", "ruta provincial", "rodoanel", "via", "variante", "circunvalacion", "puente"}
 
 
 def norm(s):
@@ -121,6 +132,7 @@ class Datos(osmium.SimpleHandler):
                 for dx in (-1, 0, 1):
                     self.celdas.setdefault((int(math.floor(c["la"] * 2)) + dy, int(math.floor(c["lo"] * 2)) + dx),
                                            []).append(i)
+        self.largos = [{} for _ in ciudades]  # nombre -> [metros tierra, metros total, avenida]
         self.res = [{"tierra": set(), "vias": set(), "inundables": set(), "lugares": set(), "villas": set(),
                      "escuelas": set()} for _ in ciudades]
 
@@ -191,8 +203,34 @@ class Datos(osmium.SimpleHandler):
             r["inundables"].update(variantes(name))
         if hw in ("motorway", "trunk"):
             r["vias"].update(variantes(name))
-        elif t.get("surface") in SUP_SET or hw == "track":
-            r["tierra"].update(variantes(name))
+        elif hw in CALLES_HW:
+            m = 0.0
+            try:
+                pa = None
+                for nd in w.nodes:
+                    lc = nd.location
+                    if not lc.valid():
+                        continue
+                    if pa is not None:
+                        m += km(pa[0], pa[1], lc.lat, lc.lon) * 1000.0
+                    pa = (lc.lat, lc.lon)
+            except Exception:
+                m = 0.0
+            if m <= 0.0:
+                return
+            n = norm(name)
+            a = self.largos[i].setdefault(n, [0.0, 0.0, False])
+            a[1] += m
+            if t.get("surface") in SUP_SET or (hw == "track" and not t.get("surface")):
+                a[0] += m
+            if hw in NUNCA_TIERRA_HW or n.startswith(("avenida ", "av ", "avda ", "boulevard ", "bulevar ")):
+                a[2] = True
+
+    def calcular_tierra(self):
+        for i, lg in enumerate(self.largos):
+            for n, (mt, mtot, avenida) in lg.items():
+                if not avenida and mt >= TIERRA_MIN_M and mt >= mtot * TIERRA_MIN_PCT:
+                    self.res[i]["tierra"].update(variantes(n))
 
 
 # ---------------- 29 nov: aeropuertos, terminales y estaciones de tren (todo el pais) ----------------
@@ -217,6 +255,7 @@ class Transporte(osmium.SimpleHandler):
         self.aero, self.term, self.est = {}, {}, {}
         self.ciudades = set()
         self.peaje = set()
+        self.peaje_via = set()
 
     def mirar(self, t):
         name = t.get("name")
@@ -226,7 +265,11 @@ class Transporte(osmium.SimpleHandler):
             return
         # Rutas y autopistas con peaje (toll=yes) y cabinas de peaje con nombre.
         if t.get("highway") and t.get("toll") == "yes":
-            self.peaje.update(v for v in variantes(name) if len(v.split()) >= 2)
+            # 29 nov (el dueño: viaje a Monte Grande marco PEAJE): solo nombres de autopista o ruta, o con numero.
+            for v in variantes(name):
+                p = v.split()
+                if len(p) >= 2 and (any(w in PALABRAS_RUTA for w in p) or any(ch.isdigit() for ch in v)):
+                    self.peaje_via.add(v)
         if t.get("barrier") == "toll_booth":
             s = sin_genericas(norm(name).replace("peaje ", "", 1))
             if len(s) >= 4:
@@ -314,7 +357,8 @@ def guardar_transporte(pais, archivo_pbf):
     for nombre, items in (("aeropuertos", items_aero(h.aero, h.ciudades)),
                           ("terminales", items_terminal(h.term)),
                           ("estaciones", items_estacion(h.est)),
-                          ("peajes", [{"claves": [v]} for v in sorted(h.peaje)])):
+                          ("peajes", [{"claves": [v]} for v in sorted(h.peaje | {x for x in h.peaje_via
+                                                                                    if x not in h.ciudades})])):
         with open(f"{d}/{nombre}_{pais}.json", "w", encoding="utf-8") as fh:
             json.dump({"schema_version": 1, "pais": pais, "fuente": "OpenStreetMap (ODbL)", "nota": nota,
                        "total": len(items), "items": items}, fh, ensure_ascii=False, separators=(",", ":"))
@@ -343,6 +387,7 @@ def main():
     print(pais, "ciudades de mas de", MIN_POB, "habitantes:", len(ciudades), flush=True)
     hd = Datos(ciudades)
     hd.apply_file(chico, locations=True, idx="flex_mem")
+    hd.calcular_tierra()
     ahora = int(time.time() * 1000)
     nuevas, salteadas = 0, 0
     lista = []
@@ -354,13 +399,19 @@ def main():
         if os.path.exists(ruta):
             try:
                 with open(ruta, encoding="utf-8") as fh:
-                    if json.load(fh).get("fuente") != "OpenStreetMap (ODbL), pais completo":
-                        salteadas += 1
-                        continue
+                    viejo = json.load(fh)
+                if viejo.get("fuente") != "OpenStreetMap (ODbL), pais completo":
+                    # Ciudades de osm_ciudades.py: se deja todo y solo se cambia la tierra por la regla nueva.
+                    viejo["tierra"] = sorted(r["tierra"])[:MAX_POR_LISTA]
+                    viejo["tierra_regla"] = REGLA_TIERRA
+                    with open(ruta, "w", encoding="utf-8") as fh:
+                        json.dump(viejo, fh, ensure_ascii=False, separators=(",", ":"))
+                    salteadas += 1
+                    continue
             except Exception:
                 pass
         o = {"ciudad": c["n"], "t": ahora, "fuente": "OpenStreetMap (ODbL), pais completo",
-             "radio_km_estimado": round(c["r"], 1),
+             "radio_km_estimado": round(c["r"], 1), "tierra_regla": REGLA_TIERRA,
              "tierra": sorted(r["tierra"])[:MAX_POR_LISTA], "vias": sorted(r["vias"])[:MAX_POR_LISTA],
              "inundables": sorted(r["inundables"])[:MAX_POR_LISTA],
              "lugares": sorted(r["lugares"])[:MAX_POR_LISTA], "villas": sorted(r["villas"])[:MAX_POR_LISTA],
