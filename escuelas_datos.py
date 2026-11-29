@@ -124,6 +124,8 @@ def argentina():
         "lat": columna(h, [r"^lat"]),
         "lon": columna(h, [r"^lon"]),
     }
+    if "establecimiento_nombre" in h:
+        cols["nombre"] = "establecimiento_nombre"
     print("detectadas:", cols, flush=True)
     quiero = {norm(p) for p in SOLO_PARTIDOS} if SOLO_PARTIDOS else None
     salida = []
@@ -282,7 +284,12 @@ def inep_br():
     datos = None
     for a in range(ano, ano - 4, -1):
         try:
-            datos = http(INEP_BR.format(a), timeout=900)
+            try:
+                datos = http(INEP_BR.format(a), timeout=900)
+            except Exception as e1:
+                # el servidor del INEP manda la cadena de certificados incompleta: se prueba por http.
+                print("inep", a, "https fallo, pruebo http:", str(e1)[:80], flush=True)
+                datos = http(INEP_BR.format(a).replace("https://", "http://"), timeout=900)
             if datos[:2] == b"PK":
                 print("inep:", a, len(datos), flush=True)
                 break
