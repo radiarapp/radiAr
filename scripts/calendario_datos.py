@@ -127,7 +127,7 @@ def partidos():
     sal = []
     est = estadios()
     for liga, nombre in ligas().items():
-        time.sleep(2)
+        time.sleep(7)  # TheSportsDB gratis corta con 429 si se pide rapido
         try:
             req = urllib.request.Request(API + liga, headers={"User-Agent": "radiAr-datos/1.0"})
             with urllib.request.urlopen(req, timeout=60) as r:
