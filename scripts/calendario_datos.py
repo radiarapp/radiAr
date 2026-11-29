@@ -17,7 +17,10 @@ HOY = datetime.now(ZONA).date()
 DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 ADELANTE = 60
 API = "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id="
-LIGAS = {"4406": "Liga Profesional (Argentina)", "4351": "Brasileirao Serie A"}
+# IDs comprobados en TheSportsDB (lookupleague / search_all_leagues, 29/11/2026).
+LIGAS = {"4406": "Liga Profesional (Argentina)", "4351": "Brasileirao Serie A", "4404": "Brasileirao Serie B",
+         "4501": "Copa Libertadores", "4724": "Copa Sudamericana", "4687": "Primera Division (Paraguay)",
+         "4616": "Primera Nacional (Argentina)", "5428": "Copa de la Liga (Argentina)", "5499": "Copa Paraguay"}
 LOCALES = {
     "racing club": ["cilindro", "estadio presidente peron"],
     "independiente": ["bochini 751", "ricardo bochini", "libertadores de america"],
@@ -69,23 +72,24 @@ def ferias():
     return sal
 
 
-TODAS_LIGAS = "https://www.thesportsdb.com/api/v1/json/123/all_leagues.php"
+TODAS_LIGAS = "https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php"
 LIGA_OK = re.compile(r"argentin|brazil|brasil|paragua|libertadores|sudamericana|recopa", re.I)
 
 
 def ligas():
-    """Las dos fijas mas todas las de futbol de Argentina, Brasil, Paraguay y Conmebol que liste TheSportsDB."""
+    """Las fijas mas las de primera, segunda y copas (masculino) que liste TheSportsDB por pais."""
     out = dict(LIGAS)
-    try:
-        req = urllib.request.Request(TODAS_LIGAS, headers={"User-Agent": "radiAr-datos/1.0"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            for l in json.loads(r.read().decode("utf-8")).get("leagues") or []:
-                if l.get("strSport") == "Soccer" and LIGA_OK.search(" ".join(
-                        str(l.get(k) or "") for k in ("strLeague", "strLeagueAlternate"))):
-                    out.setdefault(str(l["idLeague"]), l["strLeague"])
-    except Exception as e:
-        print("sportsdb ligas fallo", str(e)[:100], flush=True)
-    print("ligas:", len(out), list(out.values())[:30], flush=True)
+    for pais in ("Argentina", "Brazil", "Paraguay"):
+        try:
+            req = urllib.request.Request(TODAS_LIGAS + "?s=Soccer&c=" + pais, headers={"User-Agent": "radiAr-datos/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                for l in json.loads(r.read().decode("utf-8")).get("countries") or []:
+                    if str(l.get("intDivision")) in ("1", "2", "99") and l.get("strGender") == "Male":
+                        out.setdefault(str(l["idLeague"]), l["strLeague"])
+        except Exception as e:
+            print("sportsdb ligas fallo", pais, str(e)[:100], flush=True)
+        time.sleep(2)
+    print("ligas:", len(out), list(out.values()), flush=True)
     return out
 
 
