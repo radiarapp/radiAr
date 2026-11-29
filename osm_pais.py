@@ -39,13 +39,14 @@ ABREV = [("general", "gral"), ("teniente", "tte"), ("mariscal", "mcal"), ("coron
 LUGARES = {"suburb", "quarter", "neighbourhood", "hamlet", "locality", "village"}
 MAX_POR_LISTA = 4000
 # 29 nov (el dueño: "da muchas alertas de TIERRA"): una calle es de tierra solo si la mayor parte de sus metros
-# en la ciudad es de tierra y hay al menos 150 m de tierra. Antes bastaba un tramo suelto. Las avenidas nunca.
-TIERRA_MIN_M = 150.0
+# en la ciudad es de tierra y hay mas de 300 m de tierra (unas 3 cuadras, pedido del dueño). Antes bastaba un
+# tramo suelto. Las avenidas nunca.
+TIERRA_MIN_M = 300.0
 TIERRA_MIN_PCT = 0.5
 CALLES_HW = {"residential", "unclassified", "tertiary", "secondary", "primary", "living_street", "track", "road",
              "tertiary_link", "secondary_link", "primary_link"}
 NUNCA_TIERRA_HW = {"primary", "secondary", "primary_link", "secondary_link"}
-REGLA_TIERRA = "mayoria de los metros y 150 m (29 nov)"
+REGLA_TIERRA = "mayoria de los metros y 300 m (29 nov)"
 # Palabras de ruta: un peaje por calle con toll=yes solo cuenta si el nombre es de autopista o ruta.
 PALABRAS_RUTA = {"autopista", "autovia", "ruta", "acceso", "camino", "rodovia", "au", "rn", "rp", "br", "sp",
                  "ruta nacional", "ruta provincial", "rodoanel", "via", "variante", "circunvalacion", "puente"}
