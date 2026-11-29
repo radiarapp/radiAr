@@ -2,7 +2,7 @@
 """radiAr: lluvia en vivo por ciudad, cada hora.
 Fuente: MET Norway, Locationforecast 2.0 (api.met.no), licencia CC BY 4.0: "Datos del tiempo: MET Norway".
 Para cada ciudad se mira la lluvia prevista para la proxima hora en su centro (coordenadas aproximadas).
-Si es 15 mm o mas (lluvia fuerte segun el SMN), la app prende la alerta INUNDABLE en las calles marcadas
+Si en la ULTIMA hora llovio 15 mm o mas (lluvia fuerte segun el SMN), la app prende la alerta INUNDABLE en las calles marcadas
 como inundables de esa ciudad. La app decide con "mm"; "lluvia" queda por compatibilidad.
 Salida: datos/lluvia.json (unos pocos kilobytes: la app lo baja cada media hora)."""
 import json
@@ -74,24 +74,56 @@ def lluvia_mm(lat, lon):
     return None
 
 
+# 29 nov (el dueño): INUNDABLE solo si YA llovio muy fuerte en la ultima hora, no por llovizna ni por pronostico.
+# Lluvia de la ultima hora: Open-Meteo (open-meteo.com, CC BY 4.0), modelo con radar/estaciones; si no responde,
+# no se prende nada (el pronostico de MET Norway queda solo como dato).
+OPEN_METEO = ("https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+              "&hourly=precipitation&past_hours=3&forecast_hours=1&timezone=UTC")
+
+
+def ultima_hora_mm(lat, lon):
+    req = urllib.request.Request(OPEN_METEO.format(lat=lat, lon=lon), headers=UA)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        js = json.loads(r.read().decode("utf-8"))
+    horas = js.get("hourly", {}).get("time", [])
+    mm = js.get("hourly", {}).get("precipitation", [])
+    ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:00")
+    # el valor de la hora H es lo que llovio entre H-1 y H: la ultima hora completa es la de "ahora".
+    mejor = None
+    for h, v in zip(horas, mm):
+        if h <= ahora and v is not None:
+            mejor = float(v)
+    return mejor
+
+
 def main():
     sal, errores = [], 0
     for nombre, pais, lat, lon in CIUDADES:
         try:
-            mm = lluvia_mm(lat, lon)
+            prox = lluvia_mm(lat, lon)
         except Exception as e:
-            print("fallo", nombre, str(e)[:100], flush=True)
+            print("fallo met", nombre, str(e)[:100], flush=True)
+            prox = None
+        try:
+            pasada = ultima_hora_mm(lat, lon)
+        except Exception as e:
+            print("fallo open-meteo", nombre, str(e)[:100], flush=True)
+            pasada = None
+        # solo lo que YA llovio en la ultima hora; sin ese dato no se prende nada (mejor sin alerta que de mas)
+        mm = pasada
+        if mm is None:
             errores += 1
-            mm = None
-        if mm is not None:
+        else:
             sal.append({"ciudad": nombre, "pais": pais, "claves": [norm(nombre)], "mm": round(mm, 1),
+                        "mm_ultima_hora": None if pasada is None else round(pasada, 1),
+                        "mm_proxima_hora": None if prox is None else round(prox, 1),
                         "lluvia": mm >= UMBRAL_MM})
         time.sleep(0.3)
     if not sal:
         sys.exit(1)
     os.makedirs("datos", exist_ok=True)
     obj = {"schema_version": 1, "generado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-           "fuente": "MET Norway (api.met.no), CC BY 4.0", "umbral_mm": UMBRAL_MM, "estimado": True,
+           "fuente": "Open-Meteo (ultima hora) y MET Norway (proxima hora), CC BY 4.0", "umbral_mm": UMBRAL_MM, "estimado": True,
            "ciudades": sal}
     with open("datos/lluvia.json", "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
