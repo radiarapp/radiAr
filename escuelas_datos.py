@@ -143,6 +143,83 @@ def argentina():
     return salida, cols
 
 
+PADRON_PAGINA = "https://www.argentina.gob.ar/educacion/evaluacion-e-informacion-educativa/padron-oficial-de-establecimientos-educativos"
+PADRON_RESPALDO = [
+    "https://www.argentina.gob.ar/files/20260907padronoficialestablecimientoseducativosdiexlsx",
+    "https://www.argentina.gob.ar/sites/default/files/padron_oficial_de_establecimientos_educativos_2025.xlsx",
+]
+# Ciudad de la app cuando el departamento es "Capital".
+CAPITALES = {"san miguel de tucuman": "Tucuman", "ciudad de mendoza": "Mendoza", "mendoza": "Mendoza",
+             "cordoba": "Cordoba", "santa fe": "Santa Fe"}
+
+
+def nacional_ar():
+    """Padron Oficial de Establecimientos Educativos (Ministerio de Educacion de la Nacion): todas las
+    provincias menos la de Buenos Aires (esa ya viene con coordenadas del portal bonaerense).
+    Solo escuelas con primaria o secundaria. Sin coordenadas: calle y altura."""
+    import openpyxl
+    urls = []
+    try:
+        html = http(PADRON_PAGINA, timeout=60).decode("utf-8", errors="replace")
+        urls += re.findall(r'href="([^"]*padron[^"]*(?:xlsx|xls)[^"]*)"', html, re.I)
+    except Exception as e:
+        print("pagina padron no responde", str(e)[:100], flush=True)
+    urls = [u if u.startswith("http") else "https://www.argentina.gob.ar" + u for u in urls] + PADRON_RESPALDO
+    datos = None
+    for u in urls:
+        try:
+            datos = http(u, timeout=600)
+            if datos[:2] == b"PK":
+                print("padron:", u, len(datos), flush=True)
+                break
+            datos = None
+        except Exception as e:
+            print("padron fallo", u, str(e)[:100], flush=True)
+    if not datos:
+        raise RuntimeError("padron no disponible")
+    libro = openpyxl.load_workbook(io.BytesIO(datos), read_only=True, data_only=True)
+    hoja = max(libro.worksheets, key=lambda s: s.max_row or 0)
+    filas = hoja.iter_rows(values_only=True)
+    h = None
+    for f in filas:
+        celdas = [norm(c) for c in f]
+        if any(c.startswith("jurisdic") for c in celdas) and any(c.startswith("nombre") for c in celdas):
+            h = [str(c or "") for c in f]
+            break
+    if not h:
+        raise RuntimeError("padron sin encabezado")
+    print("padron columnas:", h, flush=True)
+    i = {k: h.index(c) if c else None for k, c in {
+        "jur": columna(h, [r"^jurisdic"]), "dep": columna(h, [r"^departamento$", r"^departamento"], r"codigo|cod"),
+        "loc": columna(h, [r"^localidad$", r"^localidad"], r"codigo|cod"), "nombre": columna(h, [r"^nombre"]),
+        "dir": columna(h, [r"^domicilio", r"direccion"])}.items()}
+    pri = [k for k, c in enumerate(h) if re.search(r"primari", norm(c)) and not re.search(r"adult", norm(c))]
+    sec = [k for k, c in enumerate(h) if re.search(r"secundari", norm(c)) and not re.search(r"adult", norm(c))]
+    print("padron detectadas:", i, "| primaria:", len(pri), "| secundaria:", len(sec), flush=True)
+    val = lambda f, k: (str(f[k]).strip() if k is not None and k < len(f) and f[k] is not None else "")
+    salida = []
+    for f in filas:
+        jur = norm(val(f, i["jur"]))
+        if not jur or jur in ("buenos aires", "provincia de buenos aires"):
+            continue
+        p = any(val(f, k) for k in pri)
+        s = any(val(f, k) for k in sec)
+        if pri and sec and not (p or s):
+            continue
+        dep, loc = val(f, i["dep"]), val(f, i["loc"])
+        if "ciudad" in jur and "buenos aires" in jur:
+            muni = "Buenos Aires"
+        elif norm(dep) in ("capital", "la capital"):
+            muni = CAPITALES.get(norm(loc), loc or dep)
+        else:
+            muni = dep
+        nivel = "primaria y secundaria" if (p and s) else ("primaria" if p else ("secundaria" if s else None))
+        salida.append(escuela(val(f, i["nombre"]) or None, val(f, i["dir"]) or None, loc or None, muni,
+                              nivel, None, None))
+    print("padron escuelas:", len(salida), flush=True)
+    return salida
+
+
 def overpass(zona, niveles, bbox):
     q = ('[out:json][timeout:300];\n'
          f'rel["boundary"="administrative"]["admin_level"~"^({niveles})$"]'
@@ -210,11 +287,17 @@ def main():
     ok = 0
     try:
         esc, cols = argentina()
-        guardar("AR", esc, "Datos Abiertos de la Provincia de Buenos Aires, Establecimientos educativos (CC BY 4.0)",
-                "oficial")
-        ok += 1
     except Exception as e:
-        print("AR fallo:", str(e)[:200], flush=True)
+        esc = []
+        print("AR provincia fallo:", str(e)[:200], flush=True)
+    try:
+        esc += nacional_ar()
+    except Exception as e:
+        print("AR nacional fallo:", str(e)[:200], flush=True)
+    if esc:
+        guardar("AR", esc, "Provincia de Buenos Aires: Datos Abiertos PBA (CC BY 4.0). Resto del pais: Padron Oficial de "
+                "Establecimientos Educativos, Ministerio de Educacion de la Nacion", "oficial")
+        ok += 1
     for pais, cfg in OSM.items():
         esc = osm(pais, cfg)
         if esc:
