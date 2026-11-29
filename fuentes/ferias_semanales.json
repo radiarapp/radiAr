@@ -8,6 +8,20 @@
     {"nombre": "Feria de Plaza Serrano o Plaza Cortázar", "dias": ["viernes", "sabado", "domingo"], "desde": "11:00", "hasta": "20:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
      "claves": ["plaza serrano", "plaza cortazar"], "fuente": "Canal 26: Honduras y Serrano, viernes, sábados, domingos y feriados desde las 11 (hora de cierre estimada)"},
     {"nombre": "Feria de Plaza Francia (Recoleta)", "dias": ["sabado", "domingo"], "desde": "10:00", "hasta": "20:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-     "claves": ["plaza francia"], "fuente": "Canal 26: sábados, domingos y feriados de 10 a 20, Av. Pueyrredón y Av. del Libertador"}
+     "claves": ["plaza francia"], "fuente": "Canal 26: sábados, domingos y feriados de 10 a 20, Av. Pueyrredón y Av. del Libertador"},
+    {"pais": "PY", "nombre": "Feria de la Red Agroecológica, Plaza Italia (Asunción)", "dias": ["sabado"], "desde": "08:00", "hasta": "14:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+     "claves": ["plaza italia"], "fuente": "Última Hora (2026): cada sábado de 8 a 14, Plaza Italia, 14 de Mayo entre Jejuí e Ygatimí"},
+    {"pais": "PY", "nombre": "Feria #PlazaFlores del MAG, Shopping Multiplaza (Asunción)", "dias": ["jueves"], "desde": "07:00", "hasta": "18:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+     "claves": ["multiplaza"], "fuente": "Última Hora (2026): feria tradicional de los jueves, de 7 a 18, Shopping Multiplaza"},
+    {"pais": "PY", "nombre": "Feria de la Agricultura Familiar, Abasto Norte (Limpio)", "dias": ["sabado"], "desde": "05:00", "hasta": "12:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+     "claves": ["abasto norte","cecoproaan"], "fuente": "Última Hora (2026): sábados desde las 05:00 en el Cecoproaan del Abasto Norte, Limpio (cierre estimado)"},
+    {"pais": "PY", "nombre": "Feria de la Agricultura Familiar, Dirección de Comercialización (San Lorenzo)", "dias": ["jueves"], "desde": "07:00", "hasta": "13:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+     "claves": ["direccion de comercializacion"], "fuente": "Última Hora (2026): jueves, ruta Mariscal Estigarribia casi Saturio Ríos, San Lorenzo, desde las 07:00 (cierre estimado)"},
+    {"pais": "PY", "nombre": "Feria de la Agricultura Familiar, Educación Agraria (San Lorenzo)", "dias": ["viernes"], "desde": "07:00", "hasta": "13:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+     "claves": ["educacion agraria"], "fuente": "Última Hora (2026): viernes en la explanada de la Dirección de Educación Agraria, San Lorenzo, desde las 07:00 (cierre estimado)"},
+    {"pais": "PY", "nombre": "Feria de la Agricultura Familiar, Century Plaza (Lambaré)", "dias": ["viernes"], "desde": "07:00", "hasta": "13:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+     "claves": ["century plaza"], "fuente": "Última Hora (2026): viernes en el Shopping Century Plaza, Lambaré, desde las 07:00 (cierre estimado)"},
+    {"pais": "PY", "nombre": "Feria permanente de orquídeas (San Lorenzo, frente a la UNA)", "dias": ["lunes","martes","miercoles","jueves","viernes"], "desde": "08:00", "hasta": "16:00", "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+     "claves": ["orquideas"], "fuente": "Última Hora (2026): lunes a viernes de 8 a 16, km 11 de la ruta PY02, frente a la UNA"}
   ]
 }
