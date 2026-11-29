@@ -1,0 +1,26 @@
+name: Ferias semanales
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 9 * * 3"
+permissions:
+  contents: write
+jobs:
+  ferias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferias (OpenStreetMap y fuentes publicas)
+        run: python ferias_osm.py
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/ferias || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Ferias"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 30; done
