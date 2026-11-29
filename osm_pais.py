@@ -192,6 +192,132 @@ class Datos(osmium.SimpleHandler):
             r["tierra"].update(variantes(name))
 
 
+# ---------------- 29 nov: aeropuertos, terminales y estaciones de tren (todo el pais) ----------------
+GENERICAS = {"aeropuerto", "aeroporto", "aeroparque", "aerodromo", "internacional", "international", "airport",
+             "terminal", "omnibus", "onibus", "buses", "micros", "omnibuses", "rodoviaria", "rodoviario",
+             "estacion", "estacao", "ferroviaria", "ferroviario", "station", "de", "do", "da", "del", "dos", "das",
+             "el", "la", "los", "las", "o", "a"}
+TIPO_AERO = {"international", "public", "regional", "internacional"}
+
+
+def sin_genericas(n):
+    """Saca las palabras genericas del principio: "aeropuerto internacional ministro pistarini" -> "ministro pistarini"."""
+    p = n.split()
+    while p and p[0] in GENERICAS:
+        p.pop(0)
+    return " ".join(p)
+
+
+class Transporte(osmium.SimpleHandler):
+    def __init__(self):
+        super().__init__()
+        self.aero, self.term, self.est = {}, {}, {}
+        self.ciudades = set()
+        self.peaje = set()
+
+    def mirar(self, t):
+        name = t.get("name")
+        if t.get("place") in ("city", "town", "village") and name:
+            self.ciudades.add(norm(name))
+        if not name:
+            return
+        # Rutas y autopistas con peaje (toll=yes) y cabinas de peaje con nombre.
+        if t.get("highway") and t.get("toll") == "yes":
+            self.peaje.update(v for v in variantes(name) if len(v.split()) >= 2)
+        if t.get("barrier") == "toll_booth":
+            s = sin_genericas(norm(name).replace("peaje ", "", 1))
+            if len(s) >= 4:
+                self.peaje.update({"peaje " + s, "pedagio " + s})
+        crudos = [name] + [t.get(k) for k in ("official_name", "alt_name", "name:es", "name:pt") if t.get(k)]
+        # "Retiro (Linea Mitre)" -> tambien "Retiro"
+        nombres = crudos + [re.sub(r"\s*\(.*?\)", "", x) for x in crudos if "(" in x]
+        if t.get("aeroway") == "aerodrome":
+            # Solo aeropuertos con vuelos comerciales o publicos (codigo IATA o tipo publico): no los aeroclubes.
+            if t.get("iata") or t.get("aerodrome") in TIPO_AERO or t.get("aerodrome:type") in TIPO_AERO:
+                self.aero.setdefault(norm(name), set()).update(norm(x) for x in nombres)
+        elif t.get("amenity") == "bus_station":
+            self.term.setdefault(norm(name), set()).update(norm(x) for x in nombres)
+        elif t.get("railway") in ("station", "halt") and t.get("station") != "subway" and t.get("subway") != "yes":
+            self.est.setdefault(norm(name), set()).update(norm(x) for x in nombres)
+
+    def node(self, n):
+        self.mirar(n.tags)
+
+    def way(self, w):
+        self.mirar(w.tags)
+
+    def relation(self, r):
+        self.mirar(r.tags)
+
+
+def items_aero(d, ciudades):
+    out = []
+    for k, ns in sorted(d.items()):
+        claves = set()
+        for n in ns:
+            if len(n) >= 8 and len(n.split()) >= 2:
+                claves.add(n)
+            s = sin_genericas(n)
+            # El nombre propio solo (ministro pistarini, jorge newbery) si no es el nombre de una ciudad.
+            if len(s) >= 8 and s not in ciudades:
+                claves.add(s)
+                claves.add("aeropuerto " + s)
+                claves.add("aeroporto " + s)
+        if claves:
+            out.append({"nombre": k, "claves": sorted(claves)})
+    return out
+
+
+def items_terminal(d):
+    out = []
+    for k, ns in sorted(d.items()):
+        claves = set()
+        for n in ns:
+            p = n.split()
+            # Nombre completo solo si dice que es una terminal (asi "Centro" o "Plaza" sueltos no alertan).
+            if len(p) >= 2 and any(w in GENERICAS for w in p[:2]) and sin_genericas(n):
+                claves.add(n)
+            s = sin_genericas(n)
+            if len(s) >= 4:
+                claves.update({"terminal " + s, "terminal de omnibus " + s, "rodoviaria " + s,
+                               "rodoviaria de " + s})
+        if claves:
+            out.append({"nombre": k, "claves": sorted(claves)})
+    return out
+
+
+def items_estacion(d):
+    out = []
+    for k, ns in sorted(d.items()):
+        claves = set()
+        for n in ns:
+            s = sin_genericas(n)
+            if len(s) < 3:
+                continue
+            # Nunca el nombre solo (Bernal, Quilmes tambien son ciudades): siempre "estacion X".
+            claves.update({"estacion " + s, "estacion de " + s, "estacao " + s, "estacao de " + s,
+                           "estacion ferrocarril " + s, "estacao ferroviaria " + s})
+        if claves:
+            out.append({"nombre": k, "claves": sorted(claves)})
+    return out
+
+
+def guardar_transporte(pais, archivo_pbf):
+    h = Transporte()
+    h.apply_file(archivo_pbf)
+    d = "datos/transporte"
+    os.makedirs(d, exist_ok=True)
+    nota = "Lugares de OpenStreetMap (ODbL). La app avisa si la oferta nombra el lugar."
+    for nombre, items in (("aeropuertos", items_aero(h.aero, h.ciudades)),
+                          ("terminales", items_terminal(h.term)),
+                          ("estaciones", items_estacion(h.est)),
+                          ("peajes", [{"claves": [v]} for v in sorted(h.peaje)])):
+        with open(f"{d}/{nombre}_{pais}.json", "w", encoding="utf-8") as fh:
+            json.dump({"schema_version": 1, "pais": pais, "fuente": "OpenStreetMap (ODbL)", "nota": nota,
+                       "total": len(items), "items": items}, fh, ensure_ascii=False, separators=(",", ":"))
+        print(pais, nombre + ":", len(items), flush=True)
+
+
 def main():
     pais, pbf = sys.argv[1], sys.argv[2]
     d = f"datos/osm/{pais}"
@@ -200,7 +326,9 @@ def main():
     # Se queda solo con lo que sirve: calles con nombre, escuelas, lugares y villas (el resto se tira).
     subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", chico, pbf,
                     "n/place", "w/highway", "nw/amenity=school,kindergarten,college",
-                    "w/landuse=residential", "nw/informal=yes"], check=True)
+                    "w/landuse=residential", "nw/informal=yes",
+                    "nwr/aeroway=aerodrome", "nw/amenity=bus_station", "nw/railway=station,halt",
+                    "n/barrier=toll_booth"], check=True)
     hc = Ciudades()
     hc.apply_file(chico)
     vistos, ciudades = set(), []
@@ -245,6 +373,7 @@ def main():
     with open(f"{d}/_indice.json", "w", encoding="utf-8") as fh:
         json.dump({"pais": pais, "ciudades": todas, "lista": lista, "min_habitantes": MIN_POB,
                    "fuente": "OpenStreetMap (ODbL)"}, fh, ensure_ascii=False, separators=(",", ":"))
+    guardar_transporte(pais, chico)
     os.remove(chico)
     print(pais, "archivos nuevos:", nuevas, "| ya hechas por osm_ciudades:", salteadas, "| total:", len(todas),
           flush=True)
