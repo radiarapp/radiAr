@@ -1,0 +1,28 @@
+name: Escuelas (primarias y secundarias)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 9 * * 2"
+permissions:
+  contents: write
+jobs:
+  escuelas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar librerias
+        run: pip install openpyxl
+      - name: Escuelas con direccion
+        run: python escuelas_datos.py
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/escuelas || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Escuelas"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 20; done
