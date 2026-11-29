@@ -199,22 +199,34 @@ def nacional_ar():
     sec = [k for k, c in enumerate(h) if re.search(r"secundari", norm(c)) and not re.search(r"adult", norm(c))]
     print("padron detectadas:", i, "| primaria:", len(pri), "| secundaria:", len(sec), flush=True)
     val = lambda f, k: (str(f[k]).strip() if k is not None and k < len(f) and f[k] is not None else "")
-    salida = []
+    filas_ok, pba, jurs = [], set(), {}
     for f in filas:
         jur = norm(val(f, i["jur"]))
-        if not jur or jur in ("buenos aires", "provincia de buenos aires"):
+        if not jur:
+            continue
+        dep, loc = val(f, i["dep"]), val(f, i["loc"])
+        if jur in ("buenos aires", "provincia de buenos aires"):
+            pba.add(norm(dep))
             continue
         p = any(val(f, k) for k in pri)
         s = any(val(f, k) for k in sec)
         if pri and sec and not (p or s):
             continue
-        dep, loc = val(f, i["dep"]), val(f, i["loc"])
         if "ciudad" in jur and "buenos aires" in jur:
             muni = "Buenos Aires"
         elif norm(dep) in ("capital", "la capital"):
             muni = CAPITALES.get(norm(loc), loc or dep)
         else:
             muni = dep
+        jurs.setdefault(norm(muni), set()).add(val(f, i["jur"]))
+        filas_ok.append((f, jur, muni, loc, p, s))
+    # 29 nov: el mismo nombre de departamento en dos provincias (o igual a un partido bonaerense, ej.
+    # Avellaneda, Almirante Brown, San Martin, San Fernando) quedaba en un solo archivo y el celu daba
+    # "escuela cerca" por calles de otra provincia. Ahora esos llevan la provincia en el nombre.
+    salida = []
+    for f, jur, muni, loc, p, s in filas_ok:
+        if muni != "Buenos Aires" and (norm(muni) in pba or len(jurs.get(norm(muni), ())) > 1):
+            muni = muni + " " + val(f, i["jur"])
         nivel = "primaria y secundaria" if (p and s) else ("primaria" if p else ("secundaria" if s else None))
         salida.append(escuela(val(f, i["nombre"]) or None, val(f, i["dir"]) or None, loc or None, muni,
                               nivel, None, None))
