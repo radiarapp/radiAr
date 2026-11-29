@@ -2,7 +2,7 @@ name: Calendario de eventos
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 7 * * 1,4"
+    - cron: "23 7 * * 0,1,4"
 permissions:
   contents: write
 jobs:
