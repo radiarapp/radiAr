@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""radiAr: mapa por ciudad para TODAS las ciudades de mas de 50.000 habitantes (Argentina, Paraguay, Brasil).
+"""radiAr: mapa por ciudad para TODAS las ciudades de mas de 10.000 habitantes (y toda place=city) (Argentina, Paraguay, Brasil).
 
 29 nov 2026 (pedido del dueño: "73 ciudades es poco, quiero todas"). En vez de preguntarle ciudad por ciudad al
 servidor Overpass (lento y saturado), GitHub baja el mapa entero de cada pais de Geofabrik (OpenStreetMap, ODbL),
@@ -27,7 +27,7 @@ import unicodedata
 
 import osmium
 
-MIN_POB = 50000
+MIN_POB = 10000  # 29 nov: el dueño pide mas ciudades (antes 50 mil)
 SUP_SET = {"unpaved", "dirt", "ground", "earth", "gravel", "fine_gravel", "compacted", "sand", "mud", "grass",
            "pebblestone", "rock", "grass_paver", "woodchips"}
 PREF = ["avenida ", "avda ", "av ", "calle ", "pasaje ", "boulevard ", "bulevar ", "diagonal ", "camino ",
@@ -102,7 +102,8 @@ class Ciudades(osmium.SimpleHandler):
         t = n.tags
         if t.get("place") in ("city", "town") and t.get("name"):
             p = poblacion(t.get("population"))
-            if p >= MIN_POB:
+            # Las "city" de OpenStreetMap entran siempre (aunque no tengan poblacion cargada); las "town" desde 10 mil.
+            if p >= MIN_POB or (t.get("place") == "city" and p == 0):
                 self.c.append({"n": t.get("name"), "p": p, "la": n.location.lat, "lo": n.location.lon})
 
 
