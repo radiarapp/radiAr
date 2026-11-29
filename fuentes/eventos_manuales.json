@@ -1,5 +1,5 @@
 {
-  "nota": "Eventos con fuente publicada, armados el 31/10/2026. Horarios con hora_estimada=true son una estimación (ventana desde dos horas antes del comienzo hasta tres horas y media después) y se corrigen cuando se confirma la hora. Después de medianoche no se cubre. Fuentes: Wikipedia (Anexo Torneo Clausura 2026), El Economista, Infobae, Liga Profesional, argentina.travel, Songkick, Cronista, Indie Hoy, ABC Color y Prensa Mercosur, Lance, Gazeta Esportiva y Netflu.",
+  "nota": "Eventos con fuente publicada, armados el 31/10/2026. Horarios con hora_estimada=true son una estimación (ventana desde dos horas antes del comienzo hasta tres horas y media después) y se corrigen cuando se confirma la hora. Después de medianoche no se cubre. Fuentes: Wikipedia (Anexo Torneo Clausura 2026), El Economista, Infobae, Liga Profesional, argentina.travel, Songkick, Cronista, Indie Hoy, Rolling Stone Brasil, Billboard Brasil, Diário do Rio, Última Hora, ABC Color y Prensa Mercosur, Lance, Gazeta Esportiva y Netflu.",
   "eventos": [
     {"titulo": "Marco Antonio Solís (gira Gratitud), Estadio La Nueva Olla, Asunción", "fecha": "2026-10-31", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
      "claves": ["la nueva olla", "estadio general pablo rojas", "acuna de figueroa"], "fuente": "Prensa Mercosur (ABC Color), 11/7/2026"},
@@ -52,6 +52,22 @@
     {"titulo": "Tan Biónica, Estadio Único de La Plata", "fecha": "2026-12-12", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
      "claves": ["estadio unico", "estadio uno", "diego armando maradona"], "fuente": "Indie Hoy: sábado 12 de diciembre, Estadio UNO de La Plata"},
     {"titulo": "Slayer, Movistar Arena, Buenos Aires", "fecha": "2026-12-14", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: lunes 14 de diciembre"}
+     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: lunes 14 de diciembre"},
+    {"titulo": "Ed Sheeran (Loop Tour), Nubank Parque, São Paulo", "fecha": "2026-12-05", "desde": "16:00", "hasta": "23:59", "hora_estimada": false,
+     "claves": ["nubank parque", "allianz parque", "francisco matarazzo 1705", "palestra italia 200"], "fuente": "Rolling Stone Brasil: sábado 5 de dezembro de 2026, portões 16h, show 21h"},
+    {"titulo": "Clássicos do Brasil, Marina da Glória, Rio de Janeiro", "fecha": "2026-12-05", "desde": "16:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["marina da gloria"], "fuente": "Diário do Rio: 5 e 6 de dezembro de 2026"},
+    {"titulo": "Clássicos do Brasil, Marina da Glória, Rio de Janeiro", "fecha": "2026-12-06", "desde": "16:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["marina da gloria"], "fuente": "Diário do Rio: 5 e 6 de dezembro de 2026"},
+    {"titulo": "Tini, Arena SND, Asunción", "fecha": "2026-12-10", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["arena snd", "secretaria nacional de deportes"], "fuente": "Última Hora (29/7/2026): 10 de diciembre, Arena SND"},
+    {"titulo": "Djavan, Mercado Livre Arena Pacaembu, São Paulo", "fecha": "2026-12-12", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["pacaembu", "praca charles miller"], "fuente": "Songkick: sábado 12 de dezembro de 2026, portões 20:00"},
+    {"titulo": "Djavan, Mercado Livre Arena Pacaembu, São Paulo", "fecha": "2026-12-13", "desde": "16:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["pacaembu", "praca charles miller"], "fuente": "Songkick: domingo 13 de dezembro de 2026"},
+    {"titulo": "Lionel Richie, Nubank Parque, São Paulo", "fecha": "2026-12-19", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["nubank parque", "allianz parque", "francisco matarazzo 1705", "palestra italia 200"], "fuente": "Rolling Stone Brasil: 19 de dezembro de 2026 (sábado)"},
+    {"titulo": "Xuxa (O Último Voo da Nave), Maracanã, Rio de Janeiro", "fecha": "2026-12-20", "desde": "14:00", "hasta": "23:59", "hora_estimada": true,
+     "claves": ["maracana", "eurico rabelo"], "fuente": "Billboard Brasil: domingo 20 de dezembro de 2026, abertura 16h"}
   ]
 }
