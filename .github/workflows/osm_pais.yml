@@ -32,12 +32,8 @@ jobs:
             archivo: south-america/peru
           - pais: CO
             archivo: south-america/colombia
-          - pais: EC
-            archivo: south-america/ecuador
           - pais: VE
             archivo: south-america/venezuela
-          - pais: MX
-            archivo: north-america/mexico
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,7 +45,7 @@ jobs:
           sudo apt-get install -y -q osmium-tool
           pip install osmium
       - name: Bajar el mapa del pais (Geofabrik)
-        run: curl -sSfL -o /tmp/pais.osm.pbf "https://download.geofabrik.de/${{ matrix.archivo }}-latest.osm.pbf"
+        run: curl -sSfL --retry 6 --retry-delay 60 --retry-all-errors -o /tmp/pais.osm.pbf "https://download.geofabrik.de/${{ matrix.archivo }}-latest.osm.pbf"
       - name: Armar ciudades de mas de 10 mil habitantes, aeropuertos, terminales, estaciones y peajes
         run: python osm_pais.py ${{ matrix.pais }} /tmp/pais.osm.pbf
       - name: Guardar
