@@ -1,0 +1,50 @@
+name: Mapa pais completo (faltantes BR EC MX)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: osm-pais-faltan-${{ github.ref }}
+jobs:
+  pais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - pais: EC
+            archivo: south-america/ecuador
+          - pais: MX
+            archivo: north-america/mexico
+          - pais: BR
+            archivo: south-america/brazil
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar osmium
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q osmium-tool
+          pip install osmium
+      - name: Bajar el mapa del pais (Geofabrik)
+        run: |
+          df -h /tmp || true
+          for i in 1 2 3 4 5 6; do
+            curl -SL --fail-with-body -o /tmp/pais.osm.pbf "https://download.geofabrik.de/${{ matrix.archivo }}-latest.osm.pbf" && break
+            echo "fallo la bajada, intento $i"; sleep 90
+          done
+          ls -la /tmp/pais.osm.pbf
+      - name: Armar ciudades de mas de 10 mil habitantes, aeropuertos, terminales, estaciones y peajes
+        run: python osm_pais.py ${{ matrix.pais }} /tmp/pais.osm.pbf
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/osm datos/transporte || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Mapa de todas las ciudades ${{ matrix.pais }}"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 30; done
