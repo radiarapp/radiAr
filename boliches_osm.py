@@ -13,8 +13,8 @@ import time
 import urllib.parse
 import urllib.request
 
-PAISES = ["AR", "PY", "BR", "UY", "CL", "BO", "PE", "CO", "EC", "VE", "MX",
-          "CR", "PA", "GT", "DO", "SV", "HN", "NI"]
+# 4 dic (el dueño): Ecuador, Mexico y Centroamerica todavia no.
+PAISES = ["AR", "PY", "BR", "UY", "CL", "BO", "PE", "CO", "VE"]
 SERVIDORES = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
