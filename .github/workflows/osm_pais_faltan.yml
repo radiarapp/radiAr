@@ -1,4 +1,4 @@
-name: Mapa pais completo (faltantes BR EC MX)
+name: Mapa pais completo (solo Brasil)
 on:
   workflow_dispatch:
 permissions:
@@ -14,10 +14,6 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - pais: EC
-            archivo: south-america/ecuador
-          - pais: MX
-            archivo: north-america/mexico
           - pais: BR
             archivo: south-america/brazil
     steps:
