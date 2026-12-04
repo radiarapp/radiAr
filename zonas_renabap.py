@@ -115,6 +115,22 @@ def calles_dentro(barrios, bbox):
     return por, todas
 
 
+def radio(g):
+    """Radio del barrio en metros: del centro al punto mas lejano del contorno (estimado)."""
+    import math
+    try:
+        c = g.centroid
+        h = g.convex_hull
+        pts = list(h.exterior.coords) if hasattr(h, "exterior") else list(h.coords)
+        k = math.cos(math.radians(c.y))
+        m = 0.0
+        for x, y in pts:
+            d = math.hypot((x - c.x) * 111320.0 * k, (y - c.y) * 110540.0)
+            m = max(m, d)
+        return int(round(m))
+    except Exception:
+        return 150
+
 def main():
     inicio = time.time()
     lista = za.renabap()
@@ -160,14 +176,14 @@ def main():
             n = za.norm(nombre)
             if nombre_util(n, calles):
                 claves.add(n)
-            if not claves:
-                continue
+            # 4 dic (el dueño: alertar por cercania, a 1 o 2 cuadras): TODOS los barrios van, con centro y radio,
+            # aunque no tengan calles ni nombre distintivo. La app ubica la direccion de la oferta y mide la distancia.
             if claves_por.get(i):
                 con_calle += 1
             c = b["geom"].centroid
             nuevos.append({"zona": f"{PREFIJO}{nombre} ({b['partido']})", "ciudad": gate, "claves": sorted(claves),
                            "fuente": FUENTE, "fuente_tipo": "oficial", "estimado": True,
-                           "centro": [round(c.y, 5), round(c.x, 5)]})
+                           "centro": [round(c.y, 5), round(c.x, 5)], "r": radio(b["geom"])})
     obj["items"] = previos + nuevos
     obj["generado"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     obj["renabap"] = {"barrios": len(lista), "cargados": len(nuevos), "con_calles": con_calle}
