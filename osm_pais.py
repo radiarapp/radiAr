@@ -135,7 +135,7 @@ class Datos(osmium.SimpleHandler):
                                            []).append(i)
         self.largos = [{} for _ in ciudades]  # nombre -> [metros tierra, metros total, avenida]
         self.res = [{"tierra": set(), "vias": set(), "inundables": set(), "lugares": set(), "villas": set(),
-                     "escuelas": set()} for _ in ciudades]
+                     "escuelas": set(), "epos": set(), "vpos": set()} for _ in ciudades]
 
     def cual(self, la, lo):
         mejor, md = None, 1e9
@@ -147,12 +147,14 @@ class Datos(osmium.SimpleHandler):
         return mejor
 
     def escuela(self, t, la, lo):
+        i = self.cual(la, lo)
+        if i is None:
+            return
+        # 4 dic (el dueño: "todo por cercania, a 1 cuadra"): la posicion de TODAS las escuelas.
+        self.res[i]["epos"].add((round(la, 5), round(lo, 5)))
         h = re.match(r"\d+", t.get("addr:housenumber", "") or "")
         calle = t.get("addr:street")
         if not h or not calle or int(h.group()) <= 0:
-            return
-        i = self.cual(la, lo)
-        if i is None:
             return
         for v in variantes(calle):
             self.res[i]["escuelas"].add((v, int(h.group())))
@@ -172,6 +174,7 @@ class Datos(osmium.SimpleHandler):
                     self.res[i]["lugares"].add(v)
                 if t.get("informal") == "yes":
                     self.res[i]["villas"].add(v)
+                    self.res[i]["vpos"].add((round(la, 5), round(lo, 5), 150))
 
     def way(self, w):
         t = w.tags
@@ -188,10 +191,22 @@ class Datos(osmium.SimpleHandler):
         name = t.get("name")
         informal = (t.get("landuse") == "residential" and t.get("residential") == "informal") or \
                    (t.get("informal") == "yes" and (t.get("landuse") or t.get("place")))
-        if informal and name:
+        if informal:
             i = self.cual(la, lo)
             if i is not None:
-                self.res[i]["villas"].add(norm(name))
+                if name:
+                    self.res[i]["villas"].add(norm(name))
+                # 4 dic: centro y tamaño del contorno (para alertar a una cuadra).
+                try:
+                    pts = [(nd.location.lat, nd.location.lon) for nd in w.nodes if nd.location.valid()]
+                    if pts:
+                        las = [p[0] for p in pts]
+                        los = [p[1] for p in pts]
+                        cla, clo = (min(las) + max(las)) / 2, (min(los) + max(los)) / 2
+                        r = max(km(cla, clo, a, b) for a, b in pts) * 1000.0
+                        self.res[i]["vpos"].add((round(cla, 5), round(clo, 5), int(min(r, 1500))))
+                except Exception:
+                    pass
             return
         hw = t.get("highway")
         if not hw or not name:
@@ -257,6 +272,9 @@ class Transporte(osmium.SimpleHandler):
         self.ciudades = set()
         self.peaje = set()
         self.peaje_via = set()
+        # 4 dic: posicion de cada lugar (para alertar a una cuadra): nombre -> (lat, lon).
+        self.pos = {"aero": {}, "term": {}, "est": {}, "peaje": []}
+        self._loc = None
 
     def mirar(self, t):
         name = t.get("name")
@@ -272,6 +290,8 @@ class Transporte(osmium.SimpleHandler):
                 if len(p) >= 2 and (any(w in PALABRAS_RUTA for w in p) or any(ch.isdigit() for ch in v)):
                     self.peaje_via.add(v)
         if t.get("barrier") == "toll_booth":
+            if self._loc:
+                self.pos["peaje"].append([round(self._loc[0], 5), round(self._loc[1], 5)])
             s = sin_genericas(norm(name).replace("peaje ", "", 1))
             if len(s) >= 4:
                 self.peaje.update({"peaje " + s, "pedagio " + s})
@@ -282,19 +302,43 @@ class Transporte(osmium.SimpleHandler):
             # Solo aeropuertos con vuelos comerciales o publicos (codigo IATA o tipo publico): no los aeroclubes.
             if t.get("iata") or t.get("aerodrome") in TIPO_AERO or t.get("aerodrome:type") in TIPO_AERO:
                 self.aero.setdefault(norm(name), set()).update(norm(x) for x in nombres)
+                if self._loc:
+                    self.pos["aero"].setdefault(norm(name), self._loc)
         elif t.get("amenity") == "bus_station":
             self.term.setdefault(norm(name), set()).update(norm(x) for x in nombres)
+            if self._loc:
+                self.pos["term"].setdefault(norm(name), self._loc)
         elif t.get("railway") in ("station", "halt") and t.get("station") != "subway" and t.get("subway") != "yes":
             self.est.setdefault(norm(name), set()).update(norm(x) for x in nombres)
+            if self._loc:
+                self.pos["est"].setdefault(norm(name), self._loc)
 
     def node(self, n):
+        self._loc = (n.location.lat, n.location.lon) if n.location.valid() else None
         self.mirar(n.tags)
 
     def way(self, w):
+        self._loc = None
+        try:
+            pts = [(nd.location.lat, nd.location.lon) for nd in w.nodes if nd.location.valid()]
+            if pts:
+                self._loc = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+        except Exception:
+            self._loc = None
         self.mirar(w.tags)
 
     def relation(self, r):
+        self._loc = None
         self.mirar(r.tags)
+
+
+def con_pos(items, pos):
+    """4 dic: suma la posicion (la, lo) a cada item que la tenga."""
+    for it in items:
+        p = pos.get(it.get("nombre", ""))
+        if p:
+            it["la"], it["lo"] = round(p[0], 5), round(p[1], 5)
+    return items
 
 
 def items_aero(d, ciudades):
@@ -351,15 +395,16 @@ def items_estacion(d):
 
 def guardar_transporte(pais, archivo_pbf):
     h = Transporte()
-    h.apply_file(archivo_pbf)
+    h.apply_file(archivo_pbf, locations=True, idx="flex_mem")
     d = "datos/transporte"
     os.makedirs(d, exist_ok=True)
     nota = "Lugares de OpenStreetMap (ODbL). La app avisa si la oferta nombra el lugar."
-    for nombre, items in (("aeropuertos", items_aero(h.aero, h.ciudades)),
-                          ("terminales", items_terminal(h.term)),
-                          ("estaciones", items_estacion(h.est)),
+    for nombre, items in (("aeropuertos", con_pos(items_aero(h.aero, h.ciudades), h.pos["aero"])),
+                          ("terminales", con_pos(items_terminal(h.term), h.pos["term"])),
+                          ("estaciones", con_pos(items_estacion(h.est), h.pos["est"])),
                           ("peajes", [{"claves": [v]} for v in sorted(h.peaje | {x for x in h.peaje_via
-                                                                                    if x not in h.ciudades})])):
+                                                                                    if x not in h.ciudades})] +
+                           [{"claves": [], "la": p[0], "lo": p[1]} for p in h.pos["peaje"]])):
         with open(f"{d}/{nombre}_{pais}.json", "w", encoding="utf-8") as fh:
             json.dump({"schema_version": 1, "pais": pais, "fuente": "OpenStreetMap (ODbL)", "nota": nota,
                        "total": len(items), "items": items}, fh, ensure_ascii=False, separators=(",", ":"))
@@ -405,6 +450,8 @@ def main():
                     # Ciudades de osm_ciudades.py: se deja todo y solo se cambia la tierra por la regla nueva.
                     viejo["tierra"] = sorted(r["tierra"])[:MAX_POR_LISTA]
                     viejo["tierra_regla"] = REGLA_TIERRA
+                    if "villas_pos" not in viejo:
+                        viejo["villas_pos"] = sorted(list(x) for x in r["vpos"])
                     with open(ruta, "w", encoding="utf-8") as fh:
                         json.dump(viejo, fh, ensure_ascii=False, separators=(",", ":"))
                     salteadas += 1
@@ -416,12 +463,13 @@ def main():
              "tierra": sorted(r["tierra"])[:MAX_POR_LISTA], "vias": sorted(r["vias"])[:MAX_POR_LISTA],
              "inundables": sorted(r["inundables"])[:MAX_POR_LISTA],
              "lugares": sorted(r["lugares"])[:MAX_POR_LISTA], "villas": sorted(r["villas"])[:MAX_POR_LISTA],
-             "villa_calles": []}
+             "villa_calles": [], "villas_pos": sorted(list(x) for x in r["vpos"])}
         with open(ruta, "w", encoding="utf-8") as fh:
             json.dump(o, fh, ensure_ascii=False, separators=(",", ":"))
         esc = [{"c": a, "h": b} for a, b in sorted(r["escuelas"])][:MAX_POR_LISTA * 2]
         with open(f"{d}/esc_{s}.json", "w", encoding="utf-8") as fh:
-            json.dump({"escuelas": esc}, fh, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"escuelas": esc, "pos": sorted(list(x) for x in r["epos"])}, fh, ensure_ascii=False,
+                      separators=(",", ":"))
         nuevas += 1
     # indice: todas las ciudades con archivo (las 73 de antes y las nuevas) y la lista con coordenadas
     todas = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json") and not f.startswith(("esc_", "_")))
