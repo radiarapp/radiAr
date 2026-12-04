@@ -10,6 +10,7 @@ Salida (mismo formato que guardaba el celu en OsmDatos.bajarCiudad):
   datos/osm/<PAIS>/_indice.json     lista de ciudades publicadas
 Solo listas publicas por nombre de partido o recuadro: no usa ningun dato de choferes.
 """
+import math
 import json
 import os
 import re
@@ -166,9 +167,9 @@ def consulta_general(sel, f):
             f'way{f}["highway"="track"]["name"];'
             f'way{f}["highway"]["name"]["flood_prone"="yes"];'
             f'way{f}["highway"~"^(motorway|trunk)$"]["name"];'
-            f'nwr{f}["amenity"~"^(school|kindergarten|college)$"]["addr:street"]["addr:housenumber"];'
+            f'nwr{f}["amenity"~"^(school|kindergarten|college)$"];'
             f'node{f}["place"~"^(city|town|village|suburb|quarter|neighbourhood|hamlet|locality)$"]["name"];'
-            ');out tags;')
+            ');out tags center;')
 
 
 def consulta_villas(sel, f):
@@ -178,7 +179,7 @@ def consulta_villas(sel, f):
             f'way{f}["informal"="yes"]["landuse"];'
             f'rel{f}["informal"="yes"]["landuse"];'
             f'way{f}["place"]["informal"="yes"];'
-            ')->.v;.v out tags;.v map_to_area->.va;'
+            ')->.v;.v out tags center bb;.v map_to_area->.va;'
             'way(area.va)["highway"~"^(residential|living_street|service|footway|path|track|unclassified|'
             'pedestrian|steps)$"]["name"];'
             'out tags;')
@@ -213,6 +214,14 @@ def ciudad(nombre, pais, la, lo):
     vil = pedir(consulta_villas(sel, f)) or []
     tierra, inund, vias, lugares, villas, vcalles = [], [], [], [], [], []
     escuelas, vistas = [], set()
+    # 4 dic (el dueño: "todo por cercania, a 1 cuadra"): posicion de cada escuela y de cada villa.
+    epos, vpos = [], []
+
+    def punto(el):
+        c = el.get("center") or {}
+        la = c.get("lat", el.get("lat"))
+        lo = c.get("lon", el.get("lon"))
+        return (round(la, 5), round(lo, 5)) if la is not None and lo is not None else None
 
     def sumar(lista, vals):
         for v in vals:
@@ -223,6 +232,9 @@ def ciudad(nombre, pais, la, lo):
         t = el.get("tags") or {}
         name = t.get("name", "")
         if t.get("amenity"):
+            p = punto(el)
+            if p and list(p) not in epos:
+                epos.append(list(p))
             h = re.match(r"\d+", t.get("addr:housenumber", ""))
             if h and int(h.group()) > 0:
                 for calle in variantes(t.get("addr:street", "")):
@@ -249,16 +261,25 @@ def ciudad(nombre, pais, la, lo):
             sumar(vcalles, variantes(name))
         else:
             sumar(villas, [norm(name)])
+            p, b = punto(el), el.get("bounds")
+            if p and b:
+                k = math.cos(math.radians(p[0]))
+                r = max(abs(b["maxlat"] - b["minlat"]) * 110540.0, abs(b["maxlon"] - b["minlon"]) * 111320.0 * k) / 2.0
+                vpos.append([p[0], p[1], int(min(r, 1500))])
     o = {"ciudad": nombre, "t": int(time.time() * 1000), "fuente": "OpenStreetMap (ODbL)",
          "tierra": tierra, "vias": vias, "inundables": inund,
-         "lugares": [x for x in lugares if len(x) >= 4], "villas": villas, "villa_calles": vcalles}
-    return o, {"escuelas": escuelas}
+         "lugares": [x for x in lugares if len(x) >= 4], "villas": villas, "villa_calles": vcalles, "villas_pos": vpos}
+    return o, {"escuelas": escuelas, "pos": epos}
 
 
 def fresca(pais, nombre):
     try:
         with open(f"datos/osm/{pais}/{slug(nombre)}.json", encoding="utf-8") as fh:
-            t = json.load(fh).get("t", 0) / 1000
+            j = json.load(fh)
+        # 4 dic: las ciudades sin posiciones (escuelas y villas) se rehacen ya, aunque sean recientes.
+        if "villas_pos" not in j:
+            return False
+        t = j.get("t", 0) / 1000
         return time.time() - t < FRESCO_DIAS * 86400
     except Exception:
         return False
