@@ -13,15 +13,31 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 3
       matrix:
         include:
           - pais: PY
-            archivo: paraguay
+            archivo: south-america/paraguay
           - pais: AR
-            archivo: argentina
+            archivo: south-america/argentina
           - pais: BR
-            archivo: brazil
+            archivo: south-america/brazil
+          - pais: UY
+            archivo: south-america/uruguay
+          - pais: CL
+            archivo: south-america/chile
+          - pais: BO
+            archivo: south-america/bolivia
+          - pais: PE
+            archivo: south-america/peru
+          - pais: CO
+            archivo: south-america/colombia
+          - pais: EC
+            archivo: south-america/ecuador
+          - pais: VE
+            archivo: south-america/venezuela
+          - pais: MX
+            archivo: north-america/mexico
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +49,7 @@ jobs:
           sudo apt-get install -y -q osmium-tool
           pip install osmium
       - name: Bajar el mapa del pais (Geofabrik)
-        run: curl -sSfL -o /tmp/pais.osm.pbf "https://download.geofabrik.de/south-america/${{ matrix.archivo }}-latest.osm.pbf"
+        run: curl -sSfL -o /tmp/pais.osm.pbf "https://download.geofabrik.de/${{ matrix.archivo }}-latest.osm.pbf"
       - name: Armar ciudades de mas de 10 mil habitantes, aeropuertos, terminales, estaciones y peajes
         run: python osm_pais.py ${{ matrix.pais }} /tmp/pais.osm.pbf
       - name: Guardar
