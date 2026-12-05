@@ -279,6 +279,10 @@ def fresca(pais, nombre):
         # 4 dic: las ciudades sin posiciones (escuelas y villas) se rehacen ya, aunque sean recientes.
         if "villas_pos" not in j:
             return False
+        # 5 dic: las escuelas sin posicion (sin "pos") tampoco sirven para el aviso por cercania: se rehace.
+        with open(f"datos/osm/{pais}/esc_{slug(nombre)}.json", encoding="utf-8") as fh:
+            if "pos" not in json.load(fh):
+                return False
         t = j.get("t", 0) / 1000
         return time.time() - t < FRESCO_DIAS * 86400
     except Exception:
