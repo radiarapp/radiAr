@@ -237,7 +237,12 @@ def ciudad(c):
                 print("contorno fallo", b["nombre"], str(e)[:100], flush=True)
         if not claves and not todas and not anillos:
             continue
-        item = {"zona": f"{c['id']}: {b['nombre']}", "ciudad": gate, "claves": sorted(claves),
+        # 5 dic (el dueño: ZONA falsa por la calle "Bahia Blanca" de Ezpeleta, que estaba en la lista de calles de
+        # Gonzalez Catan): si la lista no tiene ciudad y la zona trae CALLES, solo vale si la direccion nombra el lugar.
+        lugar = gate
+        if not gate and por_barrio.get(b["nombre"]):
+            lugar = norm(re.sub(r"\(.*?\)", "", b["nombre"]))
+        item = {"zona": f"{c['id']}: {b['nombre']}", "ciudad": lugar, "claves": sorted(claves),
                 "fuente": b["fuente"], "fuente_tipo": b["tipo"], "estimado": True}
         if todas:
             item["todas"] = todas
