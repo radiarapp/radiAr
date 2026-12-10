@@ -28,13 +28,30 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q osmium-tool
           pip install osmium
-      - name: Bajar el mapa del pais (Geofabrik)
+      - name: Bajar el mapa del pais
+        # 10 dic: Geofabrik le rechaza la conexion a GitHub (curl 7, al instante). Se prueban
+        # varios lugares: el que conteste primero gana. Todos publican el mismo mapa.
         run: |
           df -h /tmp || true
-          for i in 1 2 3 4 5 6; do
-            curl -SL --fail-with-body -o /tmp/pais.osm.pbf "https://download.geofabrik.de/${{ matrix.archivo }}-latest.osm.pbf" && break
-            echo "fallo la bajada, intento $i"; sleep 90
+          bajado=0
+          for url in \
+            "https://download.geofabrik.de/${{ matrix.archivo }}-latest.osm.pbf" \
+            "https://download.openstreetmap.fr/extracts/${{ matrix.archivo }}-latest.osm.pbf" \
+            "https://ftp.fau.de/osm-planet/pbf/${{ matrix.archivo }}-latest.osm.pbf" ; do
+            for i in 1 2 3; do
+              echo "probando $url (intento $i)"
+              if curl -SL --fail --connect-timeout 30 --max-time 3600 -o /tmp/pais.osm.pbf "$url"; then
+                bajado=1
+                break
+              fi
+              sleep 30
+            done
+            if [ "$bajado" = "1" ]; then break; fi
           done
+          if [ "$bajado" != "1" ]; then
+            echo "no se pudo bajar el mapa de ningun lado"
+            exit 1
+          fi
           ls -la /tmp/pais.osm.pbf
       - name: Armar ciudades de mas de 10 mil habitantes, aeropuertos, terminales, estaciones y peajes
         run: python osm_pais.py ${{ matrix.pais }} /tmp/pais.osm.pbf
