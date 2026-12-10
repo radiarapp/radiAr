@@ -1,0 +1,30 @@
+name: Probar espejos del mapa
+# 10 dic: el 4 de diciembre Geofabrik se cayo y el mapa del mes no se actualizo, sin que nadie
+# se enterara. Antes de poner lugares de respaldo en los trabajos buenos, hay que saber cuales
+# andan de verdad. Esto no baja el mapa entero: solo pregunta si esta y cuanto pesa.
+on:
+  workflow_dispatch:
+jobs:
+  espejos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Preguntar a cada lugar
+        run: |
+          for pais in south-america/argentina south-america/paraguay south-america/brazil ; do
+            echo "=============================================="
+            echo "PAIS: $pais"
+            for url in \
+              "https://download.geofabrik.de/$pais-latest.osm.pbf" \
+              "https://download.openstreetmap.fr/extracts/$pais-latest.osm.pbf" \
+              "https://ftp.fau.de/osm-planet/pbf/$pais-latest.osm.pbf" \
+              "https://ftpmirror.your.org/pub/openstreetmap/pbf/$pais-latest.osm.pbf" \
+              "https://osm.openarchive.site/$pais-latest.osm.pbf" ; do
+              codigo=$(curl -sIL --connect-timeout 20 --max-time 60 -o /dev/null -w "%{http_code}" "$url" || echo "sin-conexion")
+              largo=$(curl -sIL --connect-timeout 20 --max-time 60 "$url" 2>/dev/null | grep -i "^content-length" | tail -1 | tr -d "\r")
+              echo "  $url"
+              echo "     codigo: $codigo   $largo"
+            done
+          done
+          echo "=============================================="
+          echo "Sirve el que diga codigo 200 y un content-length grande."
