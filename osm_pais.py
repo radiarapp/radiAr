@@ -12,6 +12,7 @@ No pisa las 73 ciudades que ya arma osm_ciudades.py (esas tienen el contorno ofi
 Salida (mismo formato que osm_ciudades.py, la app no cambia de formato):
   datos/osm/<PAIS>/<slug>.json      ciudad, t, fuente, tierra, vias, inundables, lugares, villas, villa_calles
   datos/osm/<PAIS>/esc_<slug>.json  {"escuelas": [{"c": calle, "h": altura}]}
+  datos/osm/<PAIS>/cal_<slug>.json  {"calles": [...]}  todas las calles con nombre de la ciudad
   datos/osm/<PAIS>/_indice.json     "ciudades" (slugs) y "lista" (nombre, slug, lat, lon, radio_km)
 
 Uso: python osm_pais.py <PAIS> <archivo.osm.pbf>
@@ -38,6 +39,10 @@ ABREV = [("general", "gral"), ("teniente", "tte"), ("mariscal", "mcal"), ("coron
          ("comandante", "cte"), ("almirante", "alte"), ("profesor", "prof"), ("santa", "sta"), ("doutor", "dr")]
 LUGARES = {"suburb", "quarter", "neighbourhood", "hamlet", "locality", "village"}
 MAX_POR_LISTA = 4000
+# 10 dic (el dueño): todas las calles con nombre de cada ciudad, en un archivo aparte.
+# Sirve para entender donde pasa algo cuando el chofer lo dice hablando, sin que tenga que
+# decir "avenida" o "calle". El archivo va aparte para no engordar el que ya baja el celular.
+CALLES_MAX = 20000
 # 29 nov (el dueño: "da muchas alertas de TIERRA"): una calle es de tierra solo si la mayor parte de sus metros
 # en la ciudad es de tierra y hay mas de 300 m de tierra (unas 3 cuadras, pedido del dueño). Antes bastaba un
 # tramo suelto. Las avenidas nunca.
@@ -437,8 +442,26 @@ def main():
     ahora = int(time.time() * 1000)
     nuevas, salteadas = 0, 0
     lista = []
-    for c, r in zip(ciudades, hd.res):
+    for i_c, (c, r) in enumerate(zip(ciudades, hd.res)):
         s = slug(c["n"])
+        # Las calles ya estaban contadas para saber cuales son de tierra: aca solo se guardan.
+        # Se guarda el nombre y tambien el nombre sin "avenida"/"calle" adelante, igual que hace
+        # la app, asi engancha lo mismo diga el chofer "avenida Mitre" o "Mitre".
+        cal = set()
+        for nombre in list(hd.largos[i_c].keys()) + list(r["vias"]):
+            n = norm(nombre)
+            for v in variantes(n):
+                cal.add(v)
+            # variantes() no corta el "avenida" de los nombres cortos ("avenida Mitre"), y el chofer
+            # dice "Mitre" a secas. Aca si se guarda tambien el nombre pelado.
+            for p in PREF:
+                if n.startswith(p) and len(n) - len(p) >= 4:
+                    cal.add(n[len(p):])
+                    break
+        with open(f"{d}/cal_{s}.json", "w", encoding="utf-8") as fh:
+            json.dump({"ciudad": c["n"], "t": ahora, "fuente": "OpenStreetMap (ODbL)",
+                       "calles": sorted(cal)[:CALLES_MAX]}, fh, ensure_ascii=False,
+                      separators=(",", ":"))
         lista.append({"n": c["n"], "s": s, "la": round(c["la"], 4), "lo": round(c["lo"], 4),
                       "radio_km": round(c["r"], 1), "habitantes": c["p"]})
         ruta = f"{d}/{s}.json"
