@@ -331,7 +331,7 @@ def main():
         d = f"datos/osm/{pais}"
         if not os.path.isdir(d):
             continue
-        todas = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json") and not f.startswith(("esc_", "_")))
+        todas = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json") and not f.startswith(("esc_", "cal_", "_")))
         # 29 nov: se conserva la "lista" con coordenadas que arma osm_pais.py (todas las ciudades de +50 mil)
         viejo = {}
         try:
