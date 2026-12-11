@@ -2,7 +2,7 @@ name: Mapa de todas las ciudades (pais completo)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "29 8 15 * *"
+    - cron: "29 8 15 1,4,7,10 *"
 permissions:
   contents: write
 concurrency:
