@@ -106,7 +106,7 @@ def main():
 
     ahora = datetime.now(timezone.utc)
     desde = (ahora - timedelta(days=dias)).isoformat()
-    filas = http(f"{url}/rest/v1/avisos?select=*&creado=gte.{desde}&order=creado.desc&limit=20000", clave)
+    filas = http(f"{url}/rest/v1/avisos?select=*&creado=gte.{urllib.parse.quote(desde)}&order=creado.desc&limit=20000", clave)
     print("avisos leidos:", len(filas))
 
     por_pais = {}
@@ -115,7 +115,7 @@ def main():
         por_pais.setdefault(p, []).append(f)
 
     os.makedirs(SALIDA, exist_ok=True)
-    for pais, lista in por_pais.items():
+    for pais, lista in {**{p: [] for p in palabras}, **por_pais}.items():
         pal = palabras.get(pais) or palabras.get("AR") or {}
         lugares = pal.get("lugares", [])
         temporales = set(pal.get("temporales", []))
