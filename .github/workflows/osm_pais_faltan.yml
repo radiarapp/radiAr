@@ -1,10 +1,10 @@
-name: Mapa pais completo (solo Brasil)
+name: Mapa pais completo (Paraguay y Uruguay)
 on:
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: osm-pais-faltan-${{ github.ref }}
+  group: osm-pais-pyuy-${{ github.ref }}
 jobs:
   pais:
     runs-on: ubuntu-latest
@@ -14,8 +14,10 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - pais: BR
-            archivo: south-america/brazil
+          - pais: PY
+            archivo: south-america/paraguay
+          - pais: UY
+            archivo: south-america/uruguay
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
