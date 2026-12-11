@@ -17,7 +17,7 @@ import json
 import os
 import re
 import unicodedata
-import urllib.request
+import urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 CONFIG = "datos/avisos/config.json"
