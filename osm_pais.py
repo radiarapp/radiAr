@@ -559,7 +559,7 @@ def main():
                       separators=(",", ":"))
         nuevas += 1
     # indice: todas las ciudades con archivo (las 73 de antes y las nuevas) y la lista con coordenadas
-    todas = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json") and not f.startswith(("esc_", "_")))
+    todas = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json") and not f.startswith(("esc_", "cal_", "_")))
     with open(f"{d}/_indice.json", "w", encoding="utf-8") as fh:
         json.dump({"pais": pais, "ciudades": todas, "lista": lista, "min_habitantes": MIN_POB,
                    "fuente": "OpenStreetMap (ODbL)"}, fh, ensure_ascii=False, separators=(",", ":"))
