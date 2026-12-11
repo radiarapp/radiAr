@@ -1,7 +1,7 @@
 {
   "_nota": "radiAr: avisos de los choferes. Este archivo manda. Si se cambia aca, los celulares lo toman solos y no hace falta una app nueva.",
   "version": 1,
-  "avisar": false,
+  "avisar": true,
   "_avisar": "El interruptor. En false ningun celular manda nada. Ponerlo en true cuando este todo probado.",
   "url": "https://kaegemflxjedhbuzzoen.supabase.co",
   "clave": "sb_publishable_mT1wS5wCg3IqwY7VLwDdhQ_3vbE-r58",
