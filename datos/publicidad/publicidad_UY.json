@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "pais": "UY",
+  "_como_se_carga": "Un aviso por comercio. titulo y texto cortos. desde y hasta en formato aaaa-mm-dd. tel para llamar, wa para WhatsApp (solo numeros, con codigo de pais). Si la lista queda vacia, en la app no se dibuja nada.",
+  "avisos": []
+}
