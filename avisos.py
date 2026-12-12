@@ -127,6 +127,13 @@ def main():
             hecho = norm(f.get("hecho"))
             texto = f.get("texto") or ""
             clave_lugar = lugar_clave(texto, lugares)
+            # 12 dic (el dueno): el celular ya reconoce calles de su mapa aunque el chofer no diga
+            # "avenida" ni "calle" ("piquete en republica de cuba"). Ese nombre ya viene resuelto
+            # en la columna "lugar": si el texto solo no alcanza, la llave se arma con eso.
+            if not clave_lugar and lugares:
+                lug = norm(f.get("lugar") or "")
+                if lug:
+                    clave_lugar = lugar_clave(lugares[0] + " " + lug, lugares)
             if not clave_lugar or not hecho:
                 continue
             try:
