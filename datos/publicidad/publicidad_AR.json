@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "pais": "AR",
+  "_como_se_carga": "Un aviso por comercio. titulo y texto cortos. desde y hasta en formato aaaa-mm-dd. tel para llamar, wa para WhatsApp (solo numeros, con codigo de pais: 5491122334455). Si la lista queda vacia, en la app no se dibuja nada.",
+  "_ejemplo": {"titulo": "Gomeria El Rayo", "texto": "Cubiertas y alineacion. De 8 a 20.", "zona": "Quilmes", "tel": "1122334455", "wa": "5491122334455", "desde": "2026-12-01", "hasta": "2027-01-31"},
+  "avisos": []
+}
