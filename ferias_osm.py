@@ -87,6 +87,11 @@ def horarios(oh):
             continue
         m = re.fullmatch(r"([A-Za-z,\- ]+?)\s+((?:\d{1,2}:\d{2}-\d{1,2}:\d{2},?\s*)+)", regla)
         if not m:
+            # Solo dias, sin horario: se toma 08:00 a 17:00 en vez de descartar la feria.
+            m2 = re.fullmatch(r"((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:\s*,\s*(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)", regla)
+            ds2 = dias_de(m2.group(1).replace(" ", "")) if m2 else None
+            if ds2:
+                sal.append({"dias": [DIAS[d] for d in sorted(set(ds2))], "desde": "08:00", "hasta": "17:00"})
             continue
         ds = dias_de(m.group(1).replace(" ", ""))
         if not ds:
@@ -171,7 +176,7 @@ def manuales(pais):
     for f in fs:
         if f.get("pais", "AR") != pais:
             continue
-        sal.append({"nombre": f["nombre"], "horarios": [{"dias": f["dias"], "desde": f["desde"], "hasta": f["hasta"]}],
+        sal.append({"nombre": f["nombre"], "horarios": [{"dias": f["dias"], "desde": f.get("desde") or "08:00", "hasta": f.get("hasta") or "17:00"}],
                     "meses": f.get("meses"), "claves": [norm(c) for c in f.get("claves", [])], "todas": f.get("todas", []),
                     "fuente": f.get("fuente", ""), "fuente_tipo": "medio", "estimado": True})
     return sal
