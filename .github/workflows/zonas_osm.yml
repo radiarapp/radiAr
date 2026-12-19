@@ -16,8 +16,17 @@ jobs:
           python-version: "3.12"
       - name: Instalar librerias
         run: pip install osmium shapely
-      - name: Bajar el mapa de Paraguay (Geofabrik)
-        run: curl -sSfL --retry 6 --retry-delay 60 --retry-all-errors -o /tmp/pais.osm.pbf "https://download.geofabrik.de/south-america/paraguay-latest.osm.pbf"
+      - name: Bajar el mapa de Paraguay (Geofabrik o espejo)
+        run: |
+          for i in 1 2 3 4; do
+            for u in "https://download.geofabrik.de/south-america/paraguay-latest.osm.pbf" "https://download.openstreetmap.fr/extracts/south-america/paraguay-latest.osm.pbf"; do
+              echo "probando $u"
+              if curl -sSfL --connect-timeout 30 --max-time 600 -o /tmp/pais.osm.pbf "$u"; then exit 0; fi
+            done
+            sleep 30
+          done
+          echo "No se pudo bajar el mapa"
+          exit 1
       - name: Asentamientos de Paraguay con contorno
         run: python zonas_osm.py PY /tmp/pais.osm.pbf
       - name: Guardar
