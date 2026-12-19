@@ -184,6 +184,17 @@
      "directo": true,
      "fuente": "Reporte de choferes de apps (lista compartida por el dueño de radiAr, 2/11/2026): Almirante Brown",
      "tipo": "reporte de choferes"
+    },
+    {
+     "nombre": "Villa Vatteone",
+     "alias": [
+      "Vatteone",
+      "Vatone",
+      "Vattone"
+     ],
+     "directo": true,
+     "fuente": "Reporte del dueño de radiAr, chofer de apps (19/12/2026): Florencio Varela, la marca como zona de riesgo (estimado, localidad completa)",
+     "tipo": "reporte de choferes"
     }
    ]
   },
