@@ -1,4 +1,4 @@
-name: Zonas de alerta (todas las villas)
+undefinedname: Zonas de alerta (todas las villas)
 on:
   workflow_dispatch:
   schedule:
