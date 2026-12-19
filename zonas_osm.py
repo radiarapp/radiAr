@@ -57,31 +57,44 @@ class Asentamientos(osmium.SimpleHandler):
         super().__init__()
         self.pais = pais
         self.items = []
+        self.cuenta = {"residential=informal": 0, "informal=yes": 0, "landuse=residential": 0, "nombre asentamiento": 0}
 
-    def way(self, w):
-        t = w.tags
+    def area(self, a):
+        t = a.tags
         try:
-            if not informal(t):
+            if t.get("landuse") == "residential":
+                self.cuenta["landuse=residential"] += 1
+            if t.get("residential") == "informal":
+                self.cuenta["residential=informal"] += 1
+            if t.get("informal") == "yes":
+                self.cuenta["informal=yes"] += 1
+            nom = (t.get("name") or "").lower()
+            nombrado = "asentamiento" in nom
+            if nombrado:
+                self.cuenta["nombre asentamiento"] += 1
+            if not (informal(t) or nombrado):
                 return
-            pts = [(n.lon, n.lat) for n in w.nodes if n.location.valid()]
-            if len(pts) < 4 or pts[0] != pts[-1]:
-                return
-            p = Polygon(pts)
-            if not p.is_valid:
-                p = p.buffer(0)
-            if p.is_empty or not hasattr(p, "exterior"):
-                return
-            poly = contorno(p)
-            if not poly:
-                return
-            c = p.centroid
-            nombre = (t.get("name") or "asentamiento").strip()
-            self.items.append({
-                "zona": f"{PREFIJO}{nombre} ({self.pais})", "claves": [], "fuente": FUENTE,
-                "fuente_tipo": "medio", "estimado": True,
-                "centro": [round(c.y, 5), round(c.x, 5)], "r": radio(p), "poly": [poly],
-            })
-        except Exception:
+            for ring in a.outer_rings():
+                pts = [(n.lon, n.lat) for n in ring if n.location.valid()]
+                if len(pts) < 4:
+                    continue
+                p = Polygon(pts)
+                if not p.is_valid:
+                    p = p.buffer(0)
+                if p.is_empty or not hasattr(p, "exterior"):
+                    continue
+                poly = contorno(p)
+                if not poly:
+                    continue
+                c = p.centroid
+                nombre = (t.get("name") or "asentamiento").strip()
+                self.items.append({
+                    "zona": f"{PREFIJO}{nombre} ({self.pais})", "claves": [], "fuente": FUENTE,
+                    "fuente_tipo": "medio", "estimado": True,
+                    "centro": [round(c.y, 5), round(c.x, 5)], "r": radio(p), "poly": [poly],
+                })
+        except Exception as e:
+            print("error en area:", e, flush=True)
             return
 
 
@@ -92,6 +105,7 @@ def main():
     pais, pbf = sys.argv[1].upper(), sys.argv[2]
     h = Asentamientos(pais)
     h.apply_file(pbf, locations=True)
+    print("etiquetas vistas:", h.cuenta, flush=True)
     if not h.items:
         print("sin asentamientos: no se toca el archivo", flush=True)
         sys.exit(0)
