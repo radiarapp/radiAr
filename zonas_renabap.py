@@ -10,7 +10,7 @@ Corre DESPUES de zonas_alerta.py y agrega sus items a datos/zonas/zona_alerta_AR
 - "claves": las calles que quedan casi enteras adentro de la villa (solo en los partidos donde trabaja la app,
   porque pide el mapa de calles a OpenStreetMap) y el nombre del barrio si es distintivo (no es una calle del
   partido ni un nombre comun).
-- "centro": el centro del barrio. Sin contorno, para que el archivo no pese en el celu.
+- "centro": el centro del barrio; "poly": su contorno simplificado (hasta 15 puntos por parte) para medir la distancia al borde.
 Es un dato de ubicacion, no un juicio sobre las personas. En pantalla solo dice ZONA ALERTA.
 Necesita: pip install shapely. Usa las funciones de zonas_alerta.py.
 """
@@ -131,6 +131,31 @@ def radio(g):
     except Exception:
         return 150
 
+def contorno(g):
+    """Contorno simplificado del barrio: hasta 3 partes, cada una con 15 puntos o menos, [lat, lon, lat, lon, ...].
+    19 dic (el dueño: exactitud a 100 m): la app mide la distancia al borde real y no a un circulo."""
+    try:
+        partes = list(g.geoms) if hasattr(g, "geoms") else [g]
+        partes = sorted([p for p in partes if getattr(p, "area", 0) > 0], key=lambda p: -p.area)[:3]
+        anillos = []
+        for p in partes:
+            s = p
+            for tol in (0.00003, 0.00006, 0.0001, 0.0002, 0.0004, 0.0008):
+                s = p.simplify(tol, preserve_topology=True)
+                if hasattr(s, "exterior") and len(s.exterior.coords) <= 15:
+                    break
+            if not hasattr(s, "exterior"):
+                continue
+            plano = []
+            for x, y in s.exterior.coords:
+                plano += [round(y, 5), round(x, 5)]
+            if len(plano) >= 8:
+                anillos.append(plano)
+        return anillos
+    except Exception:
+        return []
+
+
 def main():
     inicio = time.time()
     lista = za.renabap()
@@ -184,6 +209,9 @@ def main():
             nuevos.append({"zona": f"{PREFIJO}{nombre} ({b['partido']})", "ciudad": gate, "claves": sorted(claves),
                            "fuente": FUENTE, "fuente_tipo": "oficial", "estimado": True,
                            "centro": [round(c.y, 5), round(c.x, 5)], "r": radio(b["geom"])})
+            pol = contorno(b["geom"])
+            if pol:
+                nuevos[-1]["poly"] = pol
     obj["items"] = previos + nuevos
     obj["generado"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     obj["renabap"] = {"barrios": len(lista), "cargados": len(nuevos), "con_calles": con_calle}
