@@ -146,10 +146,10 @@ def main():
         nombre = str(rec.get(cn) or "").strip()
         muni = norm(rec.get(cm))
         n = norm(nombre)
-        if not nombre or not muni or (muni, nucleo(n)) in ya or not nombre_util(n):
+        if not nombre or not muni or (muni, nucleo(n)) in ya:
             continue
         item = {"zona": f"{PREFIJO}{nombre} ({rec.get(cm)}{'-' + str(rec.get(cu)) if cu else ''})", "ciudad": muni,
-                "claves": [n], "fuente": FUENTE, "fuente_tipo": "oficial", "estimado": True}
+                "claves": [n] if nombre_util(n) else [], "fuente": FUENTE, "fuente_tipo": "oficial", "estimado": True}
         try:
             g = shape(sr.shape.__geo_interface__)
             c = g.centroid
