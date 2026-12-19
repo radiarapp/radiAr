@@ -65,6 +65,44 @@ def columna(campos, patrones):
     return None
 
 
+def contorno(g):
+    """Contorno simplificado (hasta 3 partes, 15 puntos o menos cada una), [lat, lon, lat, lon, ...]."""
+    try:
+        partes = list(g.geoms) if hasattr(g, "geoms") else [g]
+        partes = sorted([p for p in partes if getattr(p, "area", 0) > 0], key=lambda p: -p.area)[:3]
+        anillos = []
+        for p in partes:
+            s = p
+            for tol in (0.00003, 0.00006, 0.0001, 0.0002, 0.0004, 0.0008):
+                s = p.simplify(tol, preserve_topology=True)
+                if hasattr(s, "exterior") and len(s.exterior.coords) <= 15:
+                    break
+            if not hasattr(s, "exterior"):
+                continue
+            plano = []
+            for x, y in s.exterior.coords:
+                plano += [round(y, 5), round(x, 5)]
+            if len(plano) >= 8:
+                anillos.append(plano)
+        return anillos
+    except Exception:
+        return []
+
+
+def radio(g):
+    """Metros del centro al punto mas lejano del barrio (circulo de respaldo)."""
+    import math
+    try:
+        c = g.centroid
+        k = math.cos(math.radians(c.y))
+        h = g.convex_hull
+        pts = list(h.exterior.coords) if hasattr(h, "exterior") else []
+        m = max(math.hypot((x - c.x) * 111320.0 * k, (y - c.y) * 110540.0) for x, y in pts)
+        return int(round(max(m, 30)))
+    except Exception:
+        return 150
+
+
 def main():
     import shapefile
     from shapely.geometry import shape
@@ -113,8 +151,13 @@ def main():
         item = {"zona": f"{PREFIJO}{nombre} ({rec.get(cm)}{'-' + str(rec.get(cu)) if cu else ''})", "ciudad": muni,
                 "claves": [n], "fuente": FUENTE, "fuente_tipo": "oficial", "estimado": True}
         try:
-            c = shape(sr.shape.__geo_interface__).centroid
+            g = shape(sr.shape.__geo_interface__)
+            c = g.centroid
             item["centro"] = [round(c.y, 5), round(c.x, 5)]
+            item["r"] = radio(g)
+            pol = contorno(g)
+            if pol:
+                item["poly"] = pol
         except Exception:
             pass
         nuevos.append(item)
