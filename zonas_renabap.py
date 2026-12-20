@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 import zonas_alerta as za
 
 SALIDA = "datos/zonas/zona_alerta_AR.json"
-TOPE_MIN = 240
+TOPE_MIN = 100  # 19 dic: pasado este tiempo ya no se piden calles; los contornos siempre se escriben (el paso de GitHub corta a los 150 min)
 PREFIJO = "renabap: "
 FUENTE = "Registro Nacional de Barrios Populares (RENABAP, Ministerio de Desarrollo Social / Capital Humano)"
 
