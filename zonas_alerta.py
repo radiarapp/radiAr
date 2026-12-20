@@ -276,6 +276,7 @@ def main():
         sys.exit(1)
     os.makedirs("datos/zonas", exist_ok=True)
     for pais, items in por_pais.items():
+        items = items + [i for i in (json.load(open(f"datos/zonas/zona_alerta_{pais}.json", encoding="utf-8")).get("items", []) if os.path.exists(f"datos/zonas/zona_alerta_{pais}.json") else []) if str(i.get("zona", "")).startswith("osm: ") and i.get("zona") not in {j.get("zona") for j in items}]
         obj = {"schema_version": 1, "pais": pais, "etiqueta": "ZONA ALERTA", "nota": nota,
                "generado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                "barrios_sin_poligono": sin, "items": items}
