@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade do radiAr</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:20px;line-height:1.6;color:#1b1b1f}
+h1{font-size:1.7em}h2{font-size:1.2em;margin-top:1.8em;border-bottom:1px solid #ddd;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:.93em}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f1f5}.caixa{background:#f4f7ff;border:1px solid #c9d6ff;padding:10px 14px;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Política de Privacidade do radiAr</h1>
+<p><strong>Versão de 21 de dezembro de 2026.</strong> Aplica-se ao aplicativo radiAr (pacote com.proyecto.radiAr) para Android, distribuído pelo Google Play.</p>
+
+<div class="caixa">
+<p><strong>Resumo.</strong> O radiAr calcula o ganho líquido estimado de cada oferta de corrida. O texto das ofertas, os endereços, os dados do passageiro e os seus ganhos são processados somente no seu celular e descartados; não são enviados a nenhum servidor. Não há conta, cadastro nem login. Há dois recursos opcionais que enviam dados limitados, descritos no item 5.</p>
+</div>
+
+<h2>1. Controlador e canal de contato</h2>
+<p>O controlador dos dados tratados pelo aplicativo é o próprio radiAr. Canal para exercer direitos e tirar dúvidas sobre esta Política: <a href="mailto:radiar.soporte@gmail.com">radiar.soporte@gmail.com</a>. Este canal atende também às solicitações previstas no art. 18 da Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018).</p>
+
+<h2>2. Dados tratados, finalidade e conservação</h2>
+<table>
+<tr><th>Dado</th><th>Finalidade</th><th>Onde fica e por quanto tempo</th><th>É enviado?</th></tr>
+<tr><td>Texto visível da oferta nos apps de corrida compatíveis (valor, minutos, quilômetros, endereços e etiquetas), lido pelo serviço de acessibilidade</td><td>Calcular e exibir o ganho líquido estimado</td><td>Memória do celular, apenas durante o cálculo</td><td>Não</td></tr>
+<tr><td>Imagem da tela do app de corrida, quando o app não fornece o texto</td><td>Reconhecimento de texto no próprio aparelho (Google ML Kit)</td><td>Memória do celular; descartada ao terminar</td><td>Não</td></tr>
+<tr><td>Dados do passageiro que apareçam na oferta (nome, avaliação)</td><td>Nenhuma. São ignorados</td><td>Não são armazenados</td><td>Não</td></tr>
+<tr><td>Dados que você cadastra: veículo, combustível, consumo, metas, viagens e gastos que você anota</td><td>Calcular o seu custo por quilômetro e o seu balanço</td><td>Armazenamento interno do radiAr, até você apagar</td><td>Não</td></tr>
+<tr><td>Localização aproximada ou precisa, somente quando você toca nos botões de busca de lugares próximos</td><td>Mostrar lugares próximos (posto, borracharia, delegacia, hospital)</td><td>Não é armazenada</td><td>Enviada uma vez ao OpenStreetMap (Nominatim) e ao aplicativo de mapas que você escolher</td></tr>
+<tr><td>Dados de publicidade (identificador de publicidade, endereço IP, dados do dispositivo, interação com anúncios)</td><td>Exibir anúncios</td><td>Tratados pelo Google AdMob</td><td>Sim, ao Google (item 6)</td></tr>
+<tr><td>Dados técnicos de diagnóstico do reconhecimento de texto</td><td>Funcionamento e desempenho do componente do Google</td><td>Tratados pelo Google</td><td>Sim, ao Google; nunca a imagem nem o texto</td></tr>
+</table>
+
+<h2>3. Uso do serviço de acessibilidade</h2>
+<p>O radiAr utiliza o serviço de acessibilidade do Android exclusivamente para ler, nos aplicativos de corrida compatíveis, a oferta que o motorista já vê na tela. Os aplicativos compatíveis no Brasil são o Uber Driver (com.ubercab.driver), o 99 Motorista (com.app99.driver) e o inDrive (sinet.startup.inDriver). O serviço está limitado a uma lista fechada de pacotes e não lê nenhum outro aplicativo.</p>
+<ul>
+<li>O radiAr <strong>não é uma ferramenta de acessibilidade</strong> para pessoas com deficiência; usa essa interface do Android apenas para a função descrita acima.</li>
+<li>O radiAr <strong>não aceita nem recusa corridas</strong>, não toca na tela, não preenche campos e não executa ações em nome do motorista.</li>
+<li>Não lê senhas, mensagens nem dados de contato, e não solicita usuário ou senha de nenhum aplicativo.</li>
+<li>Pode ser exibido o nome ou a avaliação do passageiro na oferta; o radiAr os ignora e não os armazena.</li>
+<li>O serviço só é ativado por você, nas configurações de acessibilidade do Android, depois de um aviso destacado dentro do app e do seu consentimento. Você pode desativá-lo a qualquer momento.</li>
+</ul>
+
+<h2>4. Bases legais (LGPD, art. 7º)</h2>
+<ul>
+<li><strong>Consentimento</strong> (art. 7º, I): para a leitura da tela por acessibilidade e para a localização, que você autoriza ao ativar o serviço e ao conceder a permissão. Pode ser revogado a qualquer momento, desativando o serviço ou a permissão.</li>
+<li><strong>Execução do serviço solicitado por você</strong> (art. 7º, V): cálculo do ganho líquido e do balanço com os dados que você cadastra.</li>
+<li><strong>Legítimo interesse</strong> (art. 7º, IX): limite diário e suspensão de uso abusivo dos avisos de voz (item 5), com tratamento mínimo e sem vínculo a conta ou identidade.</li>
+</ul>
+
+<h2>5. Informações que o radiAr envia</h2>
+<p>O radiAr não envia o texto das ofertas, os endereços, os dados dos passageiros nem os seus ganhos. Há apenas dois casos de envio, ambos sob o seu controle:</p>
+<ol>
+<li><strong>Aviso de voz para outros motoristas</strong>, quando disponível e somente quando você o aciona. São enviados a frase que você ditou (até 200 caracteres), o tipo de ocorrência e o local reconhecidos nela, o país e um identificador aleatório gerado no seu celular. Esse identificador não está vinculado a conta, e-mail ou telefone; serve apenas para aplicar um limite diário de avisos e suspender usos abusivos. Os avisos são mantidos por 31 dias e depois eliminados automaticamente.</li>
+<li><strong>&ldquo;Compartilhar quanto a região paga&rdquo;</strong>, recurso voluntário e <strong>desativado por padrão</strong>. Se você o ativar na configuração inicial ou, a qualquer momento, nos Ajustes, o radiAr envia, no máximo uma vez a cada trinta minutos, o bairro e a cidade (nunca a rua nem o número), a hora, o dia da semana e o valor médio por quilômetro das ofertas vistas, com o mesmo identificador aleatório. Os dados são usados apenas para calcular médias por região e horário, publicadas de forma agregada e somente quando vêm de pelo menos dois motoristas distintos. Você pode desativar o recurso quando quiser.</li>
+</ol>
+<p>Esses dados são hospedados em provedor de infraestrutura em nuvem. O radiAr não vende dados, não os usa para perfilar o usuário com redes de publicidade e não os compartilha com os aplicativos de corrida.</p>
+
+<h2>6. Compartilhamento com terceiros e transferência internacional</h2>
+<ul>
+<li><strong>Google AdMob</strong> (anúncios exibidos apenas nas telas do próprio radiAr, nunca sobre outros apps nem durante uma corrida). Mais informações: <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>. Você pode redefinir o identificador de publicidade ou limitar anúncios personalizados nas configurações do Android.</li>
+<li><strong>Google ML Kit</strong>: reconhecimento de texto no aparelho; envia ao Google apenas dados técnicos de diagnóstico.</li>
+<li><strong>OpenStreetMap (Nominatim)</strong>: recebe a localização quando você usa os botões de lugares próximos.</li>
+<li><strong>GitHub Pages</strong>: o radiAr baixa listas públicas (eventos, áreas, preços, avisos). O aparelho apenas solicita os arquivos; o GitHub registra o endereço IP como qualquer site.</li>
+<li><strong>Serviços meteorológicos públicos</strong>: o radiAr baixa avisos de chuva.</li>
+</ul>
+<p>Google, GitHub e provedores de nuvem podem operar fora do Brasil. A transferência internacional ocorre nos termos do art. 33 da LGPD, com base no seu consentimento e na execução do serviço, e sempre limitada aos dados descritos neste item.</p>
+
+<h2>7. Conservação e eliminação</h2>
+<p>Os dados locais permanecem no seu celular até você apagá-los em <em>Ajustes &gt; Apagar meus dados</em> ou desinstalar o aplicativo. Esses dados ficam fora da cópia de segurança do Android. Os avisos de voz são eliminados em 31 dias. Os dados de publicidade seguem a política do Google.</p>
+
+<h2>8. Segurança</h2>
+<p>As conexões usam HTTPS. Como as ofertas são processadas apenas no aparelho, não existe base de dados com as suas ofertas ou ganhos. Os dados do radiAr ficam no armazenamento interno do aplicativo, protegido pelo sistema Android.</p>
+
+<h2>9. Seus direitos (LGPD, art. 18)</h2>
+<p>Você pode solicitar: confirmação da existência de tratamento; acesso; correção de dados incompletos, inexatos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade; portabilidade; eliminação dos dados tratados com consentimento; informação sobre compartilhamento; informação sobre a possibilidade de não fornecer consentimento e suas consequências; e revogação do consentimento. Como o radiAr não mantém conta nem cadastro, quase todos os dados estão no seu celular, onde você pode exercer esses direitos diretamente. Para os dados dos itens 5 e 6, escreva ao canal do item 1; responderemos no prazo legal.</p>
+<p>Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd">gov.br/anpd</a>.</p>
+
+<h2>10. Crianças e adolescentes</h2>
+<p>O radiAr é destinado exclusivamente a maiores de 18 anos, motoristas de aplicativos de corrida, e não é dirigido a crianças ou adolescentes, nos termos do Estatuto Digital da Criança e do Adolescente (Lei nº 15.211/2025). Não coletamos conscientemente dados de menores.</p>
+
+<h2>11. Independência em relação aos aplicativos de corrida</h2>
+<p>O radiAr é independente. Não é afiliado, patrocinado nem endossado por Uber, 99, inDrive ou qualquer outra empresa. Os nomes são usados apenas para indicar com quais aplicativos funciona. Os valores exibidos são estimativas e não garantem ganhos.</p>
+
+<h2>12. Alterações</h2>
+<p>Esta Política pode ser atualizada. Quando a alteração exigir novo consentimento, o aplicativo o solicitará antes de usar os dados. A data da versão vigente consta no início deste documento.</p>
+
+<h2>13. Contato</h2>
+<p><a href="mailto:radiar.soporte@gmail.com">radiar.soporte@gmail.com</a></p>
+</body>
+</html>
