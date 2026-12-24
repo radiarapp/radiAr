@@ -1,9 +1,11 @@
 # Zonas de riesgo de Ciudad de Mexico: manchas chicas a partir de denuncias oficiales (FGJ).
 # Sin librerias. Solo coordenadas y colonia: ningun dato de personas.
-import csv, io, json, math, sys, urllib.request, datetime as dt, unicodedata, collections
+import csv, io, json, math, sys, urllib.request, datetime as dt, unicodedata, collections, zipfile, tempfile, shutil
 
 API = "https://datos.cdmx.gob.mx/api/3/action/package_show?id=carpetas-de-investigacion-fgj-de-la-ciudad-de-mexico"
 SALIDA = "datos/zonas/zona_alerta_MX.json"
+# Copia publica del mismo archivo oficial (la usa hoyodecrimen.com): el portal de la ciudad corta las bajadas.
+ESPEJO = "https://d.diegovalle.net/hoyodecrimen/carpetasFGJ_acumulado_2025_01.csv.zip"
 RADIO = 40.0      # mancha de 100 m como maximo
 BORDE = 10.0
 MINIMO = 4        # denuncias en la misma mancha, ultimos 24 meses
@@ -40,8 +42,21 @@ def recursos():
     return csvs
 
 
-def filas(url):
+def lineas(url):
     with abrir(url) as r:
+        if not url.endswith(".zip"):
+            yield r
+            return
+        tmp = tempfile.TemporaryFile()
+        shutil.copyfileobj(r, tmp)
+    with zipfile.ZipFile(tmp) as z:
+        nombre = max(z.infolist(), key=lambda i: i.file_size)
+        with z.open(nombre) as f:
+            yield f
+
+
+def filas(url):
+    for r in lineas(url):
         txt = io.TextIOWrapper(r, encoding="utf-8", errors="replace", newline="")
         for f in csv.DictReader(txt):
             yield {norm(k).lower().strip(): v for k, v in f.items() if k}
@@ -143,12 +158,12 @@ def manchas(datos):
 
 
 def main():
-    res = recursos()
-    anio = dt.date.today().year
-    urls = [x["url"] for x in res if any(str(a) in x.get("name", "") + x["url"] for a in (anio, anio - 1, anio - 2))]
-    if not urls:
-        urls = [x["url"] for x in res]
-    datos = puntos(urls)
+    datos = puntos([ESPEJO])
+    if not datos:
+        res = recursos()
+        anio = dt.date.today().year
+        urls = [x["url"] for x in res if any(str(a) in x.get("name", "") + x["url"] for a in (anio, anio - 1, anio - 2))]
+        datos = puntos(urls or [x["url"] for x in res])
     print("denuncias utiles:", len(datos), "hasta", max((d[0] for d in datos), default=None))
     items = manchas(datos)
     print("manchas:", len(items))
