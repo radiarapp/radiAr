@@ -179,7 +179,9 @@ def boliches():
     vistos = {(round(b["la"], 3), round(b["lo"], 3)) for b in lista}
     for f in denue("72"):
         p = punto(f)
-        if not p or str(f.get("codigo_act")) != "722411":
+        codigo = str(f.get("codigo_act"))
+        antro = codigo == "722412" and re.search(r"\b(antro|disco|discoteca|discotheque|night ?club|club nocturno)\b", norm(f.get("nom_estab")))
+        if not p or (codigo != "722411" and not antro):
             continue
         k = (round(p[0], 3), round(p[1], 3))
         if k in vistos:
@@ -188,6 +190,9 @@ def boliches():
         b = {"n": f.get("nom_estab"), "c": (f.get("nom_vial") or "").strip() or None, "h": altura(f.get("numero_ext")),
              "ciudad": f.get("municipio"), "la": p[0], "lo": p[1]}
         lista.append({x: y for x, y in b.items() if y is not None})
+    for b in lista:  # "Avenida Coronado" -> "coronado": la oferta escribe "Av." y asi coincide
+        if b.get("c"):
+            b["c"] = calle(b["c"]) or b["c"]
     guardar(ruta, {"pais": "MX", "t": int(time.time() * 1000), "fuente": "OpenStreetMap (ODbL) e INEGI DENUE", "boliches": lista})
     print("BOLICHES", len(lista), flush=True)
 
