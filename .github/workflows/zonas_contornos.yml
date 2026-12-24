@@ -1,0 +1,51 @@
+name: Contornos de zonas de choferes
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Zonas de alerta (todas las villas)"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - zonas_contornos.py
+      - fuentes/zonas_contornos_extra_AR.json
+      - .github/workflows/zonas_contornos.yml
+permissions:
+  contents: write
+jobs:
+  contornos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar librerias
+        run: pip install osmium shapely
+      - name: Bajar el mapa de Argentina (Geofabrik o espejo)
+        run: |
+          for i in 1 2 3 4; do
+            for u in "https://download.geofabrik.de/south-america/argentina-latest.osm.pbf" "https://download.openstreetmap.fr/extracts/south-america/argentina-latest.osm.pbf"; do
+              if curl -sSfL --connect-timeout 30 --max-time 900 -o /tmp/pais.osm.pbf "$u"; then exit 0; fi
+            done
+            sleep 30
+          done
+          exit 1
+      - name: Contornos
+        run: python zonas_contornos.py /tmp/pais.osm.pbf
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/zonas || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Contornos de zonas de choferes"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 30
+          done
+          exit 1
