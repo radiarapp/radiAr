@@ -12,7 +12,7 @@
 ],
 "por_calles":[
 {"zona":"quilmes_choferes: Triángulo de Bernal","calles":["Pilcomayo","Avenida Dardo Rocha","Avenida Los Quilmes","Bermejo"],"fuente":"http://sincomentariosimm.blogspot.com/2010/09/triangulo-de-bernal.html","falta":"calcular las esquinas con el mapa"},
-{"zona":"caba_choferes: Piedrabuena","calles":["Avenida General Paz","Avenida Eva Perón","Avenida Piedra Buena","Avenida Castañares"],"fuente":"https://www.treslineas.com.ar/barrio-piedrabuena-papel-tijera-n-345457.html","falta":"calcular las esquinas con el mapa"},
+{"zona":"caba_choferes: Piedrabuena","calles":["Avenida General Paz","Avenida Eva Perón","Avenida Piedra Buena","Avenida Castañares"],"tolerancia":300,"fuente":"https://www.treslineas.com.ar/barrio-piedrabuena-papel-tijera-n-345457.html","falta":"calcular las esquinas con el mapa"},
 {"zona":"oeste_choferes: La Perla (Moreno)","calles":["Alfonsina Storni","La Plata","Tablada","México"],"seguro":false,"fuente":"https://iduar.moreno.gob.ar/2025/08/12/finalizaron-las-ultimas-116-viviendas-del-barrio-la-perla/","falta":"calcular las esquinas con el mapa"}
 ],
 "por_punto":[
