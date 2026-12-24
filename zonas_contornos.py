@@ -17,7 +17,7 @@ RECUADROS = {
     "quilmes_choferes: Triángulo de Bernal": (-34.760, -58.340, -34.680, -58.260),
     "caba_choferes: Piedrabuena": (-34.700, -58.495, -34.655, -58.450),
     "caba_choferes: Pavón y Salta": (-34.645, -58.395, -34.615, -58.370),
-    "quilmes_choferes: Acceso Sudeste en Bernal": (-34.720, -58.315, -34.680, -58.260),
+    "quilmes_choferes: Acceso Sudeste en Bernal": (-34.735, -58.335, -34.670, -58.260),
 }
 
 
@@ -27,11 +27,13 @@ def calles_del_mapa(pbf, pedidos):
     from shapely.geometry import LineString
     sal = {z: {c: [] for c in calles} for z, calles in pedidos.items()}
     buscadas = {c: za.calle(c).split() for calles in pedidos.values() for c in calles}
+    vistos = set()
     for o in osmium.FileProcessor(pbf).with_locations():
         if not o.is_way() or "highway" not in o.tags:
             continue
         nombres = [za.calle(o.tags.get(k, "")) for k in ("name", "alt_name", "official_name")]
         halladas = [c for c, t in buscadas.items() if any(coincide(t, n.split()) for n in nombres if n)]
+        vistos.update(n for n in nombres if "acceso" in n or "sudeste" in n or "sud este" in n)
         if not halladas:
             continue
         pts = [(n.location.lon, n.location.lat) for n in o.nodes if n.location.valid()]
@@ -43,6 +45,7 @@ def calles_del_mapa(pbf, pedidos):
                 for c in halladas:
                     if c in calles:
                         sal[zona][c].append(LineString(pts))
+    print("nombres con acceso o sudeste (todo el pais):", len(vistos), sorted(n for n in vistos if "sud" in n or "sur" in n), flush=True)
     return sal
 
 
@@ -63,7 +66,7 @@ def metros(a, b):
     return math.hypot((a.x - b.x) * 111320.0 * k, (a.y - b.y) * 110540.0)
 
 
-def esquinas(zona, calles):
+def esquinas(zona, calles, tol=60):
     from shapely.geometry import box
     from shapely.ops import nearest_points, unary_union
     s, w, n, e = RECUADROS[zona]
@@ -74,7 +77,8 @@ def esquinas(zona, calles):
             if u[a].is_empty or u[b].is_empty:
                 continue
             p, q = nearest_points(u[a], u[b])
-            if metros(p, q) <= 60:
+            print("  ", zona, a, "x", b, round(metros(p, q)), "m", flush=True)
+            if metros(p, q) <= tol:
                 sal.append(p)
     return sal
 
@@ -133,7 +137,7 @@ def main(pbf):
 
     for e in calles:
         z = e["zona"]
-        pts = esquinas(z, mapa[z])
+        pts = esquinas(z, mapa[z], e.get("tolerancia", 60))
         g = MultiPoint(pts).convex_hull if len(pts) >= 3 else None
         km2 = g.area * 111.32 * 110.54 * math.cos(math.radians(g.centroid.y)) if g is not None else 0
         if not 0.02 <= km2 <= 4:
