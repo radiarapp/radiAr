@@ -1,0 +1,30 @@
+{"nota":"Fuente de zonas_contornos.py (24/12). La app no lee este archivo directo.",
+"del_registro":[
+{"zona":"caba_choferes: Zavaleta","igual_a":"renabap: Zavaleta (Comuna 4)","seguro":true},
+{"zona":"caba_choferes: Bajo Flores","igual_a":"renabap: Padre Rodolfo Ricciardelli (Ex Villa 1-11-14) (Comuna 7)","seguro":true},
+{"zona":"la_matanza_choferes: Fondo de Polledo","igual_a":"renabap: Villa Polledo (La Matanza)","seguro":false},
+{"zona":"oeste_choferes: Los Paraísos (Moreno)","igual_a":"renabap: Los Paraísos II (Moreno)","seguro":true},
+{"zona":"norte_choferes: La Rana (San Martín)","igual_a":"renabap: La Rana (General San Martín)","seguro":true},
+{"zona":"norte_choferes: La Cava","igual_a":"renabap: La Cava (San Isidro)","seguro":true},
+{"zona":"norte_choferes: La Chechela","igual_a":"renabap: La Chechela (Escobar)","seguro":true},
+{"zona":"norte_choferes: Amancay","igual_a":"renabap: Amancay (Escobar)","seguro":true},
+{"zona":"norte_choferes: Villa Mitre (San Miguel)","igual_a":"renabap: Mitre (San Miguel)","seguro":false}
+],
+"por_calles":[
+{"zona":"quilmes_choferes: Triángulo de Bernal","calles":["Pilcomayo","Avenida Dardo Rocha","Avenida Los Quilmes","Bermejo"],"fuente":"http://sincomentariosimm.blogspot.com/2010/09/triangulo-de-bernal.html","falta":"calcular las esquinas con el mapa"},
+{"zona":"caba_choferes: Piedrabuena","calles":["Avenida General Paz","Avenida Eva Perón","Avenida Piedra Buena","Avenida Castañares"],"fuente":"https://www.treslineas.com.ar/barrio-piedrabuena-papel-tijera-n-345457.html","falta":"calcular las esquinas con el mapa"},
+{"zona":"oeste_choferes: La Perla (Moreno)","calles":["Alfonsina Storni","La Plata","Tablada","México"],"seguro":false,"fuente":"https://iduar.moreno.gob.ar/2025/08/12/finalizaron-las-ultimas-116-viviendas-del-barrio-la-perla/","falta":"calcular las esquinas con el mapa"}
+],
+"por_punto":[
+{"zona":"norte_choferes: Fuerte Apache","centro":[-34.6206,-58.5392],"r":400,"estimado":true,"fuente":"https://en.wikipedia.org/wiki/Fuerte_Apache (punto); radio estimado"},
+{"zona":"norte_choferes: Villa 25 (San Fernando)","centro":[-34.4453,-58.5661],"r":300,"estimado":true,"fuente":"http://wikimapia.org/23728800/es/Villa-25-de-Mayo"}
+],
+"por_esquina":[
+{"zona":"caba_choferes: Pavón y Salta","esquina":["Avenida Pavón","Salta"],"estimado":true,"aproximado":false,"fuente":"lista de choferes del 2/11: cinco cuadras a la redonda","falta":"calcular el punto con el mapa","r":500},
+{"zona":"norte_choferes: Bajo Boulogne","esquina":["Camino Real Morón","José Figueroa Alcorta"],"estimado":true,"aproximado":true,"fuente":"https://www.sanisidro.gob.ar/servicios-municipales/boulogne","falta":"calcular el punto con el mapa"},
+{"zona":"oeste_choferes: Barrio Rivadavia (Merlo)","esquina":["Belén","Terrero"],"estimado":true,"aproximado":true,"fuente":"https://www.smnoticias.com/noticias/266352","falta":"calcular el punto con el mapa"},
+{"zona":"oeste_choferes: Matera (Merlo)","referencia":"Avenida Echeverry, altura parroquia Nuestra Señora de Itatí","estimado":true,"aproximado":true,"fuente":"https://es.wikipedia.org/wiki/Parque_San_Mart%C3%ADn","falta":"calcular el punto con el mapa"}
+],
+"por_tramo":[
+{"zona":"quilmes_choferes: Acceso Sudeste en Bernal","calle":"Acceso Sudeste","localidad":"Bernal","estimado":true,"fuente":"nombre de la lista de choferes","falta":"sacar el tramo del mapa y darle un ancho"}
+]}
