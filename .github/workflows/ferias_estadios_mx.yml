@@ -1,0 +1,34 @@
+name: Ferias y estadios de Mexico
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 7 5 * *"
+  push:
+    branches: [main]
+    paths:
+      - ferias_estadios_mx.py
+      - .github/workflows/ferias_estadios_mx.yml
+permissions:
+  contents: write
+jobs:
+  mx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferias y estadios
+        run: python ferias_estadios_mx.py
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/ferias/ferias_MX.json datos/estadios_MX.json 2>/dev/null || git add datos/ferias datos
+          git diff --cached --quiet && exit 0
+          git commit -m "Ferias y estadios de Mexico"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 30; done
+          exit 1
