@@ -10,7 +10,7 @@ import sys
 
 import osm_pais
 
-MAXIMO = 12000
+MAXIMO = 20000
 osm_pais.MIN_POB_PUEBLO = 0  # solo para esta corrida (Mexico)
 
 
