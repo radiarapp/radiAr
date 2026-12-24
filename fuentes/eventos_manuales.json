@@ -1,79 +1,2233 @@
 {
-  "nota": "Eventos con fuente publicada, armados el 31/10/2026. Horarios con hora_estimada=true son una estimación (ventana desde dos horas antes del comienzo hasta tres horas y media después) y se corrigen cuando se confirma la hora. Después de medianoche no se cubre. Fuentes: Wikipedia (Anexo Torneo Clausura 2026), El Economista, Infobae, Liga Profesional, argentina.travel, Songkick, Cronista, Indie Hoy, Rolling Stone Brasil, Billboard Brasil, Diário do Rio, Última Hora, ABC Color y Prensa Mercosur, Lance, Gazeta Esportiva y Netflu.",
-  "eventos": [
-    {"titulo": "Marco Antonio Solís (gira Gratitud), Estadio La Nueva Olla, Asunción", "fecha": "2026-10-31", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["la nueva olla", "estadio general pablo rojas", "acuna de figueroa"], "fuente": "Prensa Mercosur (ABC Color), 11/7/2026"},
-    {"titulo": "Newell's - Unión (Fecha 15 del Clausura), Marcelo Bielsa, Rosario", "fecha": "2026-11-01", "desde": "16:30", "hasta": "22:00", "hora_estimada": false,
-     "claves": ["marcelo bielsa", "morcillo 2501", "coloso del parque"], "fuente": "El Economista y Wikipedia: domingo 1 de noviembre, 18.30"},
-    {"titulo": "Lanús - Gimnasia (Mendoza) (Fecha 15 del Clausura), Ciudad de Lanús", "fecha": "2026-11-01", "desde": "18:45", "hasta": "23:59", "hora_estimada": false,
-     "claves": ["ramon cabrero 2007", "estadio ciudad de lanus"], "fuente": "El Economista y Wikipedia: domingo 1 de noviembre, 20.45"},
-    {"titulo": "Jesse & Joy, Movistar Arena, Buenos Aires", "fecha": "2026-11-01", "desde": "18:00", "hasta": "23:30", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Songkick"},
-    {"titulo": "Independiente - Deportivo Riestra (Clausura), Libertadores de América, Avellaneda", "fecha": "2026-11-08", "desde": "12:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["bochini 751", "ricardo bochini", "libertadores de america"], "fuente": "Wikipedia (Anexo Torneo Clausura 2026); hora a confirmar"},
-    {"titulo": "Rosario Central - Estudiantes (Río Cuarto) (Clausura), Gigante de Arroyito, Rosario", "fecha": "2026-11-08", "desde": "12:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["gigante de arroyito", "cordiviola 1100", "genova 640"], "fuente": "Wikipedia (Anexo Torneo Clausura 2026); hora a confirmar"},
-    {"titulo": "Banfield - Atlético Tucumán (Clausura), Florencio Sola, Banfield", "fecha": "2026-11-08", "desde": "12:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["arenales 900", "florencio sola"], "fuente": "Wikipedia (Anexo Torneo Clausura 2026); hora a confirmar"},
-    {"titulo": "Romeo Santos y Prince Royce, Estadio Vélez, Liniers", "fecha": "2026-11-14", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["amalfitani", "jose amalfitani", "juan b justo 9200", "estadio velez"], "fuente": "argentina.travel (turismo oficial)"},
-    {"titulo": "Flamengo - Athletico-PR (Brasileirão, rodada 35), Maracanã, Río de Janeiro", "fecha": "2026-11-18", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["maracana"], "fuente": "Lance (calendario del Flamengo); hora a confirmar"},
-    {"titulo": "Palmeiras - Flamengo (Brasileirão, rodada 36), Nubank Parque, São Paulo", "fecha": "2026-11-22", "desde": "14:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["nubank parque", "allianz parque", "francisco matarazzo 1705", "palestra italia 200"], "fuente": "Lance (calendario del Flamengo); hora a confirmar"},
-    {"titulo": "Andrés Calamaro, Movistar Arena, Buenos Aires", "fecha": "2026-11-25", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Cronista (25, 26 y 28 de noviembre)"},
-    {"titulo": "Andrés Calamaro, Movistar Arena, Buenos Aires", "fecha": "2026-11-26", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Cronista (25, 26 y 28 de noviembre)"},
-    {"titulo": "Eros Ramazzotti y Andrés Calamaro, Movistar Arena, Buenos Aires", "fecha": "2026-11-28", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "argentina.travel (Ramazzotti, sábado 28) y Cronista (Calamaro, 28): dos fuentes dan shows distintos el mismo día; confirmar"},
-    {"titulo": "Ed Sheeran, Estadio Huracán (Tomás Adolfo Ducó), Parque Patricios", "fecha": "2026-11-29", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["tomas adolfo duco", "amancio alcorta 2570", "estadio huracan"], "fuente": "argentina.travel (turismo oficial)"},
-    {"titulo": "Gorillaz (The Mountain Tour), Jockey Club, Asunción", "fecha": "2026-12-01", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["jockey club", "hipodromo"], "fuente": "Asunción Times y Prensa Mercosur"},
-    {"titulo": "Deep Purple, Movistar Arena, Buenos Aires", "fecha": "2026-12-10", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "argentina.travel (turismo oficial)"},
-    {"titulo": "Omar Courtz, Movistar Arena, Buenos Aires", "fecha": "2026-12-03", "desde": "18:00", "hasta": "23:30", "hora_estimada": false,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: jueves 3 y viernes 4 de diciembre, 20 h"},
-    {"titulo": "Omar Courtz, Movistar Arena, Buenos Aires", "fecha": "2026-12-04", "desde": "18:00", "hasta": "23:30", "hora_estimada": false,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: jueves 3 y viernes 4 de diciembre, 20 h"},
-    {"titulo": "Diego Torres, Movistar Arena, Buenos Aires", "fecha": "2026-12-06", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: domingo 6 de diciembre"},
-    {"titulo": "Desakta2, Movistar Arena, Buenos Aires", "fecha": "2026-12-07", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: 7 de diciembre"},
-    {"titulo": "Angela Torres, Movistar Arena, Buenos Aires", "fecha": "2026-12-08", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Songkick: 8 y 9 de diciembre, puertas 19:00"},
-    {"titulo": "Angela Torres, Movistar Arena, Buenos Aires", "fecha": "2026-12-09", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Songkick: 8 y 9 de diciembre, puertas 19:00"},
-    {"titulo": "Deep Purple, Movistar Arena, Buenos Aires", "fecha": "2026-12-10", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "argentina.travel e Indie Hoy: jueves 10 de diciembre"},
-    {"titulo": "Maná, Estadio River Plate, Buenos Aires", "fecha": "2026-12-10", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["monumental", "estadio river", "mas monumental", "figueroa alcorta 7597"], "fuente": "Songkick: jueves 10 de diciembre, Estadio River Plate"},
-    {"titulo": "Tan Biónica, Estadio Único de La Plata", "fecha": "2026-12-12", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["estadio unico", "estadio uno", "diego armando maradona"], "fuente": "Indie Hoy: sábado 12 de diciembre, Estadio UNO de La Plata"},
-    {"titulo": "Slayer, Movistar Arena, Buenos Aires", "fecha": "2026-12-14", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "Indie Hoy: lunes 14 de diciembre"},
-    {"titulo": "Ed Sheeran (Loop Tour), Nubank Parque, São Paulo", "fecha": "2026-12-05", "desde": "16:00", "hasta": "23:59", "hora_estimada": false,
-     "claves": ["nubank parque", "allianz parque", "francisco matarazzo 1705", "palestra italia 200"], "fuente": "Rolling Stone Brasil: sábado 5 de dezembro de 2026, portões 16h, show 21h"},
-    {"titulo": "Clássicos do Brasil, Marina da Glória, Rio de Janeiro", "fecha": "2026-12-05", "desde": "16:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["marina da gloria"], "fuente": "Diário do Rio: 5 e 6 de dezembro de 2026"},
-    {"titulo": "Clássicos do Brasil, Marina da Glória, Rio de Janeiro", "fecha": "2026-12-06", "desde": "16:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["marina da gloria"], "fuente": "Diário do Rio: 5 e 6 de dezembro de 2026"},
-    {"titulo": "Tini, Arena SND, Asunción", "fecha": "2026-12-10", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["arena snd", "secretaria nacional de deportes"], "fuente": "Última Hora (29/7/2026): 10 de diciembre, Arena SND"},
-    {"titulo": "Djavan, Mercado Livre Arena Pacaembu, São Paulo", "fecha": "2026-12-12", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["pacaembu", "praca charles miller"], "fuente": "Songkick: sábado 12 de dezembro de 2026, portões 20:00"},
-    {"titulo": "Djavan, Mercado Livre Arena Pacaembu, São Paulo", "fecha": "2026-12-13", "desde": "16:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["pacaembu", "praca charles miller"], "fuente": "Songkick: domingo 13 de dezembro de 2026"},
-    {"titulo": "Lionel Richie, Nubank Parque, São Paulo", "fecha": "2026-12-19", "desde": "17:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["nubank parque", "allianz parque", "francisco matarazzo 1705", "palestra italia 200"], "fuente": "Rolling Stone Brasil: 19 de dezembro de 2026 (sábado)"},
-    {"titulo": "Xuxa (O Último Voo da Nave), Maracanã, Rio de Janeiro", "fecha": "2026-12-20", "desde": "14:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["maracana", "eurico rabelo"], "fuente": "Billboard Brasil: domingo 20 de dezembro de 2026, abertura 16h"},
-    {"titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires", "fecha": "2026-12-17", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"},
-    {"titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires", "fecha": "2026-12-18", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"},
-    {"titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires", "fecha": "2026-12-19", "desde": "18:00", "hasta": "23:59", "hora_estimada": true,
-     "claves": ["movistar arena", "humboldt 450", "humboldt 486"], "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"}
-  ]
+ "nota": "Eventos con fuente publicada, armados el 31/10/2026. Horarios con hora_estimada=true son una estimación (ventana desde dos horas antes del comienzo hasta tres horas y media después) y se corrigen cuando se confirma la hora. Después de medianoche no se cubre. Fuentes: Wikipedia (Anexo Torneo Clausura 2026), El Economista, Infobae, Liga Profesional, argentina.travel, Songkick, Cronista, Indie Hoy, Rolling Stone Brasil, Billboard Brasil, Diário do Rio, Última Hora, ABC Color y Prensa Mercosur, Lance, Gazeta Esportiva y Netflu.",
+ "eventos": [
+  {
+   "titulo": "Marco Antonio Solís (gira Gratitud), Estadio La Nueva Olla, Asunción",
+   "fecha": "2026-10-31",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "la nueva olla",
+    "estadio general pablo rojas",
+    "acuna de figueroa"
+   ],
+   "fuente": "Prensa Mercosur (ABC Color), 11/7/2026"
+  },
+  {
+   "titulo": "Newell's - Unión (Fecha 15 del Clausura), Marcelo Bielsa, Rosario",
+   "fecha": "2026-11-01",
+   "desde": "16:30",
+   "hasta": "22:00",
+   "hora_estimada": false,
+   "claves": [
+    "marcelo bielsa",
+    "morcillo 2501",
+    "coloso del parque"
+   ],
+   "fuente": "El Economista y Wikipedia: domingo 1 de noviembre, 18.30"
+  },
+  {
+   "titulo": "Lanús - Gimnasia (Mendoza) (Fecha 15 del Clausura), Ciudad de Lanús",
+   "fecha": "2026-11-01",
+   "desde": "18:45",
+   "hasta": "23:59",
+   "hora_estimada": false,
+   "claves": [
+    "ramon cabrero 2007",
+    "estadio ciudad de lanus"
+   ],
+   "fuente": "El Economista y Wikipedia: domingo 1 de noviembre, 20.45"
+  },
+  {
+   "titulo": "Jesse & Joy, Movistar Arena, Buenos Aires",
+   "fecha": "2026-11-01",
+   "desde": "18:00",
+   "hasta": "23:30",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Songkick"
+  },
+  {
+   "titulo": "Independiente - Deportivo Riestra (Clausura), Libertadores de América, Avellaneda",
+   "fecha": "2026-11-08",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "bochini 751",
+    "ricardo bochini",
+    "libertadores de america"
+   ],
+   "fuente": "Wikipedia (Anexo Torneo Clausura 2026); hora a confirmar"
+  },
+  {
+   "titulo": "Rosario Central - Estudiantes (Río Cuarto) (Clausura), Gigante de Arroyito, Rosario",
+   "fecha": "2026-11-08",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "gigante de arroyito",
+    "cordiviola 1100",
+    "genova 640"
+   ],
+   "fuente": "Wikipedia (Anexo Torneo Clausura 2026); hora a confirmar"
+  },
+  {
+   "titulo": "Banfield - Atlético Tucumán (Clausura), Florencio Sola, Banfield",
+   "fecha": "2026-11-08",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "arenales 900",
+    "florencio sola"
+   ],
+   "fuente": "Wikipedia (Anexo Torneo Clausura 2026); hora a confirmar"
+  },
+  {
+   "titulo": "Romeo Santos y Prince Royce, Estadio Vélez, Liniers",
+   "fecha": "2026-11-14",
+   "desde": "17:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "amalfitani",
+    "jose amalfitani",
+    "juan b justo 9200",
+    "estadio velez"
+   ],
+   "fuente": "argentina.travel (turismo oficial)"
+  },
+  {
+   "titulo": "Flamengo - Athletico-PR (Brasileirão, rodada 35), Maracanã, Río de Janeiro",
+   "fecha": "2026-11-18",
+   "desde": "17:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "maracana"
+   ],
+   "fuente": "Lance (calendario del Flamengo); hora a confirmar"
+  },
+  {
+   "titulo": "Palmeiras - Flamengo (Brasileirão, rodada 36), Nubank Parque, São Paulo",
+   "fecha": "2026-11-22",
+   "desde": "14:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "nubank parque",
+    "allianz parque",
+    "francisco matarazzo 1705",
+    "palestra italia 200"
+   ],
+   "fuente": "Lance (calendario del Flamengo); hora a confirmar"
+  },
+  {
+   "titulo": "Andrés Calamaro, Movistar Arena, Buenos Aires",
+   "fecha": "2026-11-25",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Cronista (25, 26 y 28 de noviembre)"
+  },
+  {
+   "titulo": "Andrés Calamaro, Movistar Arena, Buenos Aires",
+   "fecha": "2026-11-26",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Cronista (25, 26 y 28 de noviembre)"
+  },
+  {
+   "titulo": "Eros Ramazzotti y Andrés Calamaro, Movistar Arena, Buenos Aires",
+   "fecha": "2026-11-28",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "argentina.travel (Ramazzotti, sábado 28) y Cronista (Calamaro, 28): dos fuentes dan shows distintos el mismo día; confirmar"
+  },
+  {
+   "titulo": "Ed Sheeran, Estadio Huracán (Tomás Adolfo Ducó), Parque Patricios",
+   "fecha": "2026-11-29",
+   "desde": "17:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "tomas adolfo duco",
+    "amancio alcorta 2570",
+    "estadio huracan"
+   ],
+   "fuente": "argentina.travel (turismo oficial)"
+  },
+  {
+   "titulo": "Gorillaz (The Mountain Tour), Jockey Club, Asunción",
+   "fecha": "2026-12-01",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "jockey club",
+    "hipodromo"
+   ],
+   "fuente": "Asunción Times y Prensa Mercosur"
+  },
+  {
+   "titulo": "Deep Purple, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-10",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "argentina.travel (turismo oficial)"
+  },
+  {
+   "titulo": "Omar Courtz, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-03",
+   "desde": "18:00",
+   "hasta": "23:30",
+   "hora_estimada": false,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Indie Hoy: jueves 3 y viernes 4 de diciembre, 20 h"
+  },
+  {
+   "titulo": "Omar Courtz, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-04",
+   "desde": "18:00",
+   "hasta": "23:30",
+   "hora_estimada": false,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Indie Hoy: jueves 3 y viernes 4 de diciembre, 20 h"
+  },
+  {
+   "titulo": "Diego Torres, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-06",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Indie Hoy: domingo 6 de diciembre"
+  },
+  {
+   "titulo": "Desakta2, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-07",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Indie Hoy: 7 de diciembre"
+  },
+  {
+   "titulo": "Angela Torres, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-08",
+   "desde": "17:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Songkick: 8 y 9 de diciembre, puertas 19:00"
+  },
+  {
+   "titulo": "Angela Torres, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-09",
+   "desde": "17:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Songkick: 8 y 9 de diciembre, puertas 19:00"
+  },
+  {
+   "titulo": "Deep Purple, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-10",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "argentina.travel e Indie Hoy: jueves 10 de diciembre"
+  },
+  {
+   "titulo": "Maná, Estadio River Plate, Buenos Aires",
+   "fecha": "2026-12-10",
+   "desde": "17:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "monumental",
+    "estadio river",
+    "mas monumental",
+    "figueroa alcorta 7597"
+   ],
+   "fuente": "Songkick: jueves 10 de diciembre, Estadio River Plate"
+  },
+  {
+   "titulo": "Tan Biónica, Estadio Único de La Plata",
+   "fecha": "2026-12-12",
+   "desde": "17:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "estadio unico",
+    "estadio uno",
+    "diego armando maradona"
+   ],
+   "fuente": "Indie Hoy: sábado 12 de diciembre, Estadio UNO de La Plata"
+  },
+  {
+   "titulo": "Slayer, Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-14",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "Indie Hoy: lunes 14 de diciembre"
+  },
+  {
+   "titulo": "Ed Sheeran (Loop Tour), Nubank Parque, São Paulo",
+   "fecha": "2026-12-05",
+   "desde": "16:00",
+   "hasta": "23:59",
+   "hora_estimada": false,
+   "claves": [
+    "nubank parque",
+    "allianz parque",
+    "francisco matarazzo 1705",
+    "palestra italia 200"
+   ],
+   "fuente": "Rolling Stone Brasil: sábado 5 de dezembro de 2026, portões 16h, show 21h"
+  },
+  {
+   "titulo": "Clássicos do Brasil, Marina da Glória, Rio de Janeiro",
+   "fecha": "2026-12-05",
+   "desde": "16:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "marina da gloria"
+   ],
+   "fuente": "Diário do Rio: 5 e 6 de dezembro de 2026"
+  },
+  {
+   "titulo": "Clássicos do Brasil, Marina da Glória, Rio de Janeiro",
+   "fecha": "2026-12-06",
+   "desde": "16:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "marina da gloria"
+   ],
+   "fuente": "Diário do Rio: 5 e 6 de dezembro de 2026"
+  },
+  {
+   "titulo": "Tini, Arena SND, Asunción",
+   "fecha": "2026-12-10",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "arena snd",
+    "secretaria nacional de deportes"
+   ],
+   "fuente": "Última Hora (29/7/2026): 10 de diciembre, Arena SND"
+  },
+  {
+   "titulo": "Djavan, Mercado Livre Arena Pacaembu, São Paulo",
+   "fecha": "2026-12-12",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "pacaembu",
+    "praca charles miller"
+   ],
+   "fuente": "Songkick: sábado 12 de dezembro de 2026, portões 20:00"
+  },
+  {
+   "titulo": "Djavan, Mercado Livre Arena Pacaembu, São Paulo",
+   "fecha": "2026-12-13",
+   "desde": "16:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "pacaembu",
+    "praca charles miller"
+   ],
+   "fuente": "Songkick: domingo 13 de dezembro de 2026"
+  },
+  {
+   "titulo": "Lionel Richie, Nubank Parque, São Paulo",
+   "fecha": "2026-12-19",
+   "desde": "17:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "nubank parque",
+    "allianz parque",
+    "francisco matarazzo 1705",
+    "palestra italia 200"
+   ],
+   "fuente": "Rolling Stone Brasil: 19 de dezembro de 2026 (sábado)"
+  },
+  {
+   "titulo": "Xuxa (O Último Voo da Nave), Maracanã, Rio de Janeiro",
+   "fecha": "2026-12-20",
+   "desde": "14:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "maracana",
+    "eurico rabelo"
+   ],
+   "fuente": "Billboard Brasil: domingo 20 de dezembro de 2026, abertura 16h"
+  },
+  {
+   "titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-17",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"
+  },
+  {
+   "titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-18",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"
+  },
+  {
+   "titulo": "BOM (Lali y Miranda!), Movistar Arena, Buenos Aires",
+   "fecha": "2026-12-19",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "hora_estimada": true,
+   "claves": [
+    "movistar arena",
+    "humboldt 450",
+    "humboldt 486"
+   ],
+   "fuente": "América TV (Perú): 17, 18 y 19 de diciembre de 2026 en el Movistar Arena; Banco Provincia (promo para esas fechas)"
+  },
+  {
+   "titulo": "Atlante - Queretaro (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-01-08",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atlas - Leon (Liga MX), Estadio Jalisco, Guadalajara",
+   "fecha": "2027-01-08",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio jalisco"
+   ],
+   "lugar": "Estadio Jalisco",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "FC Juarez - Cruz Azul (Liga MX), Estadio Benito Juarez, Ciudad Juarez",
+   "fecha": "2027-01-08",
+   "desde": "18:00",
+   "hasta": "23:30",
+   "claves": [
+    "estadio olimpico benito juarez"
+   ],
+   "lugar": "Estadio Benito Juarez",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atletico de San Luis - Pumas (Liga MX), Estadio Libertad Financiera, San Luis Potosi",
+   "fecha": "2027-01-09",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio libertad financiera",
+    "estadio alfonso lastras"
+   ],
+   "lugar": "Estadio Libertad Financiera",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tigres - Santos Laguna (Liga MX), Estadio Universitario, San Nicolas de los Garza",
+   "fecha": "2027-01-09",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio universitario"
+   ],
+   "lugar": "Estadio Universitario",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "America - Necaxa (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-01-09",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tijuana - Chivas (Liga MX), Estadio Caliente, Tijuana",
+   "fecha": "2027-01-09",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio caliente"
+   ],
+   "lugar": "Estadio Caliente",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Toluca - Puebla (Liga MX), Estadio Nemesio Diez, Toluca",
+   "fecha": "2027-01-10",
+   "desde": "16:00",
+   "hasta": "21:30",
+   "claves": [
+    "estadio nemesio diez"
+   ],
+   "lugar": "Estadio Nemesio Diez",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pachuca - Monterrey (Liga MX), Estadio Hidalgo, Pachuca",
+   "fecha": "2027-01-10",
+   "desde": "18:00",
+   "hasta": "23:30",
+   "claves": [
+    "estadio hidalgo"
+   ],
+   "lugar": "Estadio Hidalgo",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Necaxa - Tigres (Liga MX), Estadio Victoria, Aguascalientes",
+   "fecha": "2027-01-15",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio victoria"
+   ],
+   "lugar": "Estadio Victoria",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Puebla - Queretaro (Liga MX), Estadio Cuauhtemoc, Puebla",
+   "fecha": "2027-01-15",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio cuauhtemoc"
+   ],
+   "lugar": "Estadio Cuauhtemoc",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tijuana - America (Liga MX), Estadio Caliente, Tijuana",
+   "fecha": "2027-01-15",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio caliente"
+   ],
+   "lugar": "Estadio Caliente",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Chivas - Atletico de San Luis (Liga MX), Estadio Akron, Zapopan",
+   "fecha": "2027-01-16",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio akron"
+   ],
+   "lugar": "Estadio Akron",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Monterrey - Atlas (Liga MX), Estadio BBVA, Guadalupe",
+   "fecha": "2027-01-16",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio bbva"
+   ],
+   "lugar": "Estadio BBVA",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Cruz Azul - Pachuca (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-01-16",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pumas - FC Juarez (Liga MX), Estadio Olimpico Universitario, Ciudad de Mexico",
+   "fecha": "2027-01-17",
+   "desde": "10:00",
+   "hasta": "15:30",
+   "claves": [
+    "estadio olimpico universitario"
+   ],
+   "lugar": "Estadio Olimpico Universitario",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Santos Laguna - Toluca (Liga MX), Estadio Corona, Torreon",
+   "fecha": "2027-01-17",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio corona",
+    "territorio santos modelo"
+   ],
+   "lugar": "Estadio Corona",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Leon - Atlante (Liga MX), Estadio Nou Camp, Leon",
+   "fecha": "2027-01-17",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio nou camp",
+    "estadio leon"
+   ],
+   "lugar": "Estadio Nou Camp",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atletico de San Luis - Monterrey (Liga MX), Estadio Libertad Financiera, San Luis Potosi",
+   "fecha": "2027-01-22",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio libertad financiera",
+    "estadio alfonso lastras"
+   ],
+   "lugar": "Estadio Libertad Financiera",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "FC Juarez - Toluca (Liga MX), Estadio Benito Juarez, Ciudad Juarez",
+   "fecha": "2027-01-22",
+   "desde": "16:00",
+   "hasta": "21:30",
+   "claves": [
+    "estadio olimpico benito juarez"
+   ],
+   "lugar": "Estadio Benito Juarez",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atlante - Cruz Azul (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-01-22",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pachuca - Santos Laguna (Liga MX), Estadio Hidalgo, Pachuca",
+   "fecha": "2027-01-23",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio hidalgo"
+   ],
+   "lugar": "Estadio Hidalgo",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Puebla - Tijuana (Liga MX), Estadio Cuauhtemoc, Puebla",
+   "fecha": "2027-01-23",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio cuauhtemoc"
+   ],
+   "lugar": "Estadio Cuauhtemoc",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "America - Leon (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-01-23",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tigres - Chivas (Liga MX), Estadio Universitario, San Nicolas de los Garza",
+   "fecha": "2027-01-23",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio universitario"
+   ],
+   "lugar": "Estadio Universitario",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atlas - Necaxa (Liga MX), Estadio Jalisco, Guadalajara",
+   "fecha": "2027-01-24",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio jalisco"
+   ],
+   "lugar": "Estadio Jalisco",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Queretaro - Pumas (Liga MX), Estadio Corregidora, Queretaro",
+   "fecha": "2027-01-24",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio corregidora"
+   ],
+   "lugar": "Estadio Corregidora",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Leon - Tigres (Liga MX), Estadio Nou Camp, Leon",
+   "fecha": "2027-01-29",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio nou camp",
+    "estadio leon"
+   ],
+   "lugar": "Estadio Nou Camp",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tijuana - Pachuca (Liga MX), Estadio Caliente, Tijuana",
+   "fecha": "2027-01-29",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio caliente"
+   ],
+   "lugar": "Estadio Caliente",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pumas - Atlas (Liga MX), Estadio Olimpico Universitario, Ciudad de Mexico",
+   "fecha": "2027-01-29",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio olimpico universitario"
+   ],
+   "lugar": "Estadio Olimpico Universitario",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Chivas - Puebla (Liga MX), Estadio Akron, Zapopan",
+   "fecha": "2027-01-30",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio akron"
+   ],
+   "lugar": "Estadio Akron",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Santos Laguna - Atletico de San Luis (Liga MX), Estadio Corona, Torreon",
+   "fecha": "2027-01-30",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio corona",
+    "territorio santos modelo"
+   ],
+   "lugar": "Estadio Corona",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Toluca - Queretaro (Liga MX), Estadio Nemesio Diez, Toluca",
+   "fecha": "2027-01-30",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio nemesio diez"
+   ],
+   "lugar": "Estadio Nemesio Diez",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "America - FC Juarez (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-01-30",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Monterrey - Atlante (Liga MX), Estadio BBVA, Guadalupe",
+   "fecha": "2027-01-30",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio bbva"
+   ],
+   "lugar": "Estadio BBVA",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Cruz Azul - Necaxa (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-01-31",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atlante - Tijuana (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-02-05",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Puebla - America (Liga MX), Estadio Cuauhtemoc, Puebla",
+   "fecha": "2027-02-05",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio cuauhtemoc"
+   ],
+   "lugar": "Estadio Cuauhtemoc",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Necaxa - Santos Laguna (Liga MX), Estadio Victoria, Aguascalientes",
+   "fecha": "2027-02-06",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio victoria"
+   ],
+   "lugar": "Estadio Victoria",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Chivas - Pachuca (Liga MX), Estadio Akron, Zapopan",
+   "fecha": "2027-02-06",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio akron"
+   ],
+   "lugar": "Estadio Akron",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tigres - Atlas (Liga MX), Estadio Universitario, San Nicolas de los Garza",
+   "fecha": "2027-02-06",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio universitario"
+   ],
+   "lugar": "Estadio Universitario",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Cruz Azul - Monterrey (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-02-06",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atletico de San Luis - Toluca (Liga MX), Estadio Libertad Financiera, San Luis Potosi",
+   "fecha": "2027-02-07",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio libertad financiera",
+    "estadio alfonso lastras"
+   ],
+   "lugar": "Estadio Libertad Financiera",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Queretaro - FC Juarez (Liga MX), Estadio Corregidora, Queretaro",
+   "fecha": "2027-02-07",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio corregidora"
+   ],
+   "lugar": "Estadio Corregidora",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Leon - Pumas (Liga MX), Estadio Nou Camp, Leon",
+   "fecha": "2027-02-07",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio nou camp",
+    "estadio leon"
+   ],
+   "lugar": "Estadio Nou Camp",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tijuana - Necaxa (Liga MX), Estadio Caliente, Tijuana",
+   "fecha": "2027-02-11",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio caliente"
+   ],
+   "lugar": "Estadio Caliente",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atlante - Tigres (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-02-12",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atlas - Atletico de San Luis (Liga MX), Estadio Jalisco, Guadalajara",
+   "fecha": "2027-02-12",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio jalisco"
+   ],
+   "lugar": "Estadio Jalisco",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "FC Juarez - Chivas (Liga MX), Estadio Benito Juarez, Ciudad Juarez",
+   "fecha": "2027-02-12",
+   "desde": "18:00",
+   "hasta": "23:30",
+   "claves": [
+    "estadio olimpico benito juarez"
+   ],
+   "lugar": "Estadio Benito Juarez",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Monterrey - Puebla (Liga MX), Estadio BBVA, Guadalupe",
+   "fecha": "2027-02-13",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio bbva"
+   ],
+   "lugar": "Estadio BBVA",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pachuca - Pumas (Liga MX), Estadio Hidalgo, Pachuca",
+   "fecha": "2027-02-13",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio hidalgo"
+   ],
+   "lugar": "Estadio Hidalgo",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Toluca - Leon (Liga MX), Estadio Nemesio Diez, Toluca",
+   "fecha": "2027-02-13",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio nemesio diez"
+   ],
+   "lugar": "Estadio Nemesio Diez",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Santos Laguna - Cruz Azul (Liga MX), Estadio Corona, Torreon",
+   "fecha": "2027-02-13",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio corona",
+    "territorio santos modelo"
+   ],
+   "lugar": "Estadio Corona",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "America - Queretaro (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-02-13",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Necaxa - Toluca (Liga MX), Estadio Victoria, Aguascalientes",
+   "fecha": "2027-02-19",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio victoria"
+   ],
+   "lugar": "Estadio Victoria",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Puebla - Atlas (Liga MX), Estadio Cuauhtemoc, Puebla",
+   "fecha": "2027-02-19",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio cuauhtemoc"
+   ],
+   "lugar": "Estadio Cuauhtemoc",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Queretaro - Tijuana (Liga MX), Estadio Corregidora, Queretaro",
+   "fecha": "2027-02-20",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio corregidora"
+   ],
+   "lugar": "Estadio Corregidora",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Chivas - Santos Laguna (Liga MX), Estadio Akron, Zapopan",
+   "fecha": "2027-02-20",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio akron"
+   ],
+   "lugar": "Estadio Akron",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Monterrey - Leon (Liga MX), Estadio BBVA, Guadalupe",
+   "fecha": "2027-02-20",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio bbva"
+   ],
+   "lugar": "Estadio BBVA",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Cruz Azul - Tigres (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-02-20",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pumas - Atlante (Liga MX), Estadio Olimpico Universitario, Ciudad de Mexico",
+   "fecha": "2027-02-21",
+   "desde": "10:00",
+   "hasta": "15:30",
+   "claves": [
+    "estadio olimpico universitario"
+   ],
+   "lugar": "Estadio Olimpico Universitario",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pachuca - FC Juarez (Liga MX), Estadio Hidalgo, Pachuca",
+   "fecha": "2027-02-21",
+   "desde": "16:00",
+   "hasta": "21:30",
+   "claves": [
+    "estadio hidalgo"
+   ],
+   "lugar": "Estadio Hidalgo",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atletico de San Luis - America (Liga MX), Estadio Libertad Financiera, San Luis Potosi",
+   "fecha": "2027-02-21",
+   "desde": "18:00",
+   "hasta": "23:30",
+   "claves": [
+    "estadio libertad financiera",
+    "estadio alfonso lastras"
+   ],
+   "lugar": "Estadio Libertad Financiera",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "FC Juarez - Monterrey (Liga MX), Estadio Benito Juarez, Ciudad Juarez",
+   "fecha": "2027-02-26",
+   "desde": "16:00",
+   "hasta": "21:30",
+   "claves": [
+    "estadio olimpico benito juarez"
+   ],
+   "lugar": "Estadio Benito Juarez",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atlante - Puebla (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-02-26",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tigres - Pachuca (Liga MX), Estadio Universitario, San Nicolas de los Garza",
+   "fecha": "2027-02-26",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio universitario"
+   ],
+   "lugar": "Estadio Universitario",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Queretaro - Chivas (Liga MX), Estadio Corregidora, Queretaro",
+   "fecha": "2027-02-27",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio corregidora"
+   ],
+   "lugar": "Estadio Corregidora",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Atlas - Toluca (Liga MX), Estadio Jalisco, Guadalajara",
+   "fecha": "2027-02-27",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio jalisco"
+   ],
+   "lugar": "Estadio Jalisco",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "America - Cruz Azul (Liga MX), Estadio Banorte, Ciudad de Mexico",
+   "fecha": "2027-02-27",
+   "desde": "19:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio banorte",
+    "estadio azteca"
+   ],
+   "lugar": "Estadio Banorte",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pumas - Santos Laguna (Liga MX), Estadio Olimpico Universitario, Ciudad de Mexico",
+   "fecha": "2027-02-28",
+   "desde": "15:00",
+   "hasta": "20:30",
+   "claves": [
+    "estadio olimpico universitario"
+   ],
+   "lugar": "Estadio Olimpico Universitario",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Leon - Necaxa (Liga MX), Estadio Nou Camp, Leon",
+   "fecha": "2027-02-28",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio nou camp",
+    "estadio leon"
+   ],
+   "lugar": "Estadio Nou Camp",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tijuana - Atletico de San Luis (Liga MX), Estadio Caliente, Tijuana",
+   "fecha": "2027-02-28",
+   "desde": "17:00",
+   "hasta": "22:30",
+   "claves": [
+    "estadio caliente"
+   ],
+   "lugar": "Estadio Caliente",
+   "fuente": "Calendario oficial Clausura 2027 (El Imparcial, 13/12/2026). Horario sujeto a cambios.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Hayley Williams, Auditorio Nacional, Ciudad de Mexico",
+   "fecha": "2027-01-13",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "auditorio nacional"
+   ],
+   "lugar": "Auditorio Nacional",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "La Adictiva, Auditorio Nacional, Ciudad de Mexico",
+   "fecha": "2027-01-15",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "auditorio nacional"
+   ],
+   "lugar": "Auditorio Nacional",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Alejandra Guzman, Arena CDMX, Ciudad de Mexico",
+   "fecha": "2027-01-15",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena cdmx",
+    "arena ciudad de mexico"
+   ],
+   "lugar": "Arena CDMX",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Hayley Williams, Auditorio Banamex, Monterrey",
+   "fecha": "2027-01-15",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "auditorio banamex"
+   ],
+   "lugar": "Auditorio Banamex",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Apocalyptica, Auditorio Nacional, Ciudad de Mexico",
+   "fecha": "2027-01-16",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "auditorio nacional"
+   ],
+   "lugar": "Auditorio Nacional",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Hayley Williams, Auditorio Telmex, Zapopan",
+   "fecha": "2027-01-17",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "auditorio telmex"
+   ],
+   "lugar": "Auditorio Telmex",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fangoria, Auditorio Nacional, Ciudad de Mexico",
+   "fecha": "2027-01-21",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "auditorio nacional"
+   ],
+   "lugar": "Auditorio Nacional",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Gloria Trevi, Auditorio Nacional, Ciudad de Mexico",
+   "fecha": "2027-01-22",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "auditorio nacional"
+   ],
+   "lugar": "Auditorio Nacional",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "NSQK, Estadio GNP Seguros, Ciudad de Mexico",
+   "fecha": "2027-01-23",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio gnp seguros",
+    "foro sol"
+   ],
+   "lugar": "Estadio GNP Seguros",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Arena Monterrey, Monterrey",
+   "fecha": "2027-01-11",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena monterrey"
+   ],
+   "lugar": "Arena Monterrey",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Arena Monterrey, Monterrey",
+   "fecha": "2027-01-12",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena monterrey"
+   ],
+   "lugar": "Arena Monterrey",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Arena Monterrey, Monterrey",
+   "fecha": "2027-01-14",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena monterrey"
+   ],
+   "lugar": "Arena Monterrey",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Arena Monterrey, Monterrey",
+   "fecha": "2027-01-15",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena monterrey"
+   ],
+   "lugar": "Arena Monterrey",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Arena Monterrey, Monterrey",
+   "fecha": "2027-01-16",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena monterrey"
+   ],
+   "lugar": "Arena Monterrey",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-01-28",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-01-29",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-01-30",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-01-31",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-01",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-03",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-04",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-05",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-06",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Fuerza Regida, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-07",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "The Warning, Estadio GNP Seguros, Ciudad de Mexico",
+   "fecha": "2027-02-05",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "estadio gnp seguros",
+    "foro sol"
+   ],
+   "lugar": "Estadio GNP Seguros",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Ana Gabriel, Arena CDMX, Ciudad de Mexico",
+   "fecha": "2027-02-11",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena cdmx",
+    "arena ciudad de mexico"
+   ],
+   "lugar": "Arena CDMX",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Ana Gabriel, Arena CDMX, Ciudad de Mexico",
+   "fecha": "2027-02-12",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena cdmx",
+    "arena ciudad de mexico"
+   ],
+   "lugar": "Arena CDMX",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Ana Gabriel, Arena CDMX, Ciudad de Mexico",
+   "fecha": "2027-02-18",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena cdmx",
+    "arena ciudad de mexico"
+   ],
+   "lugar": "Arena CDMX",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Hilary Duff, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-12",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Hilary Duff, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-13",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Jesse y Joy, Auditorio Nacional, Ciudad de Mexico",
+   "fecha": "2027-02-14",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "auditorio nacional"
+   ],
+   "lugar": "Auditorio Nacional",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tame Impala, Arena Monterrey, Monterrey",
+   "fecha": "2027-02-16",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena monterrey"
+   ],
+   "lugar": "Arena Monterrey",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Pitbull, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-17",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "EDC Mexico, Autodromo Hermanos Rodriguez, Ciudad de Mexico",
+   "fecha": "2027-02-19",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "autodromo hermanos rodriguez"
+   ],
+   "lugar": "Autodromo Hermanos Rodriguez",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "EDC Mexico, Autodromo Hermanos Rodriguez, Ciudad de Mexico",
+   "fecha": "2027-02-20",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "autodromo hermanos rodriguez"
+   ],
+   "lugar": "Autodromo Hermanos Rodriguez",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "EDC Mexico, Autodromo Hermanos Rodriguez, Ciudad de Mexico",
+   "fecha": "2027-02-21",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "autodromo hermanos rodriguez"
+   ],
+   "lugar": "Autodromo Hermanos Rodriguez",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tame Impala, Arena VFG, Tlaquepaque",
+   "fecha": "2027-02-23",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "arena vfg"
+   ],
+   "lugar": "Arena VFG",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tame Impala, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-02-28",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Tame Impala, Palacio de los Deportes, Ciudad de Mexico",
+   "fecha": "2027-03-01",
+   "desde": "18:00",
+   "hasta": "23:59",
+   "claves": [
+    "palacio de los deportes"
+   ],
+   "lugar": "Palacio de los Deportes",
+   "fuente": "Agenda publicada por medios mexicanos (dic 2026). Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-08",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-09",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-10",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-11",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-12",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-13",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-14",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-15",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-16",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-17",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-18",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-19",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-20",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-21",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-22",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-23",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-24",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-25",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-26",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-27",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-28",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-29",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-30",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-01-31",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-02-01",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-02-02",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-02-03",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  },
+  {
+   "titulo": "Feria Estatal de Leon, Leon",
+   "fecha": "2027-02-04",
+   "desde": "12:00",
+   "hasta": "23:59",
+   "claves": [
+    "feria de leon",
+    "domo de la feria",
+    "poliforum leon"
+   ],
+   "lugar": "Feria de Leon",
+   "fuente": "leon.mx: del 8/1 al 4/2/2027. Horario estimado.",
+   "pais": "MX"
+  }
+ ]
 }
