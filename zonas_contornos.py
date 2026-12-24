@@ -112,7 +112,14 @@ def main(pbf):
             return None
         return i
 
-    hechas = []
+    hechas, quitadas = [], []
+    for z in extra.get("quitar", []):
+        i = por_zona.get(z)
+        # Solo se quita un contorno puesto por este mismo script (tiene "contorno_fuente").
+        if i and i.pop("contorno_fuente", None):
+            for k in ("poly", "centro", "r"):
+                i.pop(k, None)
+            quitadas.append(z)
     for e in extra.get("del_registro", []):
         i = libre(e)
         if i:
@@ -169,7 +176,8 @@ def main(pbf):
         hechas.append(z)
 
     print("contornos agregados:", len(hechas), hechas, flush=True)
-    if hechas:
+    print("contornos quitados:", quitadas, flush=True)
+    if hechas or quitadas:
         with open(SALIDA, "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
 
