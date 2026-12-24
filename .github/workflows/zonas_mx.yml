@@ -1,0 +1,34 @@
+name: Zonas de Mexico
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 3 * *"
+  push:
+    branches: [main]
+    paths:
+      - zonas_mx.py
+      - .github/workflows/zonas_mx.yml
+permissions:
+  contents: write
+jobs:
+  zonas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Manchas de Ciudad de Mexico
+        run: python zonas_mx.py
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/zonas/zona_alerta_MX.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Zonas de Mexico"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 30; done
+          exit 1
