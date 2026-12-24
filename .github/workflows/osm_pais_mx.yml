@@ -27,7 +27,7 @@ jobs:
       - name: Bajar el mapa del pais (Geofabrik)
         run: curl -sSfL --retry 6 --retry-delay 60 --retry-all-errors -o /tmp/pais.osm.pbf "https://download.geofabrik.de/north-america/mexico-latest.osm.pbf"
       - name: Armar ciudades y pueblos, aeropuertos, terminales, estaciones y peajes
-        run: python osm_pais_mx.py /tmp/pais.osm.pbf
+        run: python osm_pais_mx.py /tmp/pais.osm.pbf && python pulir_mx.py
       - name: Guardar
         run: |
           git config user.name "radiAr-bot"
@@ -35,6 +35,7 @@ jobs:
           git add datos/osm/MX datos/transporte || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "Mapa de todas las ciudades MX"
+          git checkout -- . && git clean -fdq
           for i in 1 2 3 4 5 6; do
             git pull --rebase -X theirs && git push && exit 0
             git rebase --abort || true
