@@ -1,5 +1,5 @@
 # radiAr Mexico: zonas (CONAPO), escuelas y boliches (INEGI DENUE), inundables. Solo datos de lugares.
-import csv, io, json, os, re, sys, math, time, unicodedata, zipfile, tempfile, datetime as dt, urllib.request
+import csv, gzip, io, json, os, re, sys, math, time, unicodedata, zipfile, tempfile, datetime as dt, urllib.request
 
 AHORA = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 IMC = "https://repodatos.atdt.gob.mx/CONAPO/indices_marginacion/colonias_imc2020_shp.zip"
@@ -37,7 +37,21 @@ def leer(ruta, clave):
         return []
 
 
+def publicar_zonas(items):
+    ruta = "datos/zonas/zona_alerta_MX.json"
+    items += [i for i in leer(ruta, "items") if str(i.get("fuente", "")).startswith("FGJ")]
+    guardar(ruta, {"schema_version": 1, "pais": "MX", "etiqueta": "ZONA ALERTA", "generado": AHORA,
+                   "nota": "Colonias chicas (hasta 30 ha) con marginacion alta o muy alta (CONAPO 2020). El riesgo es estimado. Dato de ubicacion, no un juicio sobre las personas.",
+                   "items": items})
+    print("ZONAS", len(items), flush=True)
+
+
 def zonas():
+    # Copia ya recortada del archivo de CONAPO (el servidor oficial no deja bajarlo desde GitHub).
+    local = "fuentes/marginacion_MX.json.gz"
+    if os.path.exists(local):
+        with gzip.open(local, "rt", encoding="utf-8") as f:
+            return publicar_zonas(json.load(f))
     import shapefile, pyproj, shapely.geometry as G
     from shapely.ops import transform
     z = zipfile.ZipFile(io.BytesIO(bajar(IMC)))
@@ -74,12 +88,7 @@ def zonas():
                       "centro": [round(c.y, 5), round(c.x, 5)], "poly": polys})
     if len(items) < 1000:
         raise RuntimeError("pocas zonas: %d" % len(items))
-    ruta = "datos/zonas/zona_alerta_MX.json"
-    items += [i for i in leer(ruta, "items") if str(i.get("fuente", "")).startswith("FGJ")]
-    guardar(ruta, {"schema_version": 1, "pais": "MX", "etiqueta": "ZONA ALERTA", "generado": AHORA,
-                   "nota": "Colonias chicas (hasta 30 ha) con marginacion alta o muy alta (CONAPO 2020). El riesgo es estimado. Dato de ubicacion, no un juicio sobre las personas.",
-                   "items": items})
-    print("ZONAS", len(items), flush=True)
+    publicar_zonas(items)
 
 
 def denue(sector):
