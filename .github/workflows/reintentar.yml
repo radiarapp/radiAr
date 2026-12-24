@@ -1,0 +1,25 @@
+name: Reintentar si falla
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  reintentar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Relanzar lo que fallo
+        run: |
+          # Solo la ultima corrida de cada tarea, de las ultimas 24 horas, hasta 3 intentos
+          gh run list --limit 200 --json databaseId,workflowName,conclusion,attempt,createdAt \
+            --jq '[group_by(.workflowName)[] | max_by(.createdAt)
+                   | select(.conclusion=="failure" and .attempt<3
+                            and (.createdAt|fromdateiso8601) > (now-86400))
+                   | .databaseId] | .[]' |
+          while read id; do
+            gh run rerun "$id" --failed || true
+          done
