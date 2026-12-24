@@ -2,7 +2,7 @@
 import csv, io, json, os, re, sys, math, time, unicodedata, zipfile, tempfile, datetime as dt, urllib.request
 
 AHORA = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-IMC = "http://www.conapo.gob.mx/work/models/CONAPO/Marginacion/Datos_Abiertos/Colonia/imc2020_shp.zip"
+IMC = "https://repodatos.atdt.gob.mx/CONAPO/indices_marginacion/colonias_imc2020_shp.zip"
 DENUE = "https://www.inegi.org.mx/contenidos/masiva/denue/denue_00_%s_csv.zip"
 CDMX = "https://raw.githubusercontent.com/mikemagg22-hash/Proyecto-final-inundacion-cdmx/main/data/encharcamientos.geojson"
 
@@ -91,7 +91,10 @@ def denue(sector):
         z = zipfile.ZipFile(io.BytesIO(datos))
         n = next(x for x in z.namelist() if "conjunto_de_datos" in x and x.lower().endswith(".csv"))
         with z.open(n) as fh:
-            yield from csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1", newline=""))
+            filas = csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1", newline=""))
+            print("columnas", n, filas.fieldnames, flush=True)
+            for f in filas:
+                yield {norm(k).replace(" ", "_"): x for k, x in f.items() if k}
 
 
 def bajar_ok(url):
