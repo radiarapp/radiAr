@@ -22,13 +22,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Ferias y estadios
-        run: python ferias_estadios_mx.py
+        run: python ferias_estadios_mx.py && python pulir_mx.py
       - name: Guardar
         run: |
           git config user.name "radiAr-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add datos/ferias/ferias_MX.json datos/estadios_MX.json 2>/dev/null || git add datos/ferias datos
+          git add datos/ferias/ferias_MX.json datos/estadios_MX.json
           git diff --cached --quiet && exit 0
           git commit -m "Ferias y estadios de Mexico"
+          git checkout -- . && git clean -fdq
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 30; done
           exit 1
