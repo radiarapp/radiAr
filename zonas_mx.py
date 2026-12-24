@@ -154,6 +154,10 @@ def main():
     print("manchas:", len(items))
     if not items:
         sys.exit("sin manchas: no se guarda nada")
+    try:
+        items += [i for i in json.load(open(SALIDA, encoding="utf-8"))["items"] if not str(i.get("fuente", "")).startswith("FGJ")]
+    except (OSError, ValueError, KeyError):
+        pass
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump({"schema_version": 1, "pais": "MX", "etiqueta": "ZONA ALERTA",
                    "nota": "Manchas de hasta 100 m donde se repiten denuncias de robo con violencia. Ubicacion aproximada (estimado). Dato de lugar, no de personas.",
