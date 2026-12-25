@@ -60,7 +60,7 @@ def norm(s):
 
 def lluvia_mm(lat, lon):
     req = urllib.request.Request(URL.format(lat=lat, lon=lon), headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with urllib.request.urlopen(req, timeout=15) as r:
         js = json.loads(r.read().decode("utf-8"))
     serie = js["properties"]["timeseries"]
     if not serie:
@@ -83,7 +83,7 @@ OPEN_METEO = ("https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={
 
 def ultima_hora_mm(lat, lon):
     req = urllib.request.Request(OPEN_METEO.format(lat=lat, lon=lon), headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with urllib.request.urlopen(req, timeout=15) as r:
         js = json.loads(r.read().decode("utf-8"))
     horas = js.get("hourly", {}).get("time", [])
     mm = js.get("hourly", {}).get("precipitation", [])
@@ -248,6 +248,12 @@ def lluvia_mexico():
 
 def main():
     sal, errores = [], 0
+    # 24 dic: la ultima hora de todas las ciudades en pocas consultas (de a una, varias se colgaban y la corrida se cortaba
+    # a los 10 minutos). Si alguna falta, se pide sola como antes.
+    previas = {}
+    for i in range(0, len(CIUDADES), 50):
+        grupo = [(n, la, lo) for n, _, la, lo in CIUDADES[i:i + 50]]
+        previas.update(zip([g[0] for g in grupo], ultima_hora_mm_varias(grupo)))
     for nombre, pais, lat, lon in CIUDADES:
         try:
             prox = lluvia_mm(lat, lon)
@@ -255,7 +261,9 @@ def main():
             print("fallo met", nombre, str(e)[:100], flush=True)
             prox = None
         try:
-            pasada = ultima_hora_mm(lat, lon)
+            pasada = previas.get(nombre)
+            if pasada is None:
+                pasada = ultima_hora_mm(lat, lon)
         except Exception as e:
             print("fallo open-meteo", nombre, str(e)[:100], flush=True)
             pasada = None
