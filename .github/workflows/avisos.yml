@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: datos-push
@@ -32,3 +33,22 @@ jobs:
           git commit -m "Avisos de los choferes"
           git pull --rebase
           git push
+      # 25 dic: GitHub atrasa horas las tareas programadas y la lluvia vence a las 3 horas en el celular.
+      # Este trabajo si llega puntual cada 15 minutos: si la lluvia (o el pulso) quedo vieja, la lanza. Si falla, no pasa nada.
+      - name: Poner al dia la lluvia
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          edad() {
+            g=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['generado'])" "$1")
+            echo $(( ( $(date -u +%s) - $(date -u -d "$g" +%s) ) / 60 ))
+          }
+          ll=$(edad datos/lluvia.json)
+          pu=$(edad datos/pulso/pulso_AR.json)
+          echo "lluvia: $ll min, pulso: $pu min"
+          if [ "$ll" -ge 50 ]; then gh workflow run lluvia.yml --ref main
+          elif [ "$pu" -ge 110 ]; then gh workflow run pulso.yml --ref main
+          fi
