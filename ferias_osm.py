@@ -145,6 +145,7 @@ def procesar(js):
             continue
         calles = sorted(c for c in it["calles"] if c)
         nombre = t.get("name") or t.get("official_name") or "Feria"
+        nombre = {"Fería de los Pajaros": "Feria de los Pájaros"}.get(nombre, nombre)  # error de escritura en OpenStreetMap
         claves = []
         if t.get("name"):
             claves.append(norm(t["name"]))
