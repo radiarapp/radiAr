@@ -15,18 +15,15 @@ uno solo no se publica: ni sirve como promedio ni es sano para la privacidad de 
 
 import json
 import os
-import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 SALIDA = os.path.join("datos", "pulso")
 CONFIG = os.path.join("datos", "avisos", "config.json")
 
 # Cuanta historia se mira y que hace falta para publicar una zona.
 DIAS = 7
-MIN_CHOFERES = 2
-MIN_MUESTRAS = 3
 TOPE_FILAS = 60000
 TOPE_SALIDA = 600
 
@@ -44,14 +41,9 @@ def pedir(url, clave):
         return json.loads(r.read().decode("utf-8"))
 
 
-def mediana(xs):
-    ys = sorted(xs)
-    n = len(ys)
-    if n == 0:
-        return 0.0
-    if n % 2:
-        return float(ys[n // 2])
-    return (float(ys[n // 2 - 1]) + float(ys[n // 2])) / 2.0
+def redondo(v, pais):
+    """Con centavos en reales y pesos mexicanos (1.83 no es 2); entero en los demas."""
+    return round(v, 2) if pais in ("BR", "MX") else round(v)
 
 
 def main():
@@ -63,21 +55,12 @@ def main():
         return
     paises = list(cfg.get("palabras", {}).keys()) or ["AR"]
 
-    desde = (datetime.now(timezone.utc) - timedelta(days=DIAS)).isoformat()
-    url = (
-        base
-        + "/rest/v1/pulso?select=creado,chofer,pais,zona,hora,dia,porkm,ofertas"
-        + "&creado=gte."
-        + urllib.parse.quote(desde)
-        + "&order=creado.desc&limit="
-        + str(TOPE_FILAS)
-    )
-    try:
-        filas = pedir(url, clave)
-    except Exception as e:
-        print("no se pudo leer el pulso:", e)
-        filas = []
-    print("filas leidas:", len(filas))
+    # 26 dic: la tabla no se puede leer desde afuera (bien: tiene el numero de cada chofer). Se lee una vista de
+    # Supabase que ya entrega solo promedios de zonas con dos choferes o mas de los ultimos 7 dias.
+    url = base + "/rest/v1/pulso_promedios?select=pais,zona,hora,porkm,muestras&limit=" + str(TOPE_FILAS)
+    # Si no se puede leer, que falle y se vea: antes quedaba vacio sin avisar y nadie se enteraba.
+    filas = pedir(url, clave)
+    print("promedios leidos:", len(filas))
 
     por_pais = defaultdict(list)
     for f in filas:
@@ -85,44 +68,18 @@ def main():
 
     os.makedirs(SALIDA, exist_ok=True)
     for pais in {**{p: [] for p in paises}, **por_pais}:
-        lista = por_pais.get(pais, [])
-        grupos = defaultdict(lambda: {"choferes": set(), "valores": [], "ofertas": 0})
-        por_zona = defaultdict(lambda: {"choferes": set(), "valores": [], "ofertas": 0})
-        for f in lista:
+        zonas, salen = [], []
+        for f in por_pais.get(pais, []):
             zona = (f.get("zona") or "").strip()
             if not zona:
                 continue
-            try:
-                hora = int(f.get("hora"))
-                porkm = float(f.get("porkm"))
-                ofertas = int(f.get("ofertas") or 1)
-            except Exception:
-                continue
-            if porkm <= 0 or hora < 0 or hora > 23:
-                continue
-            chofer = f.get("chofer") or "?"
-            g = grupos[(zona, hora)]
-            g["choferes"].add(chofer)
-            g["valores"].append(porkm)
-            g["ofertas"] += ofertas
-            z = por_zona[zona]
-            z["choferes"].add(chofer)
-            z["valores"].append(porkm)
-            z["ofertas"] += ofertas
-
-        salen = []
-        for (zona, hora), g in grupos.items():
-            if len(g["choferes"]) < MIN_CHOFERES or len(g["valores"]) < MIN_MUESTRAS:
-                continue
-            salen.append({"zona": zona, "hora": hora, "porkm": round(mediana(g["valores"])), "muestras": len(g["valores"])})
+            fila = {"zona": zona, "porkm": redondo(float(f["porkm"]), pais), "muestras": int(f["muestras"])}
+            if f.get("hora") is None:
+                zonas.append(fila)
+            else:
+                salen.append({**fila, "hora": int(f["hora"])})
         salen.sort(key=lambda x: (-x["muestras"], x["zona"], x["hora"]))
         salen = salen[:TOPE_SALIDA]
-
-        zonas = []
-        for zona, z in por_zona.items():
-            if len(z["choferes"]) < MIN_CHOFERES or len(z["valores"]) < MIN_MUESTRAS:
-                continue
-            zonas.append({"zona": zona, "porkm": round(mediana(z["valores"])), "muestras": len(z["valores"])})
         zonas.sort(key=lambda x: -x["porkm"])
         zonas = zonas[:TOPE_SALIDA]
 
