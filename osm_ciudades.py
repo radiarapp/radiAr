@@ -318,6 +318,8 @@ def main():
             if viejo.get("tierra_regla"):
                 o["tierra"] = viejo.get("tierra", [])
                 o["tierra_regla"] = viejo["tierra_regla"]
+                if "tierra_tramos" in viejo:
+                    o["tierra_tramos"] = viejo["tierra_tramos"]
         except Exception:
             pass
         with open(f"{d}/{s}.json", "w", encoding="utf-8") as fh:
