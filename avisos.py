@@ -106,7 +106,9 @@ def main():
 
     ahora = datetime.now(timezone.utc)
     desde = (ahora - timedelta(days=dias)).isoformat()
-    filas = http(f"{url}/rest/v1/avisos?select=*&creado=gte.{urllib.parse.quote(desde)}&order=creado.desc&limit=20000", clave)
+    # 27 dic: la tabla ya no se puede leer desde afuera. Se lee una vista sin el numero de cada chofer:
+    # "chofer" ahi es solo un orden (1, 2, 3) para saber si dos avisos iguales son de personas distintas.
+    filas = http(f"{url}/rest/v1/avisos_publicos?select=*&creado=gte.{urllib.parse.quote(desde)}&order=creado.desc&limit=20000", clave)
     print("avisos leidos:", len(filas))
 
     por_pais = {}
