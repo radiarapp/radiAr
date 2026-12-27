@@ -46,12 +46,19 @@ CALLES_MAX = 20000
 # 29 nov (el dueño: "da muchas alertas de TIERRA"): una calle es de tierra solo si la mayor parte de sus metros
 # en la ciudad es de tierra y hay mas de 300 m de tierra (unas 3 cuadras, pedido del dueño). Antes bastaba un
 # tramo suelto. Las avenidas nunca.
-TIERRA_MIN_M = 300.0
-TIERRA_MIN_PCT = 0.5
+# 27 dic (el dueño: "Florida entre Concordia y Blas Parera"): la tierra ahora va por CUADRA. En "tierra_tramos" queda
+# cada tramo de tierra con su recorrido, y la app avisa si la direccion con altura cae ahi. La lista por nombre
+# ("tierra") es solo para calles casi enteras de tierra: sirve cuando la oferta no trae altura. Los metros donde
+# el mapa no dice la superficie ya no cuentan como asfalto.
+TIERRA_MIN_M = 200.0
+TIERRA_MIN_PCT = 0.8       # de los metros con superficie conocida
+TIERRA_CONOCIDO = 0.3      # parte minima de la calle con superficie conocida
+TRAMO_MIN_M = 30.0
+TRAMOS_MAX = 6000
 CALLES_HW = {"residential", "unclassified", "tertiary", "secondary", "primary", "living_street", "track", "road",
              "tertiary_link", "secondary_link", "primary_link"}
 NUNCA_TIERRA_HW = {"primary", "secondary", "primary_link", "secondary_link"}
-REGLA_TIERRA = "mayoria de los metros y 300 m (29 nov)"
+REGLA_TIERRA = "por cuadra (27 dic)"
 # Palabras de ruta: un peaje por calle con toll=yes solo cuenta si el nombre es de autopista o ruta.
 PALABRAS_RUTA = {"autopista", "autovia", "ruta", "acceso", "camino", "rodovia", "au", "rn", "rp", "br", "sp",
                  "ruta nacional", "ruta provincial", "rodoanel", "via", "variante", "circunvalacion", "puente"}
@@ -111,6 +118,26 @@ def km(la1, lo1, la2, lo2):
     return 6371.0 * math.hypot(x, y)
 
 
+def simplificar(pts, tol=6.0):
+    """Saca los puntos que no cambian el dibujo (menos de 6 m de diferencia)."""
+    if len(pts) < 3:
+        return pts
+    a, b = pts[0], pts[-1]
+    k = math.cos(math.radians(a[0]))
+    bx, by = (b[1] - a[1]) * 111320.0 * k, (b[0] - a[0]) * 110540.0
+    l2 = bx * bx + by * by
+    peor, donde = 0.0, 0
+    for i in range(1, len(pts) - 1):
+        px, py = (pts[i][1] - a[1]) * 111320.0 * k, (pts[i][0] - a[0]) * 110540.0
+        t = 0.0 if l2 == 0 else max(0.0, min(1.0, (px * bx + py * by) / l2))
+        d = math.hypot(px - t * bx, py - t * by)
+        if d > peor:
+            peor, donde = d, i
+    if peor <= tol:
+        return [a, b]
+    return simplificar(pts[:donde + 1], tol)[:-1] + simplificar(pts[donde:], tol)
+
+
 class Ciudades(osmium.SimpleHandler):
     def __init__(self):
         super().__init__()
@@ -138,7 +165,8 @@ class Datos(osmium.SimpleHandler):
                 for dx in (-1, 0, 1):
                     self.celdas.setdefault((int(math.floor(c["la"] * 2)) + dy, int(math.floor(c["lo"] * 2)) + dx),
                                            []).append(i)
-        self.largos = [{} for _ in ciudades]  # nombre -> [metros tierra, metros total, avenida]
+        self.largos = [{} for _ in ciudades]  # nombre -> [metros tierra, metros total, avenida, metros asfalto]
+        self.tramos = [[] for _ in ciudades]  # [metros, nombre, [lat, lon, lat, lon, ...]]
         # 10 dic: los nombres de calle de cada ciudad, aparte. No toca el calculo de la tierra.
         self.nombres = [set() for _ in ciudades]
         self.res = [{"tierra": set(), "vias": set(), "inundables": set(), "lugares": set(), "villas": set(),
@@ -290,6 +318,7 @@ class Datos(osmium.SimpleHandler):
             r["vias"].update(variantes(name))
         elif hw in CALLES_HW:
             m = 0.0
+            pts = []
             try:
                 pa = None
                 for nd in w.nodes:
@@ -299,22 +328,31 @@ class Datos(osmium.SimpleHandler):
                     if pa is not None:
                         m += km(pa[0], pa[1], lc.lat, lc.lon) * 1000.0
                     pa = (lc.lat, lc.lon)
+                    pts.append(pa)
             except Exception:
                 m = 0.0
             if m <= 0.0:
                 return
             n = norm(name)
-            a = self.largos[i].setdefault(n, [0.0, 0.0, False])
+            a = self.largos[i].setdefault(n, [0.0, 0.0, False, 0.0])
             a[1] += m
             if t.get("surface") in SUP_SET or (hw == "track" and not t.get("surface")):
                 a[0] += m
+                if m >= TRAMO_MIN_M and len(pts) >= 2 and len(n) >= 4 and not getattr(self, "segunda", False):
+                    plano = []
+                    for y, x in simplificar(pts):
+                        plano += [round(y, 5), round(x, 5)]
+                    self.tramos[i].append((round(m), n, plano))
+            elif t.get("surface"):
+                a[3] += m
             if hw in NUNCA_TIERRA_HW or n.startswith(("avenida ", "av ", "avda ", "boulevard ", "bulevar ")):
                 a[2] = True
 
     def calcular_tierra(self):
         for i, lg in enumerate(self.largos):
-            for n, (mt, mtot, avenida) in lg.items():
-                if not avenida and mt >= TIERRA_MIN_M and mt >= mtot * TIERRA_MIN_PCT:
+            for n, (mt, mtot, avenida, masf) in lg.items():
+                if not avenida and mt >= TIERRA_MIN_M and mt >= (mt + masf) * TIERRA_MIN_PCT \
+                        and mt + masf >= mtot * TIERRA_CONOCIDO:
                     self.res[i]["tierra"].update(variantes(n))
 
 
@@ -505,6 +543,9 @@ def main():
     hd.calcular_tierra()
     ahora = int(time.time() * 1000)
     nuevas, salteadas = 0, 0
+    # Los mas largos primero, por si alguna ciudad pasa el tope.
+    tramos = [[[n] + p for _, n, p in sorted(t, key=lambda x: -x[0])[:TRAMOS_MAX]] for t in hd.tramos]
+    print(pais, "tramos de tierra:", sum(len(t) for t in tramos), flush=True)
     lista = []
     for i_c, (c, r) in enumerate(zip(ciudades, hd.res)):
         s = slug(c["n"])
@@ -537,6 +578,7 @@ def main():
                     # Ciudades de osm_ciudades.py: se deja todo y solo se cambia la tierra por la regla nueva.
                     viejo["tierra"] = sorted(r["tierra"])[:MAX_POR_LISTA]
                     viejo["tierra_regla"] = REGLA_TIERRA
+                    viejo["tierra_tramos"] = tramos[i_c]
                     if "villas_pos" not in viejo:
                         viejo["villas_pos"] = sorted(list(x) for x in r["vpos"])
                     with open(ruta, "w", encoding="utf-8") as fh:
@@ -547,7 +589,7 @@ def main():
                 pass
         o = {"ciudad": c["n"], "t": ahora, "fuente": "OpenStreetMap (ODbL), pais completo",
              "radio_km_estimado": round(c["r"], 1), "tierra_regla": REGLA_TIERRA,
-             "tierra": sorted(r["tierra"])[:MAX_POR_LISTA], "vias": sorted(r["vias"])[:MAX_POR_LISTA],
+             "tierra": sorted(r["tierra"])[:MAX_POR_LISTA], "tierra_tramos": tramos[i_c], "vias": sorted(r["vias"])[:MAX_POR_LISTA],
              "inundables": sorted(r["inundables"])[:MAX_POR_LISTA],
              "lugares": sorted(r["lugares"])[:MAX_POR_LISTA], "villas": sorted(r["villas"])[:MAX_POR_LISTA],
              "villa_calles": [], "villas_pos": sorted(list(x) for x in r["vpos"])}
@@ -558,6 +600,22 @@ def main():
             json.dump({"escuelas": esc, "pos": sorted(list(x) for x in r["epos"])}, fh, ensure_ascii=False,
                       separators=(",", ":"))
         nuevas += 1
+    # 27 dic: los partidos que no son una ciudad del mapa (La Matanza, Almirante Brown) habian quedado con la lista
+    # vieja, la que avisaba de mas. Sus calles ya van, por cuadra, en el archivo de cada localidad.
+    por_slug = {slug(c["n"]): i for i, c in enumerate(ciudades)}
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".json") or f.startswith(("esc_", "cal_", "_")) or f[:-5] in por_slug:
+            continue
+        try:
+            with open(f"{d}/{f}", encoding="utf-8") as fh:
+                viejo = json.load(fh)
+            print(pais, "partido", f[:-5], "tierra por nombre", len(viejo.get("tierra", [])), "-> 0", flush=True)
+            viejo["tierra"] = []
+            viejo["tierra_regla"] = REGLA_TIERRA
+            with open(f"{d}/{f}", "w", encoding="utf-8") as fh:
+                json.dump(viejo, fh, ensure_ascii=False, separators=(",", ":"))
+        except Exception as e:
+            print(pais, "partido", f, "sin cambiar:", e, flush=True)
     # indice: todas las ciudades con archivo (las 73 de antes y las nuevas) y la lista con coordenadas
     todas = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json") and not f.startswith(("esc_", "cal_", "_")))
     with open(f"{d}/_indice.json", "w", encoding="utf-8") as fh:
