@@ -1,0 +1,101 @@
+{
+ "generado": "2026-12-28T01:54Z",
+ "revision": {
+  "AR": {
+   "nafta_super": {
+    "vistos": {
+     "Surtidores.com.ar, YPF CABA": 2119.0
+    },
+    "decision": "una sola fuente (Surtidores.com.ar, YPF CABA), casi sin cambio",
+    "precio": 2119
+   },
+   "nafta_premium": {
+    "vistos": {
+     "Surtidores.com.ar, YPF CABA": 2339.0
+    },
+    "decision": "una sola fuente (Surtidores.com.ar, YPF CABA), casi sin cambio",
+    "precio": 2339
+   },
+   "gnc": {
+    "vistos": {},
+    "decision": "sin fuentes validas"
+   }
+  },
+  "BR": {
+   "gasolina_comum": {
+    "vistos": {
+     "ANP, resumen semanal": 6.45,
+     "ANP, por puesto": 6.478
+    },
+    "decision": "coinciden ANP, resumen semanal y ANP, por puesto",
+    "precio": 6.45
+   },
+   "etanol": {
+    "vistos": {
+     "ANP, resumen semanal": 4.38,
+     "ANP, por puesto": 4.558
+    },
+    "decision": "coinciden ANP, resumen semanal y ANP, por puesto",
+    "precio": 4.38
+   },
+   "gnv": {
+    "vistos": {
+     "ANP, resumen semanal": 5.219,
+     "ANP, por puesto": 5.22
+    },
+    "decision": "coinciden ANP, resumen semanal y ANP, por puesto",
+    "precio": 5.22
+   }
+  },
+  "MX": {
+   "nafta_super": {
+    "vistos": {
+     "CNE": 23.737,
+     "litro.mx": 23.73
+    },
+    "decision": "coinciden CNE y litro.mx",
+    "precio": 23.74
+   },
+   "nafta_premium": {
+    "vistos": {
+     "CNE": 28.651,
+     "litro.mx": 28.67
+    },
+    "decision": "coinciden CNE y litro.mx",
+    "precio": 28.65
+   }
+  },
+  "PY": {
+   "nafta_comun": {
+    "vistos": {
+     "FullTanque": 7190.0
+    },
+    "decision": "una sola fuente (FullTanque), casi sin cambio",
+    "precio": 7190
+   },
+   "nafta_premium": {
+    "vistos": {
+     "FullTanque": 8690.0
+    },
+    "decision": "una sola fuente (FullTanque), casi sin cambio",
+    "precio": 8690
+   },
+   "diesel": {
+    "vistos": {
+     "FullTanque": 8685.0
+    },
+    "decision": "una sola fuente (FullTanque), casi sin cambio",
+    "precio": 8685
+   }
+  }
+ },
+ "avisos": [
+  "AR Secretaria de Energia: URLError(TimeoutError('timed out'))",
+  "BR gnv: 101 ciudades",
+  "MX cne: 13791 regular, 12991 premium",
+  "PY petropar https://www.petropar.gov.py/: <urlopen error timed out>",
+  "PY petropar http://www.petropar.gov.py/: <urlopen error timed out>",
+  "PY petropar https://petropar.gov.py/: <urlopen error timed out>",
+  "PY Petropar: ValueError('no contesta')"
+ ]
+}

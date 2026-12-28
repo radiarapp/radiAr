@@ -1,0 +1,74 @@
+{
+ "schema_version": 1,
+ "generado": "2026-12-28T01:54Z",
+ "paises": {
+  "AR": {
+   "nafta_super": {
+    "precio": 2119,
+    "fecha": "2026-12-27",
+    "fuente": "una sola fuente (Surtidores.com.ar, YPF CABA), casi sin cambio",
+    "estimacion": true
+   },
+   "nafta_premium": {
+    "precio": 2339,
+    "fecha": "2026-12-27",
+    "fuente": "una sola fuente (Surtidores.com.ar, YPF CABA), casi sin cambio",
+    "estimacion": true
+   }
+  },
+  "BR": {
+   "gasolina_comum": {
+    "precio": 6.45,
+    "fecha": "2026-12-19",
+    "fuente": "coinciden ANP, resumen semanal y ANP, por puesto",
+    "estimacion": true
+   },
+   "etanol": {
+    "precio": 4.38,
+    "fecha": "2026-12-19",
+    "fuente": "coinciden ANP, resumen semanal y ANP, por puesto",
+    "estimacion": true
+   },
+   "gnv": {
+    "precio": 5.22,
+    "fecha": "2026-12-19",
+    "fuente": "coinciden ANP, resumen semanal y ANP, por puesto",
+    "estimacion": true
+   }
+  },
+  "MX": {
+   "nafta_super": {
+    "precio": 23.74,
+    "fecha": "2026-12-27",
+    "fuente": "coinciden CNE y litro.mx",
+    "estimacion": true
+   },
+   "nafta_premium": {
+    "precio": 28.65,
+    "fecha": "2026-12-27",
+    "fuente": "coinciden CNE y litro.mx",
+    "estimacion": true
+   }
+  },
+  "PY": {
+   "nafta_comun": {
+    "precio": 7190,
+    "fecha": "2026-12-27",
+    "fuente": "una sola fuente (FullTanque), casi sin cambio",
+    "estimacion": true
+   },
+   "nafta_premium": {
+    "precio": 8690,
+    "fecha": "2026-12-27",
+    "fuente": "una sola fuente (FullTanque), casi sin cambio",
+    "estimacion": true
+   },
+   "diesel": {
+    "precio": 8685,
+    "fecha": "2026-12-27",
+    "fuente": "una sola fuente (FullTanque), casi sin cambio",
+    "estimacion": true
+   }
+  }
+ }
+}
