@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T01:54Z",
+ "generado": "2026-12-28T01:58Z",
  "revision": {
   "AR": {
    "nafta_super": {
@@ -93,9 +93,6 @@
   "AR Secretaria de Energia: URLError(TimeoutError('timed out'))",
   "BR gnv: 101 ciudades",
   "MX cne: 13791 regular, 12991 premium",
-  "PY petropar https://www.petropar.gov.py/: <urlopen error timed out>",
-  "PY petropar http://www.petropar.gov.py/: <urlopen error timed out>",
-  "PY petropar https://petropar.gov.py/: <urlopen error timed out>",
-  "PY Petropar: ValueError('no contesta')"
+  "PY Petropar: URLError(TimeoutError('timed out'))"
  ]
 }
