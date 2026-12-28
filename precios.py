@@ -3,7 +3,8 @@
 
 27 dic 2026 (el dueno): "siempre es mejor que saques de varios lugares".
 Regla: un precio entra solo si dos fuentes coinciden (hasta 8 % de diferencia). Con una sola fuente, entra solo si
-casi no cambio (hasta 5 %). Si no, queda el precio anterior. Nunca se inventa un numero.
+casi no cambio (hasta 5 %), o si repite el mismo precio dos semanas seguidas (hasta 25 %). Si no, queda el anterior.
+Nunca se inventa un numero.
 Todo lo que se vio y lo que se decidio queda escrito en datos/precios/revision.json.
 """
 import csv
@@ -25,6 +26,7 @@ REVISION = os.path.join("datos", "precios", "revision.json")
 HOY = datetime.now(timezone(timedelta(hours=-3))).date()
 COINCIDE = 1.08
 SOLA = 0.05
+REPETIDA = 0.25
 MINIMO, MAXIMO = 0.6, 1.7
 
 # Lo que trae la app 1.0: contra esto se compara la primera vez.
@@ -38,14 +40,14 @@ DECIMALES = {"AR": 0, "PY": 0, "BR": 2, "MX": 2}
 avisos = []
 
 
-def bajar(url, intentos=3):
+def bajar(url, intentos=2, espera=40):
     error = None
     for i in range(intentos):
         try:
             p = urllib.request.Request(url, headers={
                 "User-Agent": "Mozilla/5.0 (compatible; radiAr/1.0; +https://radiarapp.github.io/radiAr/)",
                 "Accept": "*/*", "Accept-Language": "es,pt;q=0.8,en;q=0.5"})
-            with urllib.request.urlopen(p, timeout=90) as r:
+            with urllib.request.urlopen(p, timeout=espera) as r:
                 return r.read()
         except Exception as e:
             error = e
@@ -94,7 +96,7 @@ def ar_energia():
     """Secretaria de Energia, precios vigentes: mediana de lo informado en los ultimos 60 dias (CABA y Buenos Aires)."""
     url = ("http://datos.energia.gob.ar/dataset/1c181390-5045-475e-94dc-410429be4b17/resource/"
            "80ac25de-a44a-4445-9215-090cf55cfda5/download/precios-en-surtidor-resolucin-3142016.csv")
-    filas = csv.DictReader(io.StringIO(bajar(url).decode("utf-8", "replace")))
+    filas = csv.DictReader(io.StringIO(bajar(url, 1, 20).decode("utf-8", "replace")))
     vistos = {}
     for f in filas:
         prov = llano(f.get("provincia"))
@@ -257,15 +259,7 @@ def mx_litro():
 
 def py_petropar():
     """Petropar: su propia lista de precios vigentes."""
-    t = None
-    for u in ("https://www.petropar.gov.py/", "http://www.petropar.gov.py/", "https://petropar.gov.py/"):
-        try:
-            t = texto(bajar(u, 1))
-            break
-        except Exception as e:
-            avisos.append("PY petropar %s: %s" % (u, e))
-    if t is None:
-        raise ValueError("no contesta")
+    t = texto(bajar("https://www.petropar.gov.py/", 1, 20))
     r = {}
     for k, n in (("nafta_comun", r"Oikoite\s*93"), ("nafta_premium", r"Aratir[ií]\s*97"), ("diesel", r"Di[eé]sel\s*Por[aã]")):
         m = re.search(n + r"[^\d]{0,12}(\d{1,2}\.\d{3})", t, re.I)
@@ -286,8 +280,8 @@ def py_fulltanque():
 
 # ---------------- decision ----------------
 
-def decidir(viejo, vistos):
-    """vistos: lista (fuente, precio) por orden de confianza. Devuelve (precio, motivo) o (None, motivo)."""
+def decidir(viejo, vistos, antes=None):
+    """vistos: lista (fuente, precio) por orden de confianza. antes: lo visto la semana pasada."""
     buenos = [(n, v) for n, v in vistos if v and viejo * MINIMO <= v <= viejo * MAXIMO]
     for i, (n, v) in enumerate(buenos):
         for n2, v2 in buenos[i + 1:]:
@@ -295,6 +289,11 @@ def decidir(viejo, vistos):
                 return v, "coinciden %s y %s" % (n, n2)
     if len(buenos) == 1 and abs(buenos[0][1] / viejo - 1) <= SOLA:
         return buenos[0][1], "una sola fuente (%s), casi sin cambio" % buenos[0][0]
+    if len(buenos) == 1 and abs(buenos[0][1] / viejo - 1) <= REPETIDA:
+        n, v = buenos[0]
+        previo = (antes or {}).get(n)
+        if previo and abs(v / previo - 1) <= 0.01:
+            return v, "una sola fuente (%s), repetido dos semanas" % n
     if not buenos:
         return None, "sin fuentes validas"
     return None, "las fuentes no coinciden" if len(buenos) > 1 else "una sola fuente y cambio mucho"
@@ -305,6 +304,15 @@ def main():
     try:
         with open(SALIDA, encoding="utf-8") as f:
             anterior = json.load(f)["paises"]
+    except Exception:
+        pass
+    antes = {}
+    try:
+        with open(REVISION, encoding="utf-8") as f:
+            r = json.load(f)
+        # Solo vale lo visto hace cinco dias o mas: correrlo dos veces el mismo dia no cuenta como dos semanas.
+        if (HOY - date(*map(int, r["generado"][:10].split("-")))).days >= 5:
+            antes = r["revision"]
     except Exception:
         pass
     libros = {}
@@ -333,7 +341,8 @@ def main():
         for k, base in BASE[p].items():
             ant = anterior.get(p, {}).get(k)
             vistos = [(n, d[k]) for n, d in datos if d.get(k)]
-            v, motivo = decidir(ant["precio"] if ant else base, vistos)
+            v, motivo = decidir(ant["precio"] if ant else base, vistos,
+                                antes.get(p, {}).get(k, {}).get("vistos"))
             revision[p][k] = {"vistos": {n: round(x, 3) for n, x in vistos}, "decision": motivo}
             if v is not None:
                 v = round(v, DECIMALES[p])
