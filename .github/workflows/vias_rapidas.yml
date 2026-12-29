@@ -1,0 +1,63 @@
+name: Vias rapidas
+# 29 dic: limpia y completa la lista de vias rapidas de cada ciudad (AR, PY, BR y MX).
+# Una vez por mes lee el mapa de cada pais. Despues de cada corrida del mapa, vuelve a aplicar lo guardado.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 5 * *"
+  push:
+    branches: [main]
+    paths:
+      - vias_rapidas.py
+      - .github/workflows/vias_rapidas.yml
+  workflow_run:
+    workflows: ["Mapa por ciudad", "Mapa de todas las ciudades (pais completo)", "Mapa de Mexico"]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: vias-rapidas
+jobs:
+  vias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar osmium
+        if: github.event_name != 'workflow_run'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q osmium-tool
+          pip install osmium
+      - name: Leer el mapa de cada pais (Geofabrik)
+        if: github.event_name != 'workflow_run'
+        run: |
+          for par in PY:south-america/paraguay AR:south-america/argentina MX:north-america/mexico BR:south-america/brazil; do
+            pais="${par%%:*}"; archivo="${par#*:}"
+            if curl -sSfL --retry 6 --retry-delay 60 --retry-all-errors -o /tmp/pais.osm.pbf "https://download.geofabrik.de/${archivo}-latest.osm.pbf"; then
+              python vias_rapidas.py armar "$pais" /tmp/pais.osm.pbf || echo "::warning::$pais no se actualizo"
+            else
+              echo "::warning::no se pudo bajar el mapa de $pais"
+            fi
+            rm -f /tmp/pais.osm.pbf /tmp/pais.osm.pbf.vias.pbf
+          done
+      - name: Aplicar lo guardado
+        run: python vias_rapidas.py aplicar
+      - name: Guardar
+        run: |
+          git config user.name "radiAr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/osm
+          if [ -d fuentes/vias ]; then git add fuentes/vias; fi
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Vias rapidas por ciudad"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 30
+          done
+          echo "No se pudo guardar"
+          exit 1
