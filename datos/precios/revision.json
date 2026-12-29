@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T01:58Z",
+ "generado": "2026-12-29T18:52Z",
  "revision": {
   "AR": {
    "nafta_super": {
@@ -24,33 +24,33 @@
   "BR": {
    "gasolina_comum": {
     "vistos": {
-     "ANP, resumen semanal": 6.45,
-     "ANP, por puesto": 6.478
+     "ANP, resumen semanal": 6.44,
+     "ANP, por puesto": 6.466
     },
     "decision": "coinciden ANP, resumen semanal y ANP, por puesto",
-    "precio": 6.45
+    "precio": 6.44
    },
    "etanol": {
     "vistos": {
      "ANP, resumen semanal": 4.38,
-     "ANP, por puesto": 4.558
+     "ANP, por puesto": 4.575
     },
     "decision": "coinciden ANP, resumen semanal y ANP, por puesto",
     "precio": 4.38
    },
    "gnv": {
     "vistos": {
-     "ANP, resumen semanal": 5.219,
-     "ANP, por puesto": 5.22
+     "ANP, resumen semanal": 5.264,
+     "ANP, por puesto": 5.265
     },
     "decision": "coinciden ANP, resumen semanal y ANP, por puesto",
-    "precio": 5.22
+    "precio": 5.26
    }
   },
   "MX": {
    "nafta_super": {
     "vistos": {
-     "CNE": 23.737,
+     "CNE": 23.74,
      "litro.mx": 23.73
     },
     "decision": "coinciden CNE y litro.mx",
@@ -58,7 +58,7 @@
    },
    "nafta_premium": {
     "vistos": {
-     "CNE": 28.651,
+     "CNE": 28.654,
      "litro.mx": 28.67
     },
     "decision": "coinciden CNE y litro.mx",
@@ -92,7 +92,7 @@
  "avisos": [
   "AR Secretaria de Energia: URLError(TimeoutError('timed out'))",
   "BR gnv: 101 ciudades",
-  "MX cne: 13791 regular, 12991 premium",
+  "MX cne: 13792 regular, 12996 premium",
   "PY Petropar: URLError(TimeoutError('timed out'))"
  ]
 }
