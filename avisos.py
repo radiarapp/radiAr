@@ -24,6 +24,8 @@ CONFIG = "datos/avisos/config.json"
 # Palabritas que no dicen nada del lugar y cambian de chofer a chofer.
 RELLENO = {"al", "a", "de", "del", "la", "el", "los", "las", "y", "e", "entre",
            "esquina", "altura", "nro", "numero", "n", "con", "en"}
+# 29 dic: aca termina el nombre del lugar ("mitre y calchaqui", "estacion ezpeleta sentido capital").
+CORTA = {"y", "e", "entre", "esquina", "con", "sentido", "hacia", "cerca", "frente", "antes", "despues", "pasando", "por"}
 SALIDA = "datos/avisos"
 VERSION = 1
 
@@ -62,7 +64,12 @@ def lugar_clave(texto, lugares):
     if mejor is None:
         return None
     i, p = mejor
-    resto = [x for x in t[i + len(p) + 2:].split() if x not in RELLENO]
+    resto = []
+    for x in t[i + len(p) + 2:].split():
+        if x in CORTA and resto:
+            break
+        if x not in RELLENO:
+            resto.append(x)
     nombre = []
     altura = None
     for tok in resto[:6]:
@@ -81,6 +88,10 @@ def lugar_clave(texto, lugares):
     if not nombre:
         return None
     clave = " ".join(nombre)
+    # 29 dic (el dueno): "estacion ezpeleta" es la estacion de tren, no toda la localidad. La app la busca
+    # en el mapa y avisa a 100 metros a la redonda.
+    if p in ("estacion", "estacao"):
+        return p + " " + clave
     if altura is not None:
         clave += " " + str(altura // 100)
     return clave
