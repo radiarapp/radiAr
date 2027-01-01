@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,8 +33,13 @@ jobs:
           git add datos/avisos
           git diff --cached --quiet && exit 0
           git commit -m "Avisos de los choferes"
-          git pull --rebase
-          git push
+          # 1 ene: si otra corrida subio antes, gana la lista mas nueva.
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
       # 25 dic: GitHub atrasa horas las tareas programadas y la lluvia vence a las 3 horas en el celular.
       # Este trabajo si llega puntual cada 15 minutos: si la lluvia (o el pulso) quedo vieja, la lanza. Si falla, no pasa nada.
       - name: Poner al dia la lluvia
